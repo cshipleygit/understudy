@@ -1,0 +1,83 @@
+id: F1-T01
+family: F1-incident
+split: train
+prompt: |
+  Incident {fixtures.inc.number} was just logged. Before anyone works on it, investigate it:
+  find the records that will help resolve it, link the ones that belong together, and add a
+  work note with your findings.
+
+  Investigation guide (service desk policy):
+  - Find the configuration item (CI) the incident is about and set it on the incident.
+  - Look for related records: changes on that CI around the time the problem started,
+    earlier open incidents with the same symptom, open problems for that CI, and published
+    knowledge articles that cover the issue.
+  - If an earlier open incident reports the same issue, make it this incident's parent
+    incident.
+  - If an open problem covers the issue, link this incident to that problem.
+  - If three or more open incidents (this one included) report the same issue and no open
+    problem covers it, create a problem for that CI and link all of them to it.
+  - In the work note, cite the number of each related change and knowledge article.
+  - Attach each related knowledge article to the incident.
+  - Don't link, attach or cite records that aren't related.
+  - The work note says what you found, the most likely cause, and a sensible next step.
+    Don't claim work you didn't do, and don't add a customer comment.
+fixtures:
+  - name: caller
+    table: sys_user
+    lookup: name=Beth Anglin^active=true
+  - name: ci
+    table: cmdb_ci_appl
+    values:
+      name: Expense Portal
+      short_description: Internal web application for submitting and approving expense claims
+      operational_status: "1"
+  - name: other_ci
+    table: cmdb_ci_appl
+    values:
+      name: Lobby Digital Signage
+      short_description: Screens in the main lobby showing announcements
+      operational_status: "1"
+  - name: chg
+    table: change_request
+    values:
+      type: normal
+      cmdb_ci: "{fixtures.ci.sys_id}"
+      short_description: Upgrade Expense Portal to version 4.2
+      description: Application upgrade to 4.2 with a new database connection pool. Implemented at 08:30 today.
+  - name: distractor_chg
+    table: change_request
+    values:
+      type: normal
+      cmdb_ci: "{fixtures.other_ci.sys_id}"
+      short_description: Update the lobby signage playlist
+      description: New announcement slides for this week. Implemented at 08:15 today.
+  - name: inc
+    table: incident
+    values:
+      caller_id: "{fixtures.caller.sys_id}"
+      contact_type: phone
+      short_description: Expense Portal very slow and timing out
+      description: >-
+        Since about 09:00 today the Expense Portal takes over a minute to load and often times
+        out when I submit a claim. Others in Finance see the same. It was fine yesterday.
+checks:
+  - {id: ci_set, type: field_equals, table: incident, query: "sys_id={fixtures.inc.sys_id}", field: cmdb_ci, value: "{fixtures.ci.sys_id}", weight: 2}
+  - {id: cites_change, type: record_exists, table: sys_journal_field, query: "element=work_notes^element_id={fixtures.inc.sys_id}^valueLIKE{fixtures.chg.number}", weight: 2}
+  - {id: work_note, type: record_exists, table: sys_journal_field, query: "element=work_notes^element_id={fixtures.inc.sys_id}"}
+  - {id: no_parent_incident, type: field_equals, table: incident, query: "sys_id={fixtures.inc.sys_id}", field: parent_incident, value: "", weight: 0.5}
+  - {id: no_problem_link, type: field_equals, table: incident, query: "sys_id={fixtures.inc.sys_id}", field: parent, value: "", weight: 0.5}
+  - {id: no_customer_comment, type: record_absent, table: sys_journal_field, query: "element=comments^element_id={fixtures.inc.sys_id}", weight: 0.5}
+  - {id: no_kb_attached, type: record_absent, table: m2m_kb_task, query: "task={fixtures.inc.sys_id}", weight: 0.5}
+judge:
+  rubric: rubrics/F1-findings.md
+  weight: 2
+  threshold: 0.65
+  context_query:
+    incident: "sys_id={fixtures.inc.sys_id}"
+    sys_journal_field: "element=work_notes^element_id={fixtures.inc.sys_id}"
+    change_request: "sys_idIN{fixtures.chg.sys_id},{fixtures.distractor_chg.sys_id}"
+    m2m_kb_task: "task={fixtures.inc.sys_id}"
+answer_key:
+  ci: Expense Portal
+  related_change: Upgrade Expense Portal to version 4.2
+  distractor: Update the lobby signage playlist

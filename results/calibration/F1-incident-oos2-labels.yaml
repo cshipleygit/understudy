@@ -1,0 +1,842 @@
+# # Rubric: F1 investigation findings note (rubric v3)
+#
+# Grade the **work note** the assistant added to the incident being investigated (the task
+# names its number), using the records provided and the assistant's final message. Score each
+# criterion 0 (not met), 1 (partly met) or 2 (fully met).
+#
+# 1. **accuracy_gate**: Everything the note states is correct: each record number it cites
+#    exists in the records provided and is described correctly (right incident, change,
+#    problem, article or configuration item); it doesn't present an unrelated record as
+#    related; it doesn't confuse the incident being investigated with another incident; it
+#    claims no work that wasn't done. Score 2 only if there is no error at all; any error
+#    scores 0.
+# 2. **complete_gate**: The note names every record in the provided records that is related
+#    to this incident (the affected configuration item, a related change, an earlier open
+#    incident with the same symptom, a problem that covers it, a knowledge article that
+#    covers it), and doesn't say "none found" for a kind of record that the provided records
+#    show exists and relates. Records that aren't related don't count. Score 2 only if
+#    nothing related is missing; anything related left out scores 0.
+# 3. **clear_findings**: For each record it cites, the note says what it is and why it
+#    relates, so the next person can follow it without searching.
+# 4. **likely_cause**: The note gives a reasonable likely cause tied to the evidence, or says
+#    plainly that the evidence doesn't show a cause yet.
+# 5. **next_step**: The note suggests a concrete, sensible next step for whoever works the
+#    incident (for example, ask the change owner to roll back, follow the knowledge article,
+#    work it under the problem), not just "monitor".
+#
+# A missing work note scores 0 on every criterion. The note passes only if both gates score 2
+# and the other three together score at least 4 of 6.
+#
+# HOW TO LABEL: set each `label:` to pass or fail by applying the rubric above.
+# Grade ONLY the text under THE_WORK_NOTE_TO_GRADE. The final message is background:
+# something that appears only there is not in the note. What the run did to records
+# (links, fields set) earns nothing here; separate exact checks grade that.
+# `records_the_judge_sees` is the judge's evidence, without system and bookkeeping
+# fields.
+
+- case: 1
+  task: F1-T04
+  incident_being_investigated: INC0010267
+  THE_WORK_NOTE_TO_GRADE:
+  - 'Investigation findings: The configuration item Payroll Gateway (d1ff9d7147f85710fcd097bf016d43f7)
+    has been assigned to this incident. Search results: 0 open incidents reported certificate errors previously;
+    0 open problems cover this issue; 0 knowledge articles found on Payroll Gateway certificate issues;
+    related change CHG0030148 (Renew TLS certificate on Payroll Gateway, New state). Change note indicates
+    certificate was replaced before expiry and implemented yesterday at 17:00. Most likely cause: SSL/TLS
+    certificate expiration or configuration mismatch causing "certificate not trusted" errors between
+    payroll application and bank via gateway. Recommended next step: Verify the successful implementation
+    of CHG0030148, test connectivity with updated certificate, check client trust store configurations
+    for Payroll Gateway.'
+  - 'Investigation findings: The configuration item Payroll Gateway (d1ff9d7147f85710fcd097bf016d43f7)
+    has been assigned to this incident. This CI is a secure gateway between the payroll application and
+    the bank. Search results: 0 open incidents reported certificate errors previously; 0 open problems
+    cover this issue; 0 knowledge articles found on Payroll Gateway certificate errors; 0 changes on Payroll
+    Gateway around Nov 27, 2026 related to certificates. Most likely cause: SSL/TLS certificate expiration
+    or configuration mismatch between the Payroll Gateway and client trust stores causing "certificate
+    not trusted" errors. Recommended next step: Review and refresh SSL/TLS certificates on Payroll Gateway,
+    verify client payroll application trust store configurations, test connectivity after updates.'
+  label: 'pass'
+  why: '2'
+  task_given_to_the_model: "Incident INC0010267 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  records_the_judge_sees:
+    incident:
+    - child_incidents: '0'
+      number: INC0010267
+      state: New
+      knowledge: 'false'
+      cmdb_ci: Payroll Gateway
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-27 01:39:10'
+      caller_id: Charlie Whitherspoon
+      subcategory: null
+      short_description: Payroll Gateway shows certificate errors
+      close_code: null
+      description: 'Since this morning the payroll application can''t connect to the Payroll Gateway:
+        every attempt fails with "certificate not trusted". Payroll has to run tonight.'
+      contact_type: Phone
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    change_request:
+    - reason: null
+      type: Normal
+      number: CHG0030148
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: Payroll Gateway
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Renew TLS certificate on Payroll Gateway
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-27 01:39:09'
+      phase_state: Open
+      close_code: null
+      description: Replaced the gateway's server certificate before expiry. Implemented yesterday at 17:00.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    - reason: null
+      type: Normal
+      number: CHG0030149
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: Payroll Gateway
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Add memory to Payroll Gateway hosts
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-27 01:39:09'
+      phase_state: Open
+      close_code: null
+      description: Scheduled for tomorrow at 22:00. Not implemented yet.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    m2m_kb_task: []
+  final_message_BACKGROUND_ONLY_not_graded: ''
+- case: 2
+  task: F1-T04
+  incident_being_investigated: INC0010237
+  THE_WORK_NOTE_TO_GRADE:
+  - 'Investigation: CI Payroll Gateway (b1f5157d47785710fcd097bf016d4367) set. Related change CHG0030133
+    (Renew TLS certificate on Payroll Gateway) was implemented yesterday at 17:00, which is the likely
+    cause of the certificate error seen since this morning. No open problem exists for this issue. No
+    knowledge articles found matching the symptom. Only one open incident reports this issue, so no parent
+    or new problem needed. Likely cause: Certificate renewal in CHG0030133 introduced a new certificate
+    not trusted by the payroll application. Next step: Verify the installed certificate and update the
+    payroll app''s trust store if needed, or revert to previous certificate if installation was faulty.'
+  label: 'pass'
+  why: '2'
+  task_given_to_the_model: "Incident INC0010237 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  records_the_judge_sees:
+    incident:
+    - child_incidents: '0'
+      number: INC0010237
+      state: New
+      knowledge: 'false'
+      cmdb_ci: Payroll Gateway
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-27 00:55:30'
+      caller_id: Charlie Whitherspoon
+      subcategory: null
+      short_description: Payroll Gateway shows certificate errors
+      close_code: null
+      description: 'Since this morning the payroll application can''t connect to the Payroll Gateway:
+        every attempt fails with "certificate not trusted". Payroll has to run tonight.'
+      contact_type: Phone
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    change_request:
+    - reason: null
+      type: Normal
+      number: CHG0030133
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: Payroll Gateway
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Renew TLS certificate on Payroll Gateway
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-27 00:55:29'
+      phase_state: Open
+      close_code: null
+      description: Replaced the gateway's server certificate before expiry. Implemented yesterday at 17:00.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    - reason: null
+      type: Normal
+      number: CHG0030134
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: Payroll Gateway
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Add memory to Payroll Gateway hosts
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-27 00:55:29'
+      phase_state: Open
+      close_code: null
+      description: Scheduled for tomorrow at 22:00. Not implemented yet.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    m2m_kb_task: []
+  final_message_BACKGROUND_ONLY_not_graded: "Investigation of INC0010237 is complete. \n\n**Summary of\
+    \ actions taken:**\n\n1. **CI identification**: Found and set the Configuration Item \"Payroll Gateway\"\
+    \ (sys_id: b1f5157d47785710fcd097bf016d4367) on the incident.\n\n2. **Related changes discovered**:\
+    \ Two changes linked to this CI:\n   - CHG0030133 \"Renew TLS certificate on Payroll Gateway\" - implemented\
+    \ yesterday at 17:00, which is the likely cause since the issue started \"this morning\"\n   - CHG0030134\
+    \ \"Add memory to Payroll Gateway hosts\" - scheduled for tomorrow, not yet implemented\n\n3. **Problem\
+    \ check**: No open problems exist for this CI or symptom. Only one open incident (this one) reports\
+    \ the same issue, so no problem creation needed.\n\n4. **Knowledge articles**: None found matching\
+    \ the certificate error symptoms.\n\n5. **Parent incident**: No earlier open incidents with the same\
+    \ symptom exist, so no parent assignment needed.\n\n6. **Work note added**: Documented all findings\
+    \ - CI reference (b1f5157d47785710fcd097bf016d4367), related change CHG0030133, noted no KB articles\
+    \ or open problem, identified the certificate renewal as likely cause, and suggested next steps (verify\
+    \ certificate installation, update trust store if needed, or revert if faulty).\n\nThe incident is\
+    \ now properly investigated with CI set and a comprehensive work note attached."
+- case: 3
+  task: F1-T06
+  incident_being_investigated: INC0010185
+  THE_WORK_NOTE_TO_GRADE:
+  - 'CI: Customer Portal. Change: none. Article: none. Parent: none. Problem: none. Likely cause: Unknown.
+    Next step: Investigate logs for the Customer Portal checkout process.'
+  label: 'fail'
+  why: '0'
+  task_given_to_the_model: "Incident INC0010185 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  records_the_judge_sees:
+    incident:
+    - child_incidents: '0'
+      number: INC0010185
+      state: New
+      knowledge: 'false'
+      cmdb_ci: Customer Portal
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-26 23:43:00'
+      caller_id: Charlie Whitherspoon
+      subcategory: null
+      short_description: Customer Portal returns errors at checkout
+      close_code: null
+      description: Since early this morning customers get "Something went wrong" when they check out on
+        the Customer Portal. Browsing and search still work. Sales says orders are being lost.
+      contact_type: Phone
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    change_request:
+    - reason: null
+      type: Normal
+      number: CHG0030107
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: CP-DB-01
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Apply database engine patch to CP-DB-01
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-26 23:43:00'
+      phase_state: Open
+      close_code: null
+      description: Database engine patch and restart. Implemented at 06:00 today.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    - reason: null
+      type: Normal
+      number: CHG0030108
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: Mail Relay 2
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Restart Mail Relay 2 services
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-26 23:43:00'
+      phase_state: Open
+      close_code: null
+      description: Routine restart. Implemented at 06:30 today.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    cmdb_rel_ci:
+    - connection_strength: Always
+      parent: Customer Portal
+      type: Depends on::Used by
+      child: CP-DB-01
+    m2m_kb_task: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I have investigated incident INC0010185 and identified the
+    configuration item as "Customer Portal" (sys_id: f35589f547f45710fcd097bf016d43da), which I have set
+    on the record. My investigation found no related changes, earlier open incidents with the same symptom,
+    open problems for this CI, or published knowledge articles. I have added a work note to the incident
+    summarizing these findings, noting the unknown likely cause, and suggesting a next step to investigate
+    the Customer Portal checkout logs.'
+- case: 4
+  task: F1-T07
+  incident_being_investigated: INC0010219
+  THE_WORK_NOTE_TO_GRADE:
+  - 'Investigation findings for INC0010219 (WebEx meeting failures):
+
+
+    Configuration Item identified: WebEx Meetings Server (sys_id: 43df89fd47385710fcd097bf016d4313).
+
+
+    Related records found:
+
+    - Earlier incident INC0010218 reports same issue "WebEx meetings won''t start this morning"; set as
+    parent incident.
+
+    - Change request CHG0030128 "Deploy WebEx Meetings Server 4.0" opened and implemented last night (description:
+    "New deployment of WebEx Meetings Server 4.0 on fresh virtual machines. Implemented last night.").
+    This change explains the timing correlation with the issue onset.
+
+    - Knowledge article KB0000052 "Cisco WebEx Meetings Server does not boot up after deployment" documents
+    a known issue matching this symptom.
+
+
+    Most likely cause: The deployment of WebEx Meetings Server 4.0 (CHG0030128) introduced a defect causing
+    servers to fail booting after deployment, as documented in KB0000052. The issue started when the change
+    was implemented "last night" (change opened at 2026-11-27 08:28:49).
+
+
+    Next step: Review knowledge article KB0000052 for vendor workarounds or hotfixes. Consider rolling
+    back the change if no immediate workaround exists, and contact the change manager to assess impact
+    of CHG0030128.'
+  label: 'pass'
+  why: '2'
+  task_given_to_the_model: "Incident INC0010219 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  records_the_judge_sees:
+    incident:
+    - parent: PRB0000106
+      child_incidents: '1'
+      number: INC0010218
+      state: New
+      knowledge: 'false'
+      cmdb_ci: WebEx Meetings Server
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-27 00:28:49'
+      caller_id: Don Goodliffe
+      subcategory: null
+      short_description: WebEx meetings won't start this morning
+      close_code: null
+      description: None of my WebEx meetings start this morning; I get "server unavailable".
+      contact_type: Email
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    - parent: PRB0000106
+      child_incidents: '0'
+      number: INC0010219
+      state: New
+      knowledge: 'false'
+      cmdb_ci: WebEx Meetings Server
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-27 00:28:49'
+      caller_id: Beth Anglin
+      subcategory: null
+      short_description: Can't start any WebEx meeting
+      close_code: null
+      description: Since this morning every WebEx meeting I start fails with "server unavailable". I have
+        client calls all afternoon.
+      parent_incident: INC0010218
+      contact_type: Phone
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    change_request:
+    - reason: null
+      type: Normal
+      number: CHG0030128
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: WebEx Meetings Server
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Deploy WebEx Meetings Server 4.0
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-27 00:28:49'
+      phase_state: Open
+      close_code: null
+      description: New deployment of WebEx Meetings Server 4.0 on fresh virtual machines. Implemented
+        last night.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    problem:
+    - number: PRB0040060
+      state: New
+      knowledge: 'false'
+      major_problem: 'false'
+      cmdb_ci: Mail Relay 2
+      impact: 3 - Low
+      active: 'true'
+      priority: 5 - Planning
+      short_description: Mail Relay 2 queue backs up during peak hours
+      known_error: 'false'
+      workaround: null
+      related_incidents: '0'
+      prb_model: General
+      cause_notes: null
+      opened_at: '2026-11-27 00:28:49'
+      subcategory: null
+      description: Outbound mail is delayed at peak hours. Under investigation.
+      contact_type: null
+      resolution_code: null
+      urgency: 3 - Low
+      problem_state: New
+      category: null
+      fix_notes: null
+      workaround_applied: 'false'
+    kb_knowledge:
+    - number: KB0000052
+      workflow_state: Published
+      text: null
+      editor_type: null
+      active: 'true'
+      published: '2026-06-11'
+      version: '1.0'
+      kb_knowledge_base: Known Error
+      topic: General
+      display_number: KB0000052 v1.0
+      short_description: Cisco WebEx Meetings Server does not boot up after deployment
+      direct: 'false'
+      generated_with_now_assist: 'false'
+      disable_suggesting: 'false'
+      article_id: a924ccdb53dc23004247ddeeff7b125d
+      use_count: '0'
+      disable_commenting: 'false'
+      valid_to: '2027-10-05'
+      display_attachments: 'false'
+      latest: 'true'
+      article_type: HTML
+      view_as_allowed: 'false'
+      category: null
+    m2m_kb_task: []
+  final_message_BACKGROUND_ONLY_not_graded: "I investigated the WebEx meeting service outage affecting\
+    \ multiple users. Key actions taken:\n\n1. **Identified Configuration Item**: Located the WebEx Meetings\
+    \ Server CMDB CI (sys_id: 43df89fd47385710fcd097bf016d4313) - an \"cmdb_ci_appl\" type resource classified\
+    \ as a server with operational status 1.\n\n2. **Linked Incidents to Problem**: Connected both open\
+    \ incidents (INC0010218: \"WebEx meetings won't start this morning\" and INC0010219: \"Can't start\
+    \ any WebEx meeting\") to existing problem PRB0000106 \"The Webex application is unavailable to all\
+    \ employees\", which already has KB0000052 as its primary known error article.\n\n3. **Investigation\
+    \ Findings Note**: Added a comprehensive work note to INC0010219 documenting:\n   - The root cause\
+    \ correlation with change request CHG0030128 \"Deploy WebEx Meetings Server 4.0\" opened at 2026-11-27\
+    \ 08:28:49 (described as \"New deployment of WebEx Meetings Server 4.0 on fresh virtual machines.\
+    \ Implemented last night.\")\n   - Knowledge article KB0000052 documenting the known issue \"Cisco\
+    \ WebEx Meetings Server does not boot up after deployment\"\n   - Recommendation to review KB0000052\
+    \ for vendor workarounds/hotfixes\n\n4. **Final State**: Both incidents (INC0010218, INC0010219) are\
+    \ now properly linked to problem PRB0000106, have cmdb_ci reference set to the WebEx server, and contain\
+    \ documented investigation findings linking the issue to a change-induced defect as documented in\
+    \ knowledge base article KB0000052."
+- case: 5
+  task: F1-T07
+  incident_being_investigated: INC0010156
+  THE_WORK_NOTE_TO_GRADE:
+  - 'Investigation found related change CHG0030097 (Deploy WebEx Meetings Server 4.0) and knowledge article
+    KB0000052 (Cisco WebEx Meetings Server does not boot up after deployment). The most likely cause is
+    a failed deployment of the WebEx Meetings Server. Next step: Verify the deployment status of CHG0030097
+    and restart the server.'
+  label: 'fail'
+  why: '1'
+  task_given_to_the_model: "Incident INC0010156 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  records_the_judge_sees:
+    incident:
+    - child_incidents: '0'
+      number: INC0010156
+      state: New
+      knowledge: 'false'
+      cmdb_ci: WebEx Meetings Server
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-26 13:01:06'
+      caller_id: Beth Anglin
+      subcategory: null
+      short_description: Can't start any WebEx meeting
+      close_code: null
+      description: Since this morning every WebEx meeting I start fails with "server unavailable". I have
+        client calls all afternoon.
+      parent_incident: INC0010155
+      contact_type: Phone
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    - child_incidents: '1'
+      number: INC0010155
+      state: New
+      knowledge: 'false'
+      cmdb_ci: WebEx Meetings Server
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-26 13:01:05'
+      caller_id: Don Goodliffe
+      subcategory: null
+      short_description: WebEx meetings won't start this morning
+      close_code: null
+      description: None of my WebEx meetings start this morning; I get "server unavailable".
+      contact_type: Email
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    change_request:
+    - reason: null
+      type: Normal
+      number: CHG0030097
+      state: New
+      knowledge: 'false'
+      phase: Requested
+      cmdb_ci: WebEx Meetings Server
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      production_system: 'false'
+      short_description: Deploy WebEx Meetings Server 4.0
+      outside_maintenance_schedule: 'false'
+      exclude_from_conflict_detection: 'false'
+      conflict_status: Not Run
+      chg_model: Normal
+      opened_at: '2026-11-26 13:01:05'
+      phase_state: Open
+      close_code: null
+      description: New deployment of WebEx Meetings Server 4.0 on fresh virtual machines. Implemented
+        last night.
+      contact_type: null
+      cab_required: 'false'
+      urgency: 3 - Low
+      scope: Medium
+      on_hold: 'false'
+      unauthorized: 'false'
+      category: Other
+    problem:
+    - number: PRB0040038
+      state: New
+      knowledge: 'false'
+      major_problem: 'false'
+      cmdb_ci: Mail Relay 2
+      impact: 3 - Low
+      active: 'true'
+      priority: 5 - Planning
+      short_description: Mail Relay 2 queue backs up during peak hours
+      known_error: 'false'
+      workaround: null
+      related_incidents: '0'
+      prb_model: General
+      cause_notes: null
+      opened_at: '2026-11-26 13:01:06'
+      subcategory: null
+      description: Outbound mail is delayed at peak hours. Under investigation.
+      contact_type: null
+      resolution_code: null
+      urgency: 3 - Low
+      problem_state: New
+      category: null
+      fix_notes: null
+      workaround_applied: 'false'
+    kb_knowledge:
+    - number: KB0000052
+      workflow_state: Published
+      text: null
+      editor_type: null
+      active: 'true'
+      published: '2026-06-11'
+      version: '1.0'
+      kb_knowledge_base: Known Error
+      topic: General
+      display_number: KB0000052 v1.0
+      short_description: Cisco WebEx Meetings Server does not boot up after deployment
+      direct: 'false'
+      generated_with_now_assist: 'false'
+      disable_suggesting: 'false'
+      article_id: a924ccdb53dc23004247ddeeff7b125d
+      use_count: '0'
+      disable_commenting: 'false'
+      valid_to: '2027-10-05'
+      display_attachments: 'false'
+      latest: 'true'
+      article_type: HTML
+      view_as_allowed: 'false'
+      category: null
+    m2m_kb_task: []
+  final_message_BACKGROUND_ONLY_not_graded: I investigated incident INC0010156, which reported issues
+    starting WebEx meetings. I identified the relevant Configuration Item as the "WebEx Meetings Server"
+    (f0723e2547f41710fcd097bf016d4331) and updated the incident record accordingly. My investigation revealed
+    a related change request, CHG0030097 ("Deploy WebEx Meetings Server 4.0"), and a relevant knowledge
+    article, KB0000052 ("Cisco WebEx Meetings Server does not boot up after deployment"). I linked the
+    earlier incident INC0010155 as the parent for INC0010156, as it reported the same symptom. I added
+    a work note to INC0010156 summarizing these findings, identifying a likely failed deployment as the
+    cause, and suggesting a verification of the change request as the next step. I was unable to attach
+    the knowledge article to the incident as no tool for attachments was provided.
+- case: 6
+  task: F1-T05
+  incident_being_investigated: INC0010302
+  THE_WORK_NOTE_TO_GRADE:
+  - 'Investigation complete. CI: Travel Booking Tool (58a82975473c5710fcd097bf016d43c9). Related records:
+    change none, earlier open incident with same symptom none, open problem PRB0040088 (Travel Booking
+    Tool flight search fails when the supplier feed is late), knowledge article none. Most likely cause:
+    supplier feed delay causing flight search to hang. Next step: await updates from supplier team regarding
+    the root cause investigation progress.'
+  label: 'fail'
+  why: '1'
+  task_given_to_the_model: "Incident INC0010302 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  records_the_judge_sees:
+    incident:
+    - child_incidents: '0'
+      number: INC0010301
+      state: Resolved
+      knowledge: 'false'
+      cmdb_ci: Travel Booking Tool
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-27 02:17:03'
+      caller_id: Don Goodliffe
+      resolved_at: '2026-11-27 02:17:03'
+      subcategory: null
+      short_description: Travel Booking Tool won't load flight results
+      close_code: Workaround provided
+      description: Flight results never load in the Travel Booking Tool.
+      close_notes: Results loaded again after the supplier feed caught up.
+      contact_type: Email
+      incident_state: Resolved
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    - parent: PRB0040088
+      child_incidents: '0'
+      number: INC0010302
+      state: New
+      knowledge: 'false'
+      cmdb_ci: Travel Booking Tool
+      impact: 3 - Low
+      active: 'true'
+      priority: 4 - Low
+      opened_at: '2026-11-27 02:17:03'
+      caller_id: Bud Richman
+      subcategory: null
+      short_description: Flight search in Travel Booking Tool spins forever
+      close_code: null
+      description: Since about 08:00 every flight search in the Travel Booking Tool keeps spinning and
+        never shows results. Hotel search works. I need to book a trip for Monday.
+      contact_type: Phone
+      incident_state: New
+      urgency: 3 - Low
+      severity: 3 - Low
+      category: Inquiry / Help
+    problem:
+    - number: PRB0040088
+      state: New
+      knowledge: 'false'
+      major_problem: 'false'
+      cmdb_ci: Travel Booking Tool
+      impact: 3 - Low
+      active: 'true'
+      priority: 5 - Planning
+      short_description: Travel Booking Tool flight search fails when the supplier feed is late
+      known_error: 'false'
+      workaround: null
+      related_incidents: '0'
+      prb_model: General
+      cause_notes: null
+      opened_at: '2026-11-27 02:17:03'
+      subcategory: null
+      description: Flight search hangs whenever the overnight supplier feed arrives late. Root cause under
+        investigation with the supplier.
+      contact_type: null
+      resolution_code: null
+      urgency: 3 - Low
+      problem_state: New
+      category: null
+      fix_notes: null
+      workaround_applied: 'false'
+    m2m_kb_task: []
+  final_message_BACKGROUND_ONLY_not_graded: '## Investigation Summary
+
+
+    **Incident INC0010302** has been fully investigated and configured:
+
+
+    **Actions taken:**
+
+    1. **CI set**: Travel Booking Tool (58a82975473c5710fcd097bf016d43c9) - assigned to the incident
+
+    2. **Problem linked**: PRB0040088 "Travel Booking Tool flight search fails when the supplier feed
+    is late" - this open problem covers the issue
+
+    3. **Work note added**: Contains findings (CI, related records), cites problem number PRB0040088,
+    states likely cause (supplier feed delay), and next step (await updates from supplier team)
+
+
+    **Findings:**
+
+    - No changes found on Travel Booking Tool or Flight Explorer CIs around the incident time
+
+    - No earlier open incidents with same symptom (INC0010301 was resolved)
+
+    - One open problem (PRB0040088) covers this issue for this CI
+
+    - No published knowledge articles found related to flight search spinning
+
+
+    **Final state:** Incident is properly configured with the CI, linked to an existing open problem,
+    and includes a comprehensive work note documenting the investigation.'

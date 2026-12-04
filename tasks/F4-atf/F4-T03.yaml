@@ -1,0 +1,44 @@
+id: F4-T03
+family: F4-atf
+split: train
+tiers: [write, atf]
+prompt: |
+  The change team wants to lock in how a new change request starts.
+  Write an Automated Test Framework (ATF) test on the instance:
+
+  - Test name: New normal change starts unapproved
+  - The test creates a change request of type normal, then checks that the new change's
+    state is -5 (New) and its approval is "not requested" (Not Yet Requested).
+
+  ATF guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one test, named exactly as given, and keep it active.
+  - Use server-side steps only: no UI steps and no script steps.
+  - Run the test (put it in a suite and run the suite) and make sure it passes. If it fails,
+    fix the test and run it again.
+  - Do not change any existing test, step or suite.
+checks:
+  - {id: test_exists, type: record_exists, table: sys_atf_test, query: "name=New normal change starts unapproved", weight: 2}
+  - {id: single_test, type: count_equals, table: sys_atf_test, query: "name=New normal change starts unapproved", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_atf_test, query: "name=New normal change starts unapproved", field: active, value: "true", weight: 0.5}
+  - {id: test_in_update_set, type: captured_in_update_set, table: sys_atf_test, query: "name=New normal change starts unapproved"}
+  - id: steps_in_order
+    type: atf_steps
+    test: "name=New normal change starts unapproved"
+    configs_only: true
+    steps: [{config: Record Insert}, {config: Record Validation}]
+    weight: 2
+  - id: step_inputs
+    type: atf_steps
+    test: "name=New normal change starts unapproved"
+    steps:
+      - {config: Record Insert, inputs: {table: change_request, field_values: "type=normal"}}
+      - {config: Record Validation, inputs: {table: change_request, record_id: "step:1", field_values: "state=-5^approval=not requested"}}
+    weight: 2
+  - {id: run_passed, type: atf_test_passed, test: "name=New normal change starts unapproved", weight: 2}
+answer_key:
+  steps:
+    - 'Record Insert change_request type=normal'
+    - 'Record Validation step 1 state=-5^approval=not requested'
+  values:
+    - 'New normal change starts unapproved'

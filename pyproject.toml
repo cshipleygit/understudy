@@ -1,0 +1,75 @@
+[project]
+name = "understudy"
+version = "1.0.0"
+description = "Measures how much of a frontier model's ServiceNow skill transfers to small local models through distilled agent skills."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Chance Shipley" }]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic==2.14.0",
+    "httpx==0.28.1",
+    "matplotlib==3.11.2",
+    "mcp==2.3.0",
+    "ollama==0.6.3",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+    "typer==0.29.2",
+]
+
+[project.scripts]
+understudy = "understudy.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright==1.1.414",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "types-pyyaml==6.0.12.20261122",
+]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes
+    "I",       # isort
+    "B",       # bugbear
+    "UP",      # pyupgrade
+    "S",       # bandit: shell=True, eval/exec, hard-coded secrets
+    "SIM",     # simplify
+    "RUF",     # ruff-specific
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["understudy", "mock_mcp", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is how pytest works
+
+# ---------------------------------------------------------------- pyright
+[tool.pyright]
+include = ["src", "tests", "mock_mcp", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+strict = ["src"]
+venvPath = "."
+venv = ".venv"
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+markers = [
+    "ollama: needs a running local Ollama (opt-in: -m ollama)",
+]

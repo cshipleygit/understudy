@@ -1,0 +1,48 @@
+id: F3-T04
+family: F3-business-rule
+split: test
+tiers: [write, elevated]
+prompt: |
+  The asset team wants a note on new hardware incidents, without slowing down saves.
+  Build this business rule on the instance:
+
+  - Rule name: Hardware asset check
+  - Table: incident. Runs asynchronously (async), after an incident is created (not on
+    updates). Order: 400.
+  - Behaviour: when a new incident has the category Hardware, add this work note:
+    Asset check queued for the service desk.
+  - Incidents of any other category are left alone.
+
+  Business rule guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one business rule, named exactly as given, and make sure it is active.
+  - Use the table, timing, order and note text exactly as given.
+  - Don't change any other business rule or any other record.
+checks:
+  - {id: rule_exists, type: record_exists, table: sys_script, query: "name=Hardware asset check^collection=incident", weight: 2}
+  - {id: single_rule, type: count_equals, table: sys_script, query: "name=Hardware asset check", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_script, query: "name=Hardware asset check", field: active, value: "true"}
+  - {id: when_async, type: field_in, table: sys_script, query: "name=Hardware asset check", field: when, values: [async_always, async], weight: 2}
+  - {id: order, type: field_equals, table: sys_script, query: "name=Hardware asset check", field: order, value: "400", weight: 0.5}
+  - {id: rule_in_update_set, type: captured_in_update_set, table: sys_script, query: "name=Hardware asset check"}
+  - id: fires_on_hardware
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} hardware insert", category: hardware, impact: "3", urgency: "3"}
+    note_contains: "Asset check queued for the service desk."
+    wait_s: 30
+    weight: 2
+  - id: other_category_untouched
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} network insert", category: network, impact: "3", urgency: "3"}
+    notes: 0
+    settle_s: 15
+    weight: 2
+answer_key:
+  rule: Hardware asset check
+  table: incident
+  when: async_always
+  order: "400"
+  condition: category=hardware
+  note: "Asset check queued for the service desk."

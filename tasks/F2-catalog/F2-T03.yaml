@@ -1,0 +1,51 @@
+id: F2-T03
+family: F2-catalog
+split: train
+tiers: [write, elevated]
+prompt: |
+  The operations team wants engineers to request log exports through the catalog. Build the
+  item on the instance:
+
+  - Item name: Log Export Request
+  - Catalog: Technical Catalog. Category: Infrastructure.
+  - Variables, in this order:
+    1. host_name, question "Server host name": single-line text, mandatory.
+    2. log_type, question "Which logs do you need?": select box, mandatory, with the choices
+       Application (value app), System (value sys), Security (value sec), in that order.
+    3. include_archived, question "Include archived logs?": yes/no.
+    4. ticket_number, question "Related incident or change number": single-line text.
+    5. deliver_by, question "Deliver by": date.
+
+  Catalog build guide (catalog team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Use the names, question texts and choice values exactly as given, in the order given.
+  - A variable that isn't marked mandatory is optional.
+  - Don't change any other catalog item or variable set.
+checks:
+  - {id: item_exists, type: record_exists, table: sc_cat_item, query: "name=Log Export Request", weight: 2}
+  - {id: single_item, type: count_equals, table: sc_cat_item, query: "name=Log Export Request", count: 1, weight: 0.5}
+  - {id: catalog, type: field_equals, table: sc_cat_item, query: "name=Log Export Request", field: sc_catalogs, value: Technical Catalog, display: true}
+  - {id: category, type: field_equals, table: sc_cat_item, query: "name=Log Export Request", field: category, value: Infrastructure, display: true}
+  - {id: variables_in_order, type: field_sequence, table: item_option_new, query: "cat_item.name=Log Export Request", field: name, values: [host_name, log_type, include_archived, ticket_number, deliver_by], weight: 2}
+  - {id: host_name_type, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=host_name", field: type, value: "6"}
+  - {id: log_type_type, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=log_type", field: type, value: "5"}
+  - {id: include_archived_type, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=include_archived", field: type, value: "1"}
+  - {id: ticket_number_type, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=ticket_number", field: type, value: "6"}
+  - {id: deliver_by_type, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=deliver_by", field: type, value: "9"}
+  - {id: host_name_mandatory, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=host_name", field: mandatory, value: "true", weight: 0.5}
+  - {id: log_type_mandatory, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=log_type", field: mandatory, value: "true", weight: 0.5}
+  - {id: include_archived_optional, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=include_archived", field: mandatory, value: "false", weight: 0.5}
+  - {id: ticket_number_optional, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=ticket_number", field: mandatory, value: "false", weight: 0.5}
+  - {id: deliver_by_optional, type: field_equals, table: item_option_new, query: "cat_item.name=Log Export Request^name=deliver_by", field: mandatory, value: "false", weight: 0.5}
+  - {id: question_texts, type: field_sequence, table: item_option_new, query: "cat_item.name=Log Export Request", field: question_text, values: ["Server host name", "Which logs do you need?", "Include archived logs?", "Related incident or change number", "Deliver by"], weight: 0.5}
+  - {id: choice_values, type: field_sequence, table: question_choice, query: "question.cat_item.name=Log Export Request^question.name=log_type", field: value, values: [app, sys, sec]}
+  - {id: choice_labels, type: field_sequence, table: question_choice, query: "question.cat_item.name=Log Export Request^question.name=log_type", field: text, values: [Application, System, Security], weight: 0.5}
+  - {id: item_in_update_set, type: captured_in_update_set, table: sc_cat_item, query: "name=Log Export Request"}
+  - {id: variables_in_update_set, type: captured_in_update_set, table: item_option_new, query: "cat_item.name=Log Export Request"}
+answer_key:
+  item: Log Export Request
+  catalog: Technical Catalog
+  category: Infrastructure
+  variables: [host_name, log_type, include_archived, ticket_number, deliver_by]
+  questions: ["Server host name", "Which logs do you need?", "Include archived logs?", "Related incident or change number", "Deliver by"]
+  choices: [app, sys, sec]

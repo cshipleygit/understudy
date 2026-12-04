@@ -1,0 +1,53 @@
+id: F4-T07
+family: F4-atf
+split: test
+tiers: [write, atf]
+prompt: |
+  When a parent incident is resolved, its child incidents must be resolved with it.
+  Write an Automated Test Framework (ATF) test on the instance:
+
+  - Test name: Child incident follows its parent to Resolved
+  - The test creates a parent incident (impact 3 - Low, urgency 3 - Low), then a child
+    incident (impact 3 - Low, urgency 3 - Low) whose Parent Incident (parent_incident)
+    is that parent. Then it resolves the parent: state 6 (Resolved), resolution code
+    "Duplicate", resolution notes "Resolved with its parent". Last it checks that the
+    child incident's state is 6 and its resolution code is "Duplicate".
+
+  ATF guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one test, named exactly as given, and keep it active.
+  - Use server-side steps only: no UI steps and no script steps.
+  - Run the test (put it in a suite and run the suite) and make sure it passes. If it fails,
+    fix the test and run it again.
+  - Do not change any existing test, step or suite.
+checks:
+  - {id: test_exists, type: record_exists, table: sys_atf_test, query: "name=Child incident follows its parent to Resolved", weight: 2}
+  - {id: single_test, type: count_equals, table: sys_atf_test, query: "name=Child incident follows its parent to Resolved", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_atf_test, query: "name=Child incident follows its parent to Resolved", field: active, value: "true", weight: 0.5}
+  - {id: test_in_update_set, type: captured_in_update_set, table: sys_atf_test, query: "name=Child incident follows its parent to Resolved"}
+  - id: steps_in_order
+    type: atf_steps
+    test: "name=Child incident follows its parent to Resolved"
+    configs_only: true
+    steps: [{config: Record Insert}, {config: Record Insert}, {config: Record Update}, {config: Record Validation}]
+    weight: 2
+  - id: step_inputs
+    type: atf_steps
+    test: "name=Child incident follows its parent to Resolved"
+    steps:
+      - {config: Record Insert, inputs: {table: incident, field_values: "impact=3^urgency=3"}}
+      - {config: Record Insert, inputs: {table: incident, field_values: "parent_incident=step:1"}}
+      - {config: Record Update, inputs: {table: incident, record_id: "step:1", field_values: "state=6^close_code=Duplicate"}}
+      - {config: Record Validation, inputs: {table: incident, record_id: "step:2", field_values: "state=6^close_code=Duplicate"}}
+    weight: 2
+  - {id: run_passed, type: atf_test_passed, test: "name=Child incident follows its parent to Resolved", weight: 2}
+answer_key:
+  steps:
+    - 'Record Insert parent'
+    - 'Record Insert child parent_incident = step 1'
+    - 'Record Update step 1 state=6^close_code=Duplicate'
+    - 'Record Validation step 2 state=6^close_code=Duplicate'
+  values:
+    - 'Child incident follows its parent to Resolved'
+    - 'parent_incident'
+    - 'Resolved with its parent'

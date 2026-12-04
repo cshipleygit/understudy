@@ -1,0 +1,66 @@
+{
+  "family": "F1-incident",
+  "version": "v1",
+  "created": "2026-11-26T20:24:05+00:00",
+  "distiller_model": "claude-opus-5-5",
+  "prompt_version": "distill-v1.1",
+  "prompt_template_sha256": "dbe93f2d6f0b74d575919d51e278e9345aa7d6f0b8ecc4fe62bb79086aaf5736",
+  "prompt_sha256": "2b2878239f3c8009c0a5a5e5e70d0579c1c571839dcbf0c56b9f3a7c4959a1eb",
+  "traces": [
+    {
+      "run_id": "20261126-144634-F1-T03-claude-opus-5-5-C0-9959",
+      "task": "F1-T03",
+      "success": true
+    },
+    {
+      "run_id": "20261126-144843-F1-T03-claude-opus-5-5-C0-fe21",
+      "task": "F1-T03",
+      "success": true
+    },
+    {
+      "run_id": "20261126-144947-F1-T01-claude-opus-5-5-C0-14c8",
+      "task": "F1-T01",
+      "success": true
+    },
+    {
+      "run_id": "20261126-145048-F1-T01-claude-opus-5-5-C0-783a",
+      "task": "F1-T01",
+      "success": true
+    },
+    {
+      "run_id": "20261126-145142-F1-T02-claude-opus-5-5-C0-42c9",
+      "task": "F1-T02",
+      "success": true
+    },
+    {
+      "run_id": "20261126-145252-F1-T02-claude-opus-5-5-C0-3844",
+      "task": "F1-T02",
+      "success": true
+    },
+    {
+      "run_id": "20261126-145358-F1-T08-claude-opus-5-5-C0-a258",
+      "task": "F1-T08",
+      "success": true
+    },
+    {
+      "run_id": "20261126-145503-F1-T08-claude-opus-5-5-C0-cfe5",
+      "task": "F1-T08",
+      "success": true
+    }
+  ],
+  "process": "try 1 (prompt v1): 2 calls, 3,424 -> 2,093 tokens, no drafts kept; try 2 (prompt v1.1): 3 calls, 2,886 -> 2,060 -> 1,533 tokens; trim of try-2 attempt 3 (draft only, no traces): 1,420 tokens",
+  "trimmed_from_draft": {
+    "path": "runs\\distill_drafts\\F1-incident-v1-full\\attempt3.md",
+    "sha256": "2f845105f673d5428bc23fc55cb7289d053b105364d691c6a78996df20e249b7"
+  },
+  "skill_sha256": "84326f72cd1e60ab0f735ed12ab6452376371fc1a5bb392d1e971ed9147f4b3c",
+  "skill_tokens": 1420,
+  "token_limit": 1500,
+  "token_counter": "Anthropic count_tokens (claude-opus-5-5)",
+  "cost_usd": 1.177708,
+  "ledger_calls": 6,
+  "leakcheck": {
+    "passed": true,
+    "hits": []
+  }
+}

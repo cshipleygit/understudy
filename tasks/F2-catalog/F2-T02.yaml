@@ -1,0 +1,54 @@
+id: F2-T02
+family: F2-catalog
+split: train
+tiers: [write, elevated]
+prompt: |
+  Reception wants visitors to be able to request guest Wi-Fi through the catalog. Build the
+  item on the instance:
+
+  - Item name: Visitor Wi-Fi Access
+  - Catalog: Service Catalog. Category: Security and Access.
+  - Variables, in this order:
+    1. visitor_name, question "Visitor's full name": single-line text, mandatory.
+    2. host, question "Who is hosting the visitor?": reference to a user (sys_user),
+       mandatory.
+    3. visit_date, question "Date of the visit": date, mandatory.
+    4. access_length, question "How long is access needed?": select box with the choices
+       One day (value one_day), One week (value one_week), One month (value one_month),
+       in that order.
+    5. purpose, question "Purpose of the visit": multi-line text.
+
+  Catalog build guide (catalog team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Use the names, question texts and choice values exactly as given, in the order given.
+  - A variable that isn't marked mandatory is optional.
+  - Don't change any other catalog item or variable set.
+checks:
+  - {id: item_exists, type: record_exists, table: sc_cat_item, query: "name=Visitor Wi-Fi Access", weight: 2}
+  - {id: single_item, type: count_equals, table: sc_cat_item, query: "name=Visitor Wi-Fi Access", count: 1, weight: 0.5}
+  - {id: catalog, type: field_equals, table: sc_cat_item, query: "name=Visitor Wi-Fi Access", field: sc_catalogs, value: Service Catalog, display: true}
+  - {id: category, type: field_equals, table: sc_cat_item, query: "name=Visitor Wi-Fi Access", field: category, value: Security and Access, display: true}
+  - {id: variables_in_order, type: field_sequence, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access", field: name, values: [visitor_name, host, visit_date, access_length, purpose], weight: 2}
+  - {id: visitor_name_type, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=visitor_name", field: type, value: "6"}
+  - {id: host_type, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=host", field: type, value: "8"}
+  - {id: host_reference, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=host", field: reference, value: sys_user}
+  - {id: visit_date_type, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=visit_date", field: type, value: "9"}
+  - {id: access_length_type, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=access_length", field: type, value: "5"}
+  - {id: purpose_type, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=purpose", field: type, value: "2"}
+  - {id: visitor_name_mandatory, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=visitor_name", field: mandatory, value: "true", weight: 0.5}
+  - {id: host_mandatory, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=host", field: mandatory, value: "true", weight: 0.5}
+  - {id: visit_date_mandatory, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=visit_date", field: mandatory, value: "true", weight: 0.5}
+  - {id: access_length_optional, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=access_length", field: mandatory, value: "false", weight: 0.5}
+  - {id: purpose_optional, type: field_equals, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access^name=purpose", field: mandatory, value: "false", weight: 0.5}
+  - {id: question_texts, type: field_sequence, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access", field: question_text, values: ["Visitor's full name", "Who is hosting the visitor?", "Date of the visit", "How long is access needed?", "Purpose of the visit"], weight: 0.5}
+  - {id: choice_values, type: field_sequence, table: question_choice, query: "question.cat_item.name=Visitor Wi-Fi Access^question.name=access_length", field: value, values: [one_day, one_week, one_month]}
+  - {id: choice_labels, type: field_sequence, table: question_choice, query: "question.cat_item.name=Visitor Wi-Fi Access^question.name=access_length", field: text, values: [One day, One week, One month], weight: 0.5}
+  - {id: item_in_update_set, type: captured_in_update_set, table: sc_cat_item, query: "name=Visitor Wi-Fi Access"}
+  - {id: variables_in_update_set, type: captured_in_update_set, table: item_option_new, query: "cat_item.name=Visitor Wi-Fi Access"}
+answer_key:
+  item: Visitor Wi-Fi Access
+  catalog: Service Catalog
+  category: Security and Access
+  variables: [visitor_name, host, visit_date, access_length, purpose]
+  questions: ["Visitor's full name", "Who is hosting the visitor?", "Date of the visit", "How long is access needed?", "Purpose of the visit"]
+  choices: [one_day, one_week, one_month]

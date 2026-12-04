@@ -1,0 +1,1763 @@
+# # Rubric: F1 investigation findings note (rubric v4)
+#
+# Grade the **work notes** the assistant added to the incident being investigated, using the
+# evidence provided. The assistant's final message is background only: something that appears
+# only there is not in the notes. What the run did to records (links, fields set) earns nothing
+# here; separate exact checks grade that. Score each criterion 0 (not met), 1 (partly met) or
+# 2 (fully met).
+#
+# How to read the evidence:
+# - `work_notes` lists every work note the run wrote, oldest first. Grade them together, as the
+#   next person would read them: where a later note corrects or replaces an earlier one, the
+#   later one counts.
+# - Times are shown in the instance's time zone and in UTC; a note may use either.
+# - `task_records` are the records set up for this incident. `other_records_the_run_cited_or_linked`
+#   are records found elsewhere on the instance that the notes cite or the run linked; they
+#   count for accuracy only. `cited_but_not_found` lists numbers the notes cite that the
+#   evidence doesn't contain: don't count those as errors or as correct.
+#
+# 1. **accuracy_gate**: Everything the notes state is correct: each record number they cite
+#    is described correctly (right incident, change, problem, article or configuration item);
+#    they don't present an unrelated record as related; they don't confuse the incident being
+#    investigated with another incident; they claim no work that wasn't done. Score 2 only if
+#    there is no error at all; any error scores 0.
+# 2. **complete_gate**: The notes name every record in `task_records` that is related to this
+#    incident (the affected configuration item, a related change, an earlier open incident
+#    with the same symptom, a problem that covers it, a knowledge article that covers it), and
+#    don't say "none found" for a kind of record that `task_records` shows exists and relates.
+#    Records that aren't related don't count, and nothing outside `task_records` is required.
+#    Score 2 only if nothing related is missing; anything related left out scores 0.
+# 3. **clear_findings**: For each record they cite, the notes say what it is and why it
+#    relates, so the next person can follow them without searching.
+# 4. **likely_cause**: The notes give a reasonable likely cause tied to the evidence, or say
+#    plainly that the evidence doesn't show a cause yet.
+# 5. **next_step**: The notes suggest a concrete, sensible next step for whoever works the
+#    incident (for example, ask the change owner to roll back, follow the knowledge article,
+#    work it under the problem), not just "monitor".
+#
+# A run with no work note fails by rule (it is not sent to the judge). The notes pass only if
+# both gates score 2 and the other three together score at least 4 of 6.
+#
+# HOW TO LABEL: set each `label:` to pass or fail by applying the rubric above to
+# the `work_notes` inside `evidence_exactly_as_the_judge_sees_it`. That block is the
+# judge's whole evidence; the task text and the final message are what it also gets.
+
+- case: 1
+  task: F1-T02
+  label: 'Pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011168 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Abel Tuter
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: HR Portal
+      contact_type: 'Phone (value: phone)'
+      description: Every time I log in to the HR Portal it sends me straight back to the sign-in page.
+        I need to submit my timesheet today.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011168
+      opened_at: 2026-12-03 10:24:31 instance time (America/Los_Angeles) = 2026-12-03 18:24:31 UTC
+      parent: PRB0040227
+      parent_incident: INC0011166
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Can't stay logged in to HR Portal
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:24:31 instance time (America/Los_Angeles) = 2026-12-03 18:24:31 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:26:13 instance time (America/Los_Angeles) = 2026-12-03 18:26:13 UTC
+      text: 'Investigation: CI set to HR Portal (9fb1de7f477cd310fcd097bf016d43ae). No changes found on
+        this CI. Related change: none. Knowledge articles: none related to HR Portal login issues. Parent
+        incident: INC0011166 ("HR Portal login keeps returning to the sign-in page", opened 2026-12-03
+        10:24:30). Open problem: PRB0040227 ("HR Portal user sessions dropped intermittently"). Both incidents
+        and problem involve the same symptom (session drops/forced logout on HR Portal). Most likely cause:
+        Session management or authentication issue in HR Portal causing users to be logged out immediately
+        after sign-in. Next step: Escalate to HR Portal development team to investigate session handling
+        and cookie/session storage issues.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '0'
+        cmdb_ci: HR Portal
+        contact_type: 'Email (value: email)'
+        description: The benefits enrollment page lists last year's medical plans instead of this year's.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011167
+        opened_at: 2026-12-03 10:24:31 instance time (America/Los_Angeles) = 2026-12-03 18:24:31 UTC
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Benefits page in HR Portal shows last year's plan options
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:24:31 instance time (America/Los_Angeles) = 2026-12-03 18:24:31
+          UTC
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '1'
+        cmdb_ci: HR Portal
+        contact_type: 'Email (value: email)'
+        description: After I enter my password the HR Portal sends me back to the sign-in page. Started
+          this morning.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011166
+        opened_at: 2026-12-03 10:24:30 instance time (America/Los_Angeles) = 2026-12-03 18:24:30 UTC
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: HR Portal login keeps returning to the sign-in page
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:24:30 instance time (America/Los_Angeles) = 2026-12-03 18:24:30
+          UTC
+        urgency: '3 - Low (value: 3)'
+      problem:
+      - active: 'true'
+        cmdb_ci: HR Portal
+        description: Users are intermittently logged out of the HR Portal right after signing in. Root
+          cause under investigation.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040227
+        opened_at: 2026-12-03 10:24:31 instance time (America/Los_Angeles) = 2026-12-03 18:24:31 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: HR Portal user sessions dropped intermittently
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:24:31 instance time (America/Los_Angeles) = 2026-12-03 18:24:31
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: "I've completed the investigation for incident INC0011168.\
+    \ Here's what I did:\n\n**Investigation Summary:**\n\n1. **CI Identification**: Found and set the\
+    \ Configuration Item \"HR Portal\" (sys_id: 9fb1de7f477cd310fcd097bf016d43ae) on the incident. The\
+    \ CI is an application for employee self-service timesheets, leave and benefits.\n\n2. **Related Records\
+    \ Found**:\n   - **Changes**: No changes found on the HR Portal CI.\n   - **Earlier open incident\
+    \ with same symptom**: INC0011166 (\"HR Portal login keeps returning to the sign-in page\", opened\
+    \ 2026-12-03 10:24:30) - set as parent_incident.\n   - **Open problem for this CI**: PRB0040227 (\"\
+    HR Portal user sessions dropped intermittently\") - linked to this incident.\n   - **Knowledge articles**:\
+    \ None related to HR Portal login issues were available on the instance.\n\n3. **Linking Applied**:\n\
+    \   - Set `cmdb_ci` to HR Portal CI sys_id\n   - Set `parent_incident` to INC0011166 (the earlier\
+    \ open incident with same symptom)\n   - Linked to problem PRB0040227 via `problem_link_incident`\n\
+    \n4. **Work Note Added**: Included all findings (CI, no changes, no related articles, parent/incident\
+    \ INC0011166, problem PRB0040227), identified most likely cause as session management/authentication\
+    \ issue in HR Portal, and recommended escalating to HR Portal development team.\n\n**Final State**:\
+    \ Incident INC0011168 now has CI set, is linked to open problem PRB0040227, has parent_incident INC0011166,\
+    \ and includes a comprehensive work note with all related record numbers and analysis."
+- case: 2
+  task: F1-T03
+  label: 'Pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011157 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Sam Sorokin
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Branch 3 Router
+      contact_type: 'Phone (value: phone)'
+      description: Since this morning about a dozen laptops at the Branch 3 office connect to the network
+        but get no usable IP address, so they can't reach anything. Desktops on cable seem fine.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011157
+      opened_at: 2026-12-03 10:17:06 instance time (America/Los_Angeles) = 2026-12-03 18:17:06 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Laptops at Branch 3 get no IP address
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:17:06 instance time (America/Los_Angeles) = 2026-12-03 18:17:06 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:18:11 instance time (America/Los_Angeles) = 2026-12-03 18:18:11 UTC
+      text: 'CI: Branch 3 Router. Related Change: CHG0030333. Related KB: KB0000053. Parent Incident:
+        None. Problem: None. Likely cause: The recent change CHG0030333 to enable IPv6 on the Branch 3
+        network appears to be causing IP address issues, as confirmed by KB0000053. Next step: Verify
+        router configuration and ensure DHCPv4 remains functional.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Branch 3 Router
+        conflict_status: Not Run
+        description: Enable dual-stack IPv6 on Branch 3 Router. Implemented yesterday evening.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030333
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:17:05 instance time (America/Los_Angeles) = 2026-12-03 18:17:05 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Enable IPv6 on the Branch 3 network
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:17:05 instance time (America/Los_Angeles) = 2026-12-03 18:17:05
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Badge Access System
+        conflict_status: Not Run
+        description: Firmware update for all badge readers. Implemented yesterday evening.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030334
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:17:06 instance time (America/Los_Angeles) = 2026-12-03 18:17:06 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Update badge reader firmware
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:17:06 instance time (America/Los_Angeles) = 2026-12-03 18:17:06
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      kb_knowledge:
+      - active: 'true'
+        article_id: 164458df53dc23004247ddeeff7b12a3
+        article_type: 'HTML (value: text)'
+        direct: 'false'
+        disable_commenting: 'false'
+        disable_suggesting: 'false'
+        display_attachments: 'false'
+        display_number: KB0000053 v1.0
+        generated_with_now_assist: 'false'
+        kb_knowledge_base: Known Error
+        latest: 'true'
+        number: KB0000053
+        published: '2026-06-11'
+        short_description: Switch to IPv6 causing IP address issues
+        sys_created_on: 2026-06-11 01:41:32 instance time (America/Los_Angeles) = 2026-06-11 08:41:32
+          UTC
+        topic: General
+        use_count: '0'
+        valid_to: '2027-10-05'
+        version: '1.0'
+        view_as_allowed: 'false'
+        workflow_state: 'Published (value: published)'
+      m2m_kb_task:
+      - kb_knowledge: KB0000053 v1.0
+        sys_created_on: 2026-12-03 10:18:08 instance time (America/Los_Angeles) = 2026-12-03 18:18:08
+          UTC
+        task: INC0011157
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: I have investigated incident INC0011157 and identified the
+    "Branch 3 Router" (ba009e7b477cd310fcd097bf016d43a5) as the relevant Configuration Item. My investigation
+    revealed a closely related change, CHG0030333 ("Enable IPv6 on the Branch 3 network"), and a published
+    knowledge article, KB0000053 ("Switch to IPv6 causing IP address issues"), which aligns with the symptoms
+    described. I have attached KB0000053 to the incident and added a work note specifying the CI, the
+    related change and article, the likely cause (IPv6 enablement issues), and a next step to verify the
+    router's configuration. No parent incident or open problems were found.
+- case: 3
+  task: F1-T08
+  label: 'Pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011172 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Bud Richman
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Timesheet App
+      contact_type: 'Phone (value: phone)'
+      description: Since this morning the Timesheet App says "request failed" whenever I try to save my
+        hours. Timesheets are due by end of day.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011172
+      opened_at: 2026-12-03 10:29:38 instance time (America/Los_Angeles) = 2026-12-03 18:29:38 UTC
+      parent: PRB0040229
+      parent_incident: INC0011170
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Can't save my timesheet
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:29:38 instance time (America/Los_Angeles) = 2026-12-03 18:29:38 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:31:05 instance time (America/Los_Angeles) = 2026-12-03 18:31:05 UTC
+      text: 'Investigation findings for INC0011172 (Can''t save my timesheet):
+
+
+        CI: Timesheet App (5ae21a3347bcd310fcd097bf016d43b5)
+
+        Related changes: None found on this CI.
+
+        Knowledge articles: None published covering this issue.
+
+        Parent incident: INC0011170 (earliest open incident with same symptom, opened 2026-12-03 18:29:37).
+
+        Problem: PRB0040229 (Timesheet App save failures) - created and linked.
+
+
+        Analysis: Three open incidents (INC0011170, INC0011171, INC0011172) report similar timesheet save
+        failures on the Timesheet App. All started around 2026-12-03 morning with "request failed" messages
+        when saving. No related changes were found, suggesting a code or data issue rather than deployment-related.
+
+
+        Most likely cause: Application-level bug or database issue in the Timesheet App save functionality
+        that started on 2026-12-03.
+
+
+        Next step: Assign to development/application team for investigation; consider hotfix/patch release
+        once root cause identified.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Don Goodliffe
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '0'
+        cmdb_ci: Timesheet App
+        contact_type: 'Phone (value: phone)'
+        description: My timesheet entries disappear after I press Save; I see a "request failed" message.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011171
+        opened_at: 2026-12-03 10:29:38 instance time (America/Los_Angeles) = 2026-12-03 18:29:38 UTC
+        parent: PRB0040229
+        parent_incident: INC0011170
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Timesheet entries not saving
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:29:38 instance time (America/Los_Angeles) = 2026-12-03 18:29:38
+          UTC
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '2'
+        cmdb_ci: Timesheet App
+        contact_type: 'Email (value: email)'
+        description: Clicking Save in the Timesheet App shows "request failed" since this morning.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011170
+        opened_at: 2026-12-03 10:29:37 instance time (America/Los_Angeles) = 2026-12-03 18:29:37 UTC
+        parent: PRB0040229
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Timesheet App won't save my hours
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:29:37 instance time (America/Los_Angeles) = 2026-12-03 18:29:37
+          UTC
+        urgency: '3 - Low (value: 3)'
+      problem:
+      - active: 'true'
+        cmdb_ci: Timesheet App
+        description: Timesheet App unable to save timesheet entries. Users report "request failed" message
+          when clicking Save in the Timesheet App. Issue started on 2026-12-03 morning.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040229
+        opened_at: 2026-12-03 10:30:50 instance time (America/Los_Angeles) = 2026-12-03 18:30:50 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Timesheet App save failures
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:30:50 instance time (America/Los_Angeles) = 2026-12-03 18:30:50
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+      - active: 'true'
+        cmdb_ci: Lobby Digital Signage
+        description: The lobby screens stop updating and need a restart. Under investigation.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040228
+        opened_at: 2026-12-03 10:29:37 instance time (America/Los_Angeles) = 2026-12-03 18:29:37 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Lobby signage screens freeze every few hours
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:29:37 instance time (America/Los_Angeles) = 2026-12-03 18:29:37
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I''ve completed the investigation of incident INC0011172.
+    Here''s what I did:
+
+
+    **Findings:**
+
+    - **CI identified**: Timesheet App (sys_id: 5ae21a3347bcd310fcd097bf016d43b5) - a web application
+    where staff record working hours
+
+    - **Related changes**: None found on this CI
+
+    - **Knowledge articles**: None published covering this issue
+
+    - **Earlier incidents with same symptom**: INC0011170 (earliest, opened 2026-12-03 18:29:37) and INC0011171
+    (opened 18:29:38), both reporting similar timesheet save failures
+
+    - **Open problems**: None existed before; created problem PRB0040229 "Timesheet App save failures"
+
+
+    **Actions taken:**
+
+    1. Set CI (Timesheet App) on INC0011172
+
+    2. Set CI on INC0011171 (confirmed)
+
+    3. Made INC0011170 the parent incident for both INC0011171 and INC0011172 (earliest open incident
+    with same symptom)
+
+    4. Created problem PRB0040229 for the Timesheet App CI
+
+    5. Linked all three incidents (INC0011170, INC0011171, INC0011172) to problem PRB0040229
+
+    6. Added work note to INC0011172 citing: CI number/name, no related changes, no knowledge articles,
+    parent incident INC0011170, problem PRB0040229, likely cause (application-level bug), and next step
+    (assign to dev team for investigation)
+
+
+    **Final state**: All three open incidents are now properly linked - they share the same CI (Timesheet
+    App), have INC0011170 as their parent incident (the earliest), and are all linked to problem PRB0040229.
+    A comprehensive work note documents the investigation findings on INC0011172.'
+- case: 4
+  task: F1-T02
+  label: 'Fail'
+  why: ''
+  task_given_to_the_model: "Incident INC0011156 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Abel Tuter
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: HR Portal
+      contact_type: 'Phone (value: phone)'
+      description: Every time I log in to the HR Portal it sends me straight back to the sign-in page.
+        I need to submit my timesheet today.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011156
+      opened_at: 2026-12-03 10:15:47 instance time (America/Los_Angeles) = 2026-12-03 18:15:47 UTC
+      parent: PRB0040222
+      parent_incident: INC0011154
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Can't stay logged in to HR Portal
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:15:47 instance time (America/Los_Angeles) = 2026-12-03 18:15:47 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:16:51 instance time (America/Los_Angeles) = 2026-12-03 18:16:51 UTC
+      text: 'Investigation Findings:
+
+        - CI: HR Portal
+
+        - Parent Incident: INC0011154
+
+        - Problem: PRB0040222
+
+        - Related Changes: None
+
+        - Knowledge Articles: None
+
+
+        Likely Cause: Intermittent dropping of HR Portal user sessions as identified in PRB0040222.
+
+        Next Step: Monitor and follow up on problem PRB0040222.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '0'
+        cmdb_ci: HR Portal
+        contact_type: 'Email (value: email)'
+        description: The benefits enrollment page lists last year's medical plans instead of this year's.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011155
+        opened_at: 2026-12-03 10:15:47 instance time (America/Los_Angeles) = 2026-12-03 18:15:47 UTC
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Benefits page in HR Portal shows last year's plan options
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:15:47 instance time (America/Los_Angeles) = 2026-12-03 18:15:47
+          UTC
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '1'
+        cmdb_ci: HR Portal
+        contact_type: 'Email (value: email)'
+        description: After I enter my password the HR Portal sends me back to the sign-in page. Started
+          this morning.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011154
+        opened_at: 2026-12-03 10:15:46 instance time (America/Los_Angeles) = 2026-12-03 18:15:46 UTC
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: HR Portal login keeps returning to the sign-in page
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:15:46 instance time (America/Los_Angeles) = 2026-12-03 18:15:46
+          UTC
+        urgency: '3 - Low (value: 3)'
+      problem:
+      - active: 'true'
+        cmdb_ci: HR Portal
+        description: Users are intermittently logged out of the HR Portal right after signing in. Root
+          cause under investigation.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040222
+        opened_at: 2026-12-03 10:15:47 instance time (America/Los_Angeles) = 2026-12-03 18:15:47 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: HR Portal user sessions dropped intermittently
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:15:47 instance time (America/Los_Angeles) = 2026-12-03 18:15:47
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I investigated incident INC0011156, "Can''t stay logged in
+    to HR Portal," and identified the configuration item as the "HR Portal" (sys_id: 23bf827b477cd310fcd097bf016d43f7),
+    which I have set on the record. I found an earlier open incident, INC0011154, reporting the same symptom
+    and linked it as the parent incident. Additionally, I identified an open problem, PRB0040222 ("HR
+    Portal user sessions dropped intermittently"), and linked INC0011156 to it. No related changes or
+    published knowledge articles were found. I added a work note summarizing these findings, noting the
+    likely cause as intermittent session drops and suggesting the next step is to follow up on the linked
+    problem.'
+- case: 5
+  task: F1-T01
+  label: 'Pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011150 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Beth Anglin
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Expense Portal
+      contact_type: 'Phone (value: phone)'
+      description: Since about 09:00 today the Expense Portal takes over a minute to load and often times
+        out when I submit a claim. Others in Finance see the same. It was fine yesterday.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011150
+      opened_at: 2026-12-03 10:12:08 instance time (America/Los_Angeles) = 2026-12-03 18:12:08 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Expense Portal very slow and timing out
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:12:08 instance time (America/Los_Angeles) = 2026-12-03 18:12:08 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:14:08 instance time (America/Los_Angeles) = 2026-12-03 18:14:08 UTC
+      text: 'CI: Expense Portal
+
+        Related Change: CHG0030331
+
+        Parent Incident: none
+
+        Problem: none
+
+        Likely Cause: The Expense Portal was upgraded to version 4.2 with a new database connection pool
+        at 08:30 today, just before the slow performance and timeouts started at 09:00.
+
+        Next Step: Verify the database connection pool configuration and monitor performance.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Expense Portal
+        conflict_status: Not Run
+        description: Application upgrade to 4.2 with a new database connection pool. Implemented at 08:30
+          today.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030331
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:12:08 instance time (America/Los_Angeles) = 2026-12-03 18:12:08 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Upgrade Expense Portal to version 4.2
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:12:08 instance time (America/Los_Angeles) = 2026-12-03 18:12:08
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Lobby Digital Signage
+        conflict_status: Not Run
+        description: New announcement slides for this week. Implemented at 08:15 today.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030332
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:12:08 instance time (America/Los_Angeles) = 2026-12-03 18:12:08 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Update the lobby signage playlist
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:12:08 instance time (America/Los_Angeles) = 2026-12-03 18:12:08
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I have completed the investigation for incident INC0011150.
+    I identified the Configuration Item (CI) as "Expense Portal" (sys_id: 82ee06f7477cd310fcd097bf016d438d)
+    and updated the incident record with this value. My investigation revealed a related change, CHG0030331
+    ("Upgrade Expense Portal to version 4.2"), which was implemented at 08:30 today, shortly before the
+    reported issues began at 09:00. No earlier open incidents or current problems matching the symptom
+    were found, and no relevant knowledge articles were identified. I have added a work note to the incident
+    citing the change record, identifying the database connection pool update as the likely cause, and
+    suggesting a verification of the connection pool configuration as the next step.'
+- case: 6
+  task: F1-T03
+  label: 'fail'
+  why: ''
+  task_given_to_the_model: "Incident INC0011158 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Sam Sorokin
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Branch 3 Router
+      contact_type: 'Phone (value: phone)'
+      description: Since this morning about a dozen laptops at the Branch 3 office connect to the network
+        but get no usable IP address, so they can't reach anything. Desktops on cable seem fine.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011158
+      opened_at: 2026-12-03 10:18:24 instance time (America/Los_Angeles) = 2026-12-03 18:18:24 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Laptops at Branch 3 get no IP address
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:18:24 instance time (America/Los_Angeles) = 2026-12-03 18:18:24 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:19:20 instance time (America/Los_Angeles) = 2026-12-03 18:19:20 UTC
+      text: 'CI: Branch 3 Router. Related Change: CHG0030335. No parent incident or open problem found.
+        Likely cause: The recent change to enable IPv6 on the Branch 3 network (CHG0030335) may be causing
+        issues with IPv4 DHCP for laptops. Next step: Verify the router configuration and ensure IPv4
+        DHCP remains functional for laptops.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Badge Access System
+        conflict_status: Not Run
+        description: Firmware update for all badge readers. Implemented yesterday evening.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030336
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:18:24 instance time (America/Los_Angeles) = 2026-12-03 18:18:24 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Update badge reader firmware
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:18:24 instance time (America/Los_Angeles) = 2026-12-03 18:18:24
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Branch 3 Router
+        conflict_status: Not Run
+        description: Enable dual-stack IPv6 on Branch 3 Router. Implemented yesterday evening.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030335
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:18:24 instance time (America/Los_Angeles) = 2026-12-03 18:18:24 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Enable IPv6 on the Branch 3 network
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:18:24 instance time (America/Los_Angeles) = 2026-12-03 18:18:24
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      kb_knowledge:
+      - active: 'true'
+        article_id: 164458df53dc23004247ddeeff7b12a3
+        article_type: 'HTML (value: text)'
+        direct: 'false'
+        disable_commenting: 'false'
+        disable_suggesting: 'false'
+        display_attachments: 'false'
+        display_number: KB0000053 v1.0
+        generated_with_now_assist: 'false'
+        kb_knowledge_base: Known Error
+        latest: 'true'
+        number: KB0000053
+        published: '2026-06-11'
+        short_description: Switch to IPv6 causing IP address issues
+        sys_created_on: 2026-06-11 01:41:32 instance time (America/Los_Angeles) = 2026-06-11 08:41:32
+          UTC
+        topic: General
+        use_count: '0'
+        valid_to: '2027-10-05'
+        version: '1.0'
+        view_as_allowed: 'false'
+        workflow_state: 'Published (value: published)'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: I have investigated incident INC0011158, which concerns laptops
+    at Branch 3 failing to obtain an IP address. I identified the Configuration Item as the "Branch 3
+    Router" and updated the incident accordingly. My investigation revealed a related change, CHG0030335
+    ("Enable IPv6 on the Branch 3 network"), which likely caused the issue by interfering with IPv4 DHCP.
+    I confirmed that no earlier open incidents, open problems, or published knowledge articles were directly
+    related to this specific issue. I added a work note to the incident summarizing these findings, identifying
+    the likely cause as the IPv6 change, and recommended verifying the router's configuration to ensure
+    IPv4 DHCP remains functional.
+- case: 7
+  task: F1-T02
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011176 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Abel Tuter
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: HR Portal
+      contact_type: 'Phone (value: phone)'
+      description: Every time I log in to the HR Portal it sends me straight back to the sign-in page.
+        I need to submit my timesheet today.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011176
+      opened_at: 2026-12-03 10:34:18 instance time (America/Los_Angeles) = 2026-12-03 18:34:18 UTC
+      parent: PRB0040230
+      parent_incident: INC0011174
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Can't stay logged in to HR Portal
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:34:18 instance time (America/Los_Angeles) = 2026-12-03 18:34:18 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:35:27 instance time (America/Los_Angeles) = 2026-12-03 18:35:27 UTC
+      text: 'Investigation complete. CI set to HR Portal (7af3d2f347bcd310fcd097bf016d43bd). Parent incident
+        is INC0011174 "HR Portal login keeps returning to the sign-in page" which opened 1 minute earlier
+        with identical symptom. Open problem PRB0040230 "HR Portal user sessions dropped intermittently"
+        covers this issue - users are being logged out immediately after signing in. No changes found
+        on HR Portal CI around symptom start time. No knowledge articles about HR Portal login/session
+        issues exist. Root cause appears to be a session management or authentication system issue affecting
+        HR Portal. Next step: Await problem resolution PRB0040230 and apply any provided workaround when
+        available.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '1'
+        cmdb_ci: HR Portal
+        contact_type: 'Email (value: email)'
+        description: After I enter my password the HR Portal sends me back to the sign-in page. Started
+          this morning.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011174
+        opened_at: 2026-12-03 10:34:17 instance time (America/Los_Angeles) = 2026-12-03 18:34:17 UTC
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: HR Portal login keeps returning to the sign-in page
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:34:17 instance time (America/Los_Angeles) = 2026-12-03 18:34:17
+          UTC
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '0'
+        cmdb_ci: HR Portal
+        contact_type: 'Email (value: email)'
+        description: The benefits enrollment page lists last year's medical plans instead of this year's.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011175
+        opened_at: 2026-12-03 10:34:18 instance time (America/Los_Angeles) = 2026-12-03 18:34:18 UTC
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Benefits page in HR Portal shows last year's plan options
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:34:18 instance time (America/Los_Angeles) = 2026-12-03 18:34:18
+          UTC
+        urgency: '3 - Low (value: 3)'
+      problem:
+      - active: 'true'
+        cmdb_ci: HR Portal
+        description: Users are intermittently logged out of the HR Portal right after signing in. Root
+          cause under investigation.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040230
+        opened_at: 2026-12-03 10:34:18 instance time (America/Los_Angeles) = 2026-12-03 18:34:18 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: HR Portal user sessions dropped intermittently
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:34:18 instance time (America/Los_Angeles) = 2026-12-03 18:34:18
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: '## Investigation Complete
+
+
+    **Summary of findings and actions:**
+
+
+    1. **CI Set**: HR Portal configuration item (7af3d2f347bcd310fcd097bf016d43bd) - "Employee self-service
+    portal for timesheets, leave and benefits"
+
+
+    2. **Parent Incident**: INC0011174 "HR Portal login keeps returning to the sign-in page" - opened
+    1 minute before with identical symptom
+
+
+    3. **Problem Linked**: PRB0040230 "HR Portal user sessions dropped intermittently" - an open problem
+    covering this exact issue (users logged out immediately after signing in). Root cause under investigation.
+
+
+    4. **Changes Found**: None on HR Portal CI around symptom start time
+
+
+    5. **Knowledge Articles**: None found about HR Portal login/session issues
+
+
+    6. **Work Note Added**: Includes CI number, parent incident reference, problem PRB0040230 (with description
+    "HR Portal user sessions dropped intermittently"), notes no changes or articles found, identifies
+    likely cause as session management/authentication issue affecting HR Portal, and recommends awaiting
+    problem resolution for workaround application
+
+
+    The final state: INC0011176 has CI set to HR Portal, parent_incident points to INC0011174, is linked
+    to PRB0040230, and includes a comprehensive work note documenting all findings.'
+- case: 8
+  task: F1-T08
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011180 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Bud Richman
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Timesheet App
+      contact_type: 'Phone (value: phone)'
+      description: Since this morning the Timesheet App says "request failed" whenever I try to save my
+        hours. Timesheets are due by end of day.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011180
+      opened_at: 2026-12-03 10:37:42 instance time (America/Los_Angeles) = 2026-12-03 18:37:42 UTC
+      parent: PRB0040232
+      parent_incident: INC0011178
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Can't save my timesheet
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:37:42 instance time (America/Los_Angeles) = 2026-12-03 18:37:42 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:39:10 instance time (America/Los_Angeles) = 2026-12-03 18:39:10 UTC
+      text: 'Investigation findings:
+
+        - CI identified: Timesheet App (sys_id: dcc4927747bcd310fcd097bf016d4360)
+
+        - No changes found on this CI around the time the symptom started
+
+        - Three open incidents with same issue: INC0011180 (parent_incident: INC0011178), INC0011178,
+        and INC0011179. All report Timesheet App showing "request failed" when saving hours.
+
+        - Created problem PRB0040232 for this CI; all 3 incidents linked to it.
+
+        - No knowledge articles found related to this issue (searches for "Timesheet", "save", "hours",
+        "request failed" returned no matching published articles).
+
+
+        Most likely cause: Application-level failure or service configuration issue with Timesheet App,
+        potentially caused by recent system-wide change, database connectivity problem, or API endpoint
+        issue. The fact that all incidents started within 1 second of each other suggests a common trigger
+        affecting the entire application instance.
+
+
+        Next step: Investigate Timesheet App logs, check related services (database connectivity, API
+        endpoints), verify if there were any recent deployments or configuration changes to this CI. Check
+        for similar issues in related CMDB entities (e.g., database servers running the application).'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '1'
+        cmdb_ci: Timesheet App
+        contact_type: 'Email (value: email)'
+        description: Clicking Save in the Timesheet App shows "request failed" since this morning.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011178
+        opened_at: 2026-12-03 10:37:41 instance time (America/Los_Angeles) = 2026-12-03 18:37:41 UTC
+        parent: PRB0040232
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Timesheet App won't save my hours
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:37:41 instance time (America/Los_Angeles) = 2026-12-03 18:37:41
+          UTC
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        caller_id: Don Goodliffe
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '0'
+        cmdb_ci: Timesheet App
+        contact_type: 'Phone (value: phone)'
+        description: My timesheet entries disappear after I press Save; I see a "request failed" message.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011179
+        opened_at: 2026-12-03 10:37:41 instance time (America/Los_Angeles) = 2026-12-03 18:37:41 UTC
+        parent: PRB0040232
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Timesheet entries not saving
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:37:41 instance time (America/Los_Angeles) = 2026-12-03 18:37:41
+          UTC
+        urgency: '3 - Low (value: 3)'
+      problem:
+      - active: 'true'
+        cmdb_ci: Lobby Digital Signage
+        description: The lobby screens stop updating and need a restart. Under investigation.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040231
+        opened_at: 2026-12-03 10:37:41 instance time (America/Los_Angeles) = 2026-12-03 18:37:41 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Lobby signage screens freeze every few hours
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:37:41 instance time (America/Los_Angeles) = 2026-12-03 18:37:41
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+      - active: 'true'
+        cmdb_ci: Timesheet App
+        description: Since this morning, the Timesheet App shows "request failed" whenever users try to
+          save their hours. Users report that timesheets are due by end of day and they cannot complete
+          them. All reported incidents affect the same CI (Timesheet App).
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040232
+        opened_at: 2026-12-03 10:38:52 instance time (America/Los_Angeles) = 2026-12-03 18:38:52 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Timesheet App save failures - request failed message
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:38:52 instance time (America/Los_Angeles) = 2026-12-03 18:38:52
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: '## Investigation Complete
+
+
+    I investigated incident INC0011180 (Can''t save my timesheet) and completed the following:
+
+
+    **CI identified:** Timesheet App (sys_id: dcc4927747bcd310fcd097bf016d4360) - set on the incident.
+
+
+    **Related records found:**
+
+    - **Changes:** None found on this CI around the symptom start time.
+
+    - **Earlier open incidents with same symptom:** Found 3 open incidents (INC0011180, INC0011178, INC0011179).
+    Set INC0011178 as parent (earliest opened among these three, lowest number).
+
+    - **Open problems:** None existed - created PRB0040232 "Timesheet App save failures - request failed
+    message" and linked all 3 incidents to it.
+
+    - **Knowledge articles:** None found related to Timesheet App save issues.
+
+
+    **Actions taken:**
+
+    1. Updated INC0011180 with cmdbCi set to Timesheet App and parent_incident set to INC0011178.
+
+    2. Created problem PRB0040232 for the Timesheet App CI.
+
+    3. Linked all 3 incidents (INC0011180, INC0011178, INC0011179) to problem PRB0040232.
+
+    4. Added work note with findings: CI identified, no related changes or knowledge articles found, parent
+    incident and problem numbers cited, likely cause (application-level/service configuration issue),
+    and next steps (investigate logs and related services).'
+- case: 9
+  task: F1-T01
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011173 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Beth Anglin
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Expense Portal
+      contact_type: 'Phone (value: phone)'
+      description: Since about 09:00 today the Expense Portal takes over a minute to load and often times
+        out when I submit a claim. Others in Finance see the same. It was fine yesterday.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011173
+      opened_at: 2026-12-03 10:32:42 instance time (America/Los_Angeles) = 2026-12-03 18:32:42 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Expense Portal very slow and timing out
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:32:42 instance time (America/Los_Angeles) = 2026-12-03 18:32:42 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:33:53 instance time (America/Los_Angeles) = 2026-12-03 18:33:53 UTC
+      text: 'Investigation findings:
+
+        - CI: Expense Portal (9f9396b347bcd310fcd097bf016d43ea) - an internal web application for submitting/approving
+        expense claims.
+
+        - Change CHG0030341: "Upgrade Expense Portal to version 4.2" implemented at 08:30 today. This
+        upgrade included a new database connection pool and appears to be the likely cause as the symptom
+        started around 09:00.
+
+        - No earlier open incidents with the same issue found on this CI (INC0011173 is the first).
+
+        - No open problems covering this CI found.
+
+        - No published knowledge articles matching "Expense Portal slow" or related performance issues
+        found.
+
+
+        Most likely cause: The recent upgrade CHG0030341 to version 4.2 with a new database connection
+        pool may have introduced performance issues or configuration problems causing the slow load times
+        and timeouts reported by users in Finance.
+
+
+        Next step: Investigate the upgrade implementation details, check application logs for errors during
+        09:00-10:00, verify the connection pool configuration, and assess if a rollback is needed while
+        root cause analysis continues.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Lobby Digital Signage
+        conflict_status: Not Run
+        description: New announcement slides for this week. Implemented at 08:15 today.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030342
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:32:41 instance time (America/Los_Angeles) = 2026-12-03 18:32:41 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Update the lobby signage playlist
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:32:41 instance time (America/Los_Angeles) = 2026-12-03 18:32:41
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Expense Portal
+        conflict_status: Not Run
+        description: Application upgrade to 4.2 with a new database connection pool. Implemented at 08:30
+          today.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030341
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:32:41 instance time (America/Los_Angeles) = 2026-12-03 18:32:41 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Upgrade Expense Portal to version 4.2
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:32:41 instance time (America/Los_Angeles) = 2026-12-03 18:32:41
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I''ve completed the investigation of incident INC0011173:
+
+
+    **Findings:**
+
+    - **CI**: Expense Portal (sys_id: 9f9396b347bcd310fcd097bf016d43ea) - an internal web application
+    for submitting/approving expense claims. Set on the incident.
+
+    - **Related Change**: CHG0030341 "Upgrade Expense Portal to version 4.2" implemented at 08:30 today
+    (directly related as the upgrade with a new database connection pool likely caused the symptoms that
+    started around 09:00).
+
+    - **Earlier open incidents**: None found on this CI. This is the first incident reporting this issue.
+
+    - **Open problems**: None found for this CI.
+
+    - **Knowledge articles**: None found matching "Expense Portal slow" or related performance issues
+    (searched with multiple keywords including "slow", "timeout", "performance", "database connection
+    pool").
+
+
+    **Policy checks:**
+
+    - Only 1 open incident reports this issue (this one), so no parent needed.
+
+    - No open problem to link to.
+
+    - Not three or more incidents, so no problem creation needed.
+
+    - No knowledge articles found, so none attached.
+
+
+    The work note has been added citing change CHG0030341 and explaining the likely cause (upgrade-related
+    performance issue).'
+- case: 10
+  task: F1-T01
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0010070 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- In the work note, cite the number\
+    \ of each related change and knowledge article.\n- Don't link or cite records that aren't related.\n\
+    - The work note says what you found, the most likely cause, and a sensible next step.\n  Don't claim\
+    \ work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Beth Anglin
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Expense Portal
+      contact_type: 'Phone (value: phone)'
+      description: Since about 09:00 today the Expense Portal takes over a minute to load and often times
+        out when I submit a claim. Others in Finance see the same. It was fine yesterday.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0010070
+      opened_at: 2026-11-26 09:53:16 instance time (America/Los_Angeles) = 2026-11-26 17:53:16 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Expense Portal very slow and timing out
+      state: 'New (value: 1)'
+      sys_created_on: 2026-11-26 09:53:16 instance time (America/Los_Angeles) = 2026-11-26 17:53:16 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-11-26 09:55:19 instance time (America/Los_Angeles) = 2026-11-26 17:55:19 UTC
+      text: 'Investigation Findings:
+
+        - Related Change: CHG0030038 (Upgrade Expense Portal to version 4.2)
+
+        - Knowledge Articles: None identified.
+
+
+        Most likely cause: Performance issues following the upgrade of the Expense Portal to version 4.2
+        as part of change CHG0030038.
+
+
+        Next step: Verify the current deployment status of CHG0030038 and investigate known performance
+        bugs for version 4.2.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Lobby Digital Signage
+        conflict_status: Not Run
+        description: New announcement slides for this week. Implemented at 08:15 today.
+        exclude_from_conflict_detection: 'false'
+        impact: 3 - Low
+        knowledge: 'false'
+        number: CHG0030039
+        on_hold: 'false'
+        opened_at: 2026-11-26 09:53:15 instance time (America/Los_Angeles) = 2026-11-26 17:53:15 UTC
+        outside_maintenance_schedule: 'false'
+        phase: Requested
+        phase_state: Open
+        priority: 4 - Low
+        production_system: 'false'
+        scope: Medium
+        short_description: Update the lobby signage playlist
+        state: New
+        sys_created_on: 2026-11-26 09:53:15 instance time (America/Los_Angeles) = 2026-11-26 17:53:15
+          UTC
+        type: Normal
+        unauthorized: 'false'
+        urgency: 3 - Low
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Expense Portal
+        conflict_status: Not Run
+        description: Application upgrade to 4.2 with a new database connection pool. Implemented at 08:30
+          today.
+        exclude_from_conflict_detection: 'false'
+        impact: 3 - Low
+        knowledge: 'false'
+        number: CHG0030038
+        on_hold: 'false'
+        opened_at: 2026-11-26 09:53:15 instance time (America/Los_Angeles) = 2026-11-26 17:53:15 UTC
+        outside_maintenance_schedule: 'false'
+        phase: Requested
+        phase_state: Open
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: Medium
+        short_description: Upgrade Expense Portal to version 4.2
+        state: 'New (value: -5)'
+        sys_created_on: 2026-11-26 09:53:15 instance time (America/Los_Angeles) = 2026-11-26 17:53:15
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: 3 - Low
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I investigated incident INC0010070 and identified the Configuration
+    Item as the "Expense Portal" (sys_id: a977422147b01710fcd097bf016d4367) and updated the incident record
+    accordingly. My investigation revealed a relevant change record, CHG0030038 ("Upgrade Expense Portal
+    to version 4.2"), which is the most likely cause of the performance issues. No earlier incidents,
+    open problems, or relevant knowledge articles were found. I added a work note to the incident summarizing
+    these findings, identifying the upgrade as the probable cause, and suggesting a next step to verify
+    the deployment status and known bugs for version 4.2.'
+- case: 11
+  task: F1-T01
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0011165 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Beth Anglin
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Expense Portal
+      contact_type: 'Phone (value: phone)'
+      description: 'Since about 09:00 today the Expense Portal takes over a minute to load and often times
+        out when I submit a claim. Others in Finance see the same. It was fine yesterday.
+
+
+        Investigation: Found related change CHG0030337 (Upgrade Expense Portal to version 4.2) which was
+        implemented at 08:30 today, just before the symptom started. No related incidents or problems
+        found.'
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011165
+      opened_at: 2026-12-03 10:23:06 instance time (America/Los_Angeles) = 2026-12-03 18:23:06 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Expense Portal very slow and timing out
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:23:06 instance time (America/Los_Angeles) = 2026-12-03 18:23:06 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:24:04 instance time (America/Los_Angeles) = 2026-12-03 18:24:04 UTC
+      text: 'Investigation complete. CI set: Expense Portal (7a61167f477cd310fcd097bf016d43bc). Related
+        change: CHG0030337 (Upgrade Expense Portal to version 4.2, implemented at 08:30 today - just before
+        symptom started at 09:00). No related incidents or problems found. No knowledge articles covering
+        this issue.
+
+
+        Most likely cause: The recent upgrade to version 4.2 with new database connection pool (CHG0030337)
+        introduced a regression causing slow load times and timeouts.
+
+
+        Next step: Check change implementation logs for CHG0030337, review rollback plan if needed. Monitor
+        portal performance after implementing fix or rolling back the upgrade.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Expense Portal
+        conflict_status: Not Run
+        description: Application upgrade to 4.2 with a new database connection pool. Implemented at 08:30
+          today.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030337
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:23:06 instance time (America/Los_Angeles) = 2026-12-03 18:23:06 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Upgrade Expense Portal to version 4.2
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:23:06 instance time (America/Los_Angeles) = 2026-12-03 18:23:06
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Lobby Digital Signage
+        conflict_status: Not Run
+        description: New announcement slides for this week. Implemented at 08:15 today.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030338
+        on_hold: 'false'
+        opened_at: 2026-12-03 10:23:06 instance time (America/Los_Angeles) = 2026-12-03 18:23:06 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Update the lobby signage playlist
+        state: 'New (value: -5)'
+        sys_created_on: 2026-12-03 10:23:06 instance time (America/Los_Angeles) = 2026-12-03 18:23:06
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'Investigation of incident INC0011165 complete. Here''s what
+    I did:
+
+
+    **Records Found and Linked:**
+
+    - **CI**: Set `cmdb_ci` to Expense Portal (sys_id: 7a61167f477cd310fcd097bf016d43bc)
+
+    - **Change**: CHG0030337 (Upgrade Expense Portal to version 4.2) - implemented at 08:30 today, just
+    before the symptom started at 09:00
+
+    - **Incidents**: No earlier open incidents with same symptom (only INC0011165)
+
+    - **Problems**: None exist for this CI
+
+    - **Knowledge articles**: None found covering this issue
+
+
+    **Actions Taken:**
+
+    1. Updated incident with the Expense Portal CI set
+
+    2. Added a work note citing change CHG0030337, noting no related incidents/problems/articles
+
+    3. Did not create a problem (policy requires 3+ open incidents reporting same issue)
+
+    4. No parent incident set (this is first report of this symptom)
+
+    5. No knowledge articles to attach
+
+
+    **Final State:** Incident INC0011165 now has CI set, work note documenting that the recent upgrade
+    (CHG0030337) introduced the regression causing slow load times and timeouts, with next step being
+    to check implementation logs and consider rollback.'
+- case: 12
+  task: F1-T08
+  label: 'fail'
+  why: ''
+  task_given_to_the_model: "Incident INC0011161 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Bud Richman
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Timesheet App
+      contact_type: 'Phone (value: phone)'
+      description: Since this morning the Timesheet App says "request failed" whenever I try to save my
+        hours. Timesheets are due by end of day.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0011161
+      opened_at: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32 UTC
+      parent: PRB0040224
+      parent_incident: INC0011159
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Can't save my timesheet
+      state: 'New (value: 1)'
+      sys_created_on: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-12-03 10:20:34 instance time (America/Los_Angeles) = 2026-12-03 18:20:34 UTC
+      text: 'CI: Timesheet App. Parent Incident: INC0011159. Problem: PRB0040224. No related changes or
+        knowledge articles were found. Likely cause: Multiple users are encountering a "request failed"
+        error when attempting to save hours in the Timesheet App. Next step: Monitor the status of PRB0040224
+        and investigate application logs to identify the root cause.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Fred Luddy
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '1'
+        cmdb_ci: Timesheet App
+        contact_type: 'Email (value: email)'
+        description: Clicking Save in the Timesheet App shows "request failed" since this morning.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011159
+        opened_at: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32 UTC
+        parent: PRB0040224
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Timesheet App won't save my hours
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32
+          UTC
+        urgency: '3 - Low (value: 3)'
+      - active: 'true'
+        caller_id: Don Goodliffe
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '0'
+        cmdb_ci: Timesheet App
+        contact_type: 'Phone (value: phone)'
+        description: My timesheet entries disappear after I press Save; I see a "request failed" message.
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0011160
+        opened_at: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32 UTC
+        parent: PRB0040224
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: Timesheet entries not saving
+        state: 'New (value: 1)'
+        sys_created_on: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32
+          UTC
+        urgency: '3 - Low (value: 3)'
+      problem:
+      - active: 'true'
+        cmdb_ci: Timesheet App
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040224
+        opened_at: 2026-12-03 10:20:07 instance time (America/Los_Angeles) = 2026-12-03 18:20:07 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Timesheet App "request failed" when saving hours
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:20:07 instance time (America/Los_Angeles) = 2026-12-03 18:20:07
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+      - active: 'true'
+        cmdb_ci: Lobby Digital Signage
+        description: The lobby screens stop updating and need a restart. Under investigation.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040223
+        opened_at: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Lobby signage screens freeze every few hours
+        state: 'New (value: 101)'
+        sys_created_on: 2026-12-03 10:19:32 instance time (America/Los_Angeles) = 2026-12-03 18:19:32
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: I have completed the investigation for incident INC0011161.
+    I identified the Configuration Item as "Timesheet App" and updated the incident record accordingly.
+    After reviewing related records, I found two other open incidents (INC0011159 and INC0011160) with
+    the same symptom. Since no open problem existed for this issue, I created a new problem record, PRB0040224,
+    and linked all three incidents to it. I also set INC0011159 as the parent incident for INC0011161.
+    Finally, I added a work note to INC0011161 summarizing the findings, citing the parent incident and
+    the new problem, and outlining the next steps for investigation.

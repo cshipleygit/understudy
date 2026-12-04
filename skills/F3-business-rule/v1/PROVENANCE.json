@@ -1,0 +1,50 @@
+{
+  "family": "F3-business-rule",
+  "version": "v1",
+  "created": "2026-11-30T21:15:55+00:00",
+  "distiller_model": "claude-opus-5-5",
+  "prompt_version": "distill-v1.1",
+  "prompt_template_sha256": "dbe93f2d6f0b74d575919d51e278e9345aa7d6f0b8ecc4fe62bb79086aaf5736",
+  "prompt_sha256": "b6821e67913bc7eec87bad484009ea5d9659e46caaf639348555b753c6c0303e",
+  "trimmed_from_draft": null,
+  "traces": [
+    {
+      "run_id": "20261130-161103-F3-T01-claude-opus-5-5-C0-1cca",
+      "task": "F3-T01",
+      "success": true
+    },
+    {
+      "run_id": "20261130-161201-F3-T01-claude-opus-5-5-C0-13cb",
+      "task": "F3-T01",
+      "success": true
+    },
+    {
+      "run_id": "20261130-161237-F3-T02-claude-opus-5-5-C0-2f26",
+      "task": "F3-T02",
+      "success": true
+    },
+    {
+      "run_id": "20261130-161259-F3-T02-claude-opus-5-5-C0-3c1f",
+      "task": "F3-T02",
+      "success": true
+    },
+    {
+      "run_id": "20261130-161321-F3-T03-claude-opus-5-5-C0-2226",
+      "task": "F3-T03",
+      "success": true
+    },
+    {
+      "run_id": "20261130-161347-F3-T03-claude-opus-5-5-C0-828d",
+      "task": "F3-T03",
+      "success": true
+    }
+  ],
+  "skill_sha256": "be61fd6c57b2f428631f7d653fa74f6cca428ff9e382b8643ceb783321ba1d9b",
+  "skill_tokens": 1374,
+  "token_limit": 1500,
+  "cost_usd": 0.249917,
+  "leakcheck": {
+    "passed": true,
+    "hits": []
+  }
+}

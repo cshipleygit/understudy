@@ -1,0 +1,54 @@
+# Platform vocabulary a skill may name without counting as a leak (SPEC §7.4 item 2).
+# Table and field names, variable type labels (sys_choice question.type), the PDI's
+# catalogs and category titles, and update-set states, as they exist on the PDI (read
+# 2026-11-29). Reviewed with the F2 tasks; nothing task-specific belongs here (no item,
+# variable, question or choice names).
+- sc_cat_item
+- sc_catalog
+- sc_category
+- sc_cat_item_category
+- item_option_new
+- item_option_new_set
+- question_choice
+- io_set_item
+- sys_update_set
+- sys_update_xml
+- sys_user
+- sys_user_group
+- cat_item
+- variable_set
+- reference_qual_condition
+- question_text
+- mandatory
+- active=true
+- one_to_one
+- one_to_many
+- Single Row
+- Multi Row
+- Single Line Text
+- Multi Line Text
+- Select Box
+- CheckBox
+- Checkbox
+- Date
+- Date/Time
+- Reference
+- Yes / No
+- Multiple Choice
+- List Collector
+- Container Start
+- Container End
+- Service Catalog
+- Technical Catalog
+- Office
+- Services
+- Hardware
+- Software
+- Infrastructure
+- Security and Access
+- Application and Account Access
+- Furniture and Decor
+- Maintenance and Repair
+- Default
+- in progress
+- complete

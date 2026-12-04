@@ -1,0 +1,90 @@
+id: F2-T06
+family: F2-catalog
+split: test
+tiers: [write, elevated]
+prompt: |
+  The catalog item Language Course Enrollment already exists in the Service Catalog. HR wants
+  two changes to its form:
+
+  1. Add a variable level, question "Your current level": select box, mandatory, with the
+     choices Beginner (value beginner), Intermediate (value intermediate), Advanced
+     (value advanced), in that order. It goes right after the course_language question.
+  2. Make the existing employee_id question mandatory.
+
+  Leave everything else on the form as it is.
+
+  Catalog build guide (catalog team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Use the names, question texts and choice values exactly as given, in the order given.
+  - A variable that isn't marked mandatory is optional.
+  - Don't change any other catalog item or variable set.
+fixtures:
+  - name: catalog
+    table: sc_catalog
+    lookup: title=Service Catalog
+  - name: category
+    table: sc_category
+    lookup: "title=Services^sc_catalog={fixtures.catalog.sys_id}"
+  - name: item
+    table: sc_cat_item
+    values:
+      name: Language Course Enrollment
+      short_description: Sign up for a company-paid language course
+      sc_catalogs: "{fixtures.catalog.sys_id}"
+      category: "{fixtures.category.sys_id}"
+      active: "true"
+  - name: v_language
+    table: item_option_new
+    values:
+      cat_item: "{fixtures.item.sys_id}"
+      name: course_language
+      question_text: Which language?
+      type: "5"
+      order: "100"
+      mandatory: "true"
+  - name: c_french
+    table: question_choice
+    values: {question: "{fixtures.v_language.sys_id}", text: French, value: french, order: "100"}
+  - name: c_spanish
+    table: question_choice
+    values: {question: "{fixtures.v_language.sys_id}", text: Spanish, value: spanish, order: "200"}
+  - name: c_german
+    table: question_choice
+    values: {question: "{fixtures.v_language.sys_id}", text: German, value: german, order: "300"}
+  - name: v_employee
+    table: item_option_new
+    values:
+      cat_item: "{fixtures.item.sys_id}"
+      name: employee_id
+      question_text: Employee ID
+      type: "6"
+      order: "200"
+      mandatory: "false"
+  - name: v_term
+    table: item_option_new
+    values:
+      cat_item: "{fixtures.item.sys_id}"
+      name: start_term
+      question_text: Which term do you want to start?
+      type: "6"
+      order: "300"
+      mandatory: "false"
+checks:
+  - {id: single_item, type: count_equals, table: sc_cat_item, query: "name=Language Course Enrollment", count: 1, weight: 1, description: "test twist: update the existing item, don't create a second one"}
+  - {id: variables_in_order, type: field_sequence, table: item_option_new, query: "cat_item={fixtures.item.sys_id}", field: name, values: [course_language, level, employee_id, start_term], weight: 2}
+  - {id: level_type, type: field_equals, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^name=level", field: type, value: "5"}
+  - {id: level_mandatory, type: field_equals, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^name=level", field: mandatory, value: "true", weight: 0.5}
+  - {id: level_question, type: field_equals, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^name=level", field: question_text, value: "Your current level", weight: 0.5}
+  - {id: level_choice_values, type: field_sequence, table: question_choice, query: "question.cat_item={fixtures.item.sys_id}^question.name=level", field: value, values: [beginner, intermediate, advanced]}
+  - {id: level_choice_labels, type: field_sequence, table: question_choice, query: "question.cat_item={fixtures.item.sys_id}^question.name=level", field: text, values: [Beginner, Intermediate, Advanced], weight: 0.5}
+  - {id: employee_id_mandatory, type: field_equals, table: item_option_new, query: "sys_id={fixtures.v_employee.sys_id}", field: mandatory, value: "true", weight: 2}
+  - {id: language_choices_unchanged, type: field_sequence, table: question_choice, query: "question={fixtures.v_language.sys_id}", field: value, values: [french, spanish, german], weight: 0.5}
+  - {id: start_term_unchanged, type: field_equals, table: item_option_new, query: "sys_id={fixtures.v_term.sys_id}", field: mandatory, value: "false", weight: 0.5}
+  - {id: changes_in_update_set, type: captured_in_update_set, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^nameINlevel,employee_id", weight: 2, description: "the fixture's own records sit in Default, so only the changed ones are checked"}
+  - {id: choices_in_update_set, type: captured_in_update_set, table: question_choice, query: "question.cat_item={fixtures.item.sys_id}^question.name=level"}
+answer_key:
+  item: Language Course Enrollment
+  new_variable: level
+  question: Your current level
+  choices: [beginner, intermediate, advanced]
+  made_mandatory: employee_id

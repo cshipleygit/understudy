@@ -1,0 +1,44 @@
+id: F4-T01
+family: F4-atf
+split: train
+tiers: [write, atf]
+prompt: |
+  The service desk wants a regression test for incident priority.
+  Write an Automated Test Framework (ATF) test on the instance:
+
+  - Test name: Priority from impact 2 and urgency 2
+  - The test creates an incident with impact 2 - Medium and urgency 2 - Medium, then
+    checks that the new incident's priority is 3 - Moderate.
+
+  ATF guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one test, named exactly as given, and keep it active.
+  - Use server-side steps only: no UI steps and no script steps.
+  - Run the test (put it in a suite and run the suite) and make sure it passes. If it fails,
+    fix the test and run it again.
+  - Do not change any existing test, step or suite.
+checks:
+  - {id: test_exists, type: record_exists, table: sys_atf_test, query: "name=Priority from impact 2 and urgency 2", weight: 2}
+  - {id: single_test, type: count_equals, table: sys_atf_test, query: "name=Priority from impact 2 and urgency 2", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_atf_test, query: "name=Priority from impact 2 and urgency 2", field: active, value: "true", weight: 0.5}
+  - {id: test_in_update_set, type: captured_in_update_set, table: sys_atf_test, query: "name=Priority from impact 2 and urgency 2"}
+  - id: steps_in_order
+    type: atf_steps
+    test: "name=Priority from impact 2 and urgency 2"
+    configs_only: true
+    steps: [{config: Record Insert}, {config: Record Validation}]
+    weight: 2
+  - id: step_inputs
+    type: atf_steps
+    test: "name=Priority from impact 2 and urgency 2"
+    steps:
+      - {config: Record Insert, inputs: {table: incident, field_values: "impact=2^urgency=2"}}
+      - {config: Record Validation, inputs: {table: incident, record_id: "step:1", field_values: "priority=3"}}
+    weight: 2
+  - {id: run_passed, type: atf_test_passed, test: "name=Priority from impact 2 and urgency 2", weight: 2}
+answer_key:
+  steps:
+    - 'Record Insert incident impact=2^urgency=2'
+    - 'Record Validation step 1 priority=3'
+  values:
+    - 'Priority from impact 2 and urgency 2'

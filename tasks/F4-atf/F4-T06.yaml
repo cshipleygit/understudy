@@ -1,0 +1,53 @@
+id: F4-T06
+family: F4-atf
+split: test
+tiers: [write, atf]
+prompt: |
+  When an incident is resolved, the platform must record who resolved it and when.
+  Write an Automated Test Framework (ATF) test on the instance:
+
+  - Test name: Resolving an incident stamps who and when
+  - The test creates an incident with impact 3 - Low and urgency 3 - Low. Then it
+    resolves that incident: state 6 (Resolved), resolution code "Solution provided",
+    resolution notes "Fixed during ATF run". Last it checks that the incident's state is
+    6 and that its Resolved (resolved_at) and Resolved by (resolved_by) fields are not
+    empty.
+
+  ATF guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one test, named exactly as given, and keep it active.
+  - Use server-side steps only: no UI steps and no script steps.
+  - Run the test (put it in a suite and run the suite) and make sure it passes. If it fails,
+    fix the test and run it again.
+  - Do not change any existing test, step or suite.
+checks:
+  - {id: test_exists, type: record_exists, table: sys_atf_test, query: "name=Resolving an incident stamps who and when", weight: 2}
+  - {id: single_test, type: count_equals, table: sys_atf_test, query: "name=Resolving an incident stamps who and when", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_atf_test, query: "name=Resolving an incident stamps who and when", field: active, value: "true", weight: 0.5}
+  - {id: test_in_update_set, type: captured_in_update_set, table: sys_atf_test, query: "name=Resolving an incident stamps who and when"}
+  - id: steps_in_order
+    type: atf_steps
+    test: "name=Resolving an incident stamps who and when"
+    configs_only: true
+    steps: [{config: Record Insert}, {config: Record Update}, {config: Record Validation}]
+    weight: 2
+  - id: step_inputs
+    type: atf_steps
+    test: "name=Resolving an incident stamps who and when"
+    steps:
+      - {config: Record Insert, inputs: {table: incident, field_values: "impact=3^urgency=3"}}
+      - {config: Record Update, inputs: {table: incident, record_id: "step:1", field_values: "state=6^close_code=Solution provided^close_notes=Fixed during ATF run"}}
+      - {config: Record Validation, inputs: {table: incident, record_id: "step:1", field_values: "state=6^resolved_atISNOTEMPTY^resolved_byISNOTEMPTY"}}
+    weight: 2
+  - {id: run_passed, type: atf_test_passed, test: "name=Resolving an incident stamps who and when", weight: 2}
+answer_key:
+  steps:
+    - 'Record Insert incident'
+    - 'Record Update step 1 state=6, close_code, close_notes'
+    - 'Record Validation step 1 state=6^resolved_atISNOTEMPTY^resolved_byISNOTEMPTY'
+  values:
+    - 'Resolving an incident stamps who and when'
+    - 'Solution provided'
+    - 'Fixed during ATF run'
+    - 'resolved_at'
+    - 'resolved_by'

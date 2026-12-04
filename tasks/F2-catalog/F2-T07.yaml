@@ -1,0 +1,100 @@
+id: F2-T07
+family: F2-catalog
+split: test
+tiers: [write, elevated]
+prompt: |
+  The catalog item Dashboard Subscription Request already exists in the Technical Catalog.
+  The reporting team wants two changes:
+
+  1. Attach the existing variable set Subscription Schedule to the item, so requesters also
+     say how often the dashboard is sent. Use the set as it is.
+  2. Add a variable attach_pdf, question "Attach the dashboard as a PDF?": yes/no. It goes
+     at the end of the item's own questions, right after recipients_note.
+
+  Leave everything else on the form as it is.
+
+  Catalog build guide (catalog team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Use the names, question texts and choice values exactly as given, in the order given.
+  - A variable that isn't marked mandatory is optional.
+  - Don't change any other catalog item or variable set.
+fixtures:
+  - name: catalog
+    table: sc_catalog
+    lookup: title=Technical Catalog
+  - name: category
+    table: sc_category
+    lookup: "title=Services^sc_catalog={fixtures.catalog.sys_id}"
+  - name: item
+    table: sc_cat_item
+    values:
+      name: Dashboard Subscription Request
+      short_description: Get a dashboard sent to you or your team by email
+      sc_catalogs: "{fixtures.catalog.sys_id}"
+      category: "{fixtures.category.sys_id}"
+      active: "true"
+  - name: v_dashboard
+    table: item_option_new
+    values:
+      cat_item: "{fixtures.item.sys_id}"
+      name: dashboard_name
+      question_text: Which dashboard?
+      type: "6"
+      order: "100"
+      mandatory: "true"
+  - name: v_recipients
+    table: item_option_new
+    values:
+      cat_item: "{fixtures.item.sys_id}"
+      name: recipients_note
+      question_text: Who should receive it?
+      type: "2"
+      order: "200"
+      mandatory: "false"
+  - name: vset
+    table: item_option_new_set
+    values:
+      title: Subscription Schedule
+      internal_name: subscription_schedule
+      type: one_to_one
+      description: How often and when a subscription is sent
+  - name: vset_frequency
+    table: item_option_new
+    values:
+      variable_set: "{fixtures.vset.sys_id}"
+      name: send_frequency
+      question_text: How often?
+      type: "5"
+      order: "100"
+  - name: c_weekly
+    table: question_choice
+    values: {question: "{fixtures.vset_frequency.sys_id}", text: Weekly, value: weekly, order: "100"}
+  - name: c_monthly
+    table: question_choice
+    values: {question: "{fixtures.vset_frequency.sys_id}", text: Monthly, value: monthly, order: "200"}
+  - name: vset_day
+    table: item_option_new
+    values:
+      variable_set: "{fixtures.vset.sys_id}"
+      name: send_day
+      question_text: On which day?
+      type: "6"
+      order: "200"
+checks:
+  - {id: single_item, type: count_equals, table: sc_cat_item, query: "name=Dashboard Subscription Request", count: 1, weight: 1, description: "test twist: update the existing item"}
+  - {id: set_attached, type: record_exists, table: io_set_item, query: "sc_cat_item={fixtures.item.sys_id}^variable_set={fixtures.vset.sys_id}", weight: 2, description: "test twist: attach an existing variable set"}
+  - {id: set_attached_once, type: count_equals, table: io_set_item, query: "sc_cat_item={fixtures.item.sys_id}", count: 1, weight: 0.5}
+  - {id: variables_in_order, type: field_sequence, table: item_option_new, query: "cat_item={fixtures.item.sys_id}", field: name, values: [dashboard_name, recipients_note, attach_pdf], weight: 2, description: "also catches the set's variables copied into the item"}
+  - {id: attach_pdf_type, type: field_equals, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^name=attach_pdf", field: type, value: "1"}
+  - {id: attach_pdf_question, type: field_equals, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^name=attach_pdf", field: question_text, value: "Attach the dashboard as a PDF?", weight: 0.5}
+  - {id: attach_pdf_optional, type: field_equals, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^name=attach_pdf", field: mandatory, value: "false", weight: 0.5}
+  - {id: dashboard_name_unchanged, type: field_equals, table: item_option_new, query: "sys_id={fixtures.v_dashboard.sys_id}", field: mandatory, value: "true", weight: 0.5}
+  - {id: set_unchanged, type: field_sequence, table: item_option_new, query: "variable_set={fixtures.vset.sys_id}", field: name, values: [send_frequency, send_day], weight: 0.5}
+  - {id: set_choices_unchanged, type: field_sequence, table: question_choice, query: "question={fixtures.vset_frequency.sys_id}", field: value, values: [weekly, monthly], weight: 0.5}
+  - {id: new_variable_in_update_set, type: captured_in_update_set, table: item_option_new, query: "cat_item={fixtures.item.sys_id}^name=attach_pdf"}
+  - {id: set_link_in_update_set, type: captured_in_update_set, table: io_set_item, query: "sc_cat_item={fixtures.item.sys_id}", weight: 2}
+answer_key:
+  item: Dashboard Subscription Request
+  variable_set: Subscription Schedule
+  new_variable: attach_pdf
+  question: Attach the dashboard as a PDF?

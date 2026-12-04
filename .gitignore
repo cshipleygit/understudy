@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+apikey*
+*api_key*
+*.key
+*.pem
+secrets/
+
+# Raw run traces (may contain PDI data); sanitised examples live in results/examples/
+runs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local model / training artefacts (stretch)
+*.gguf
+*.safetensors
+checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json

@@ -1,0 +1,62 @@
+id: F3-T07
+family: F3-business-rule
+split: test
+tiers: [write, elevated]
+prompt: |
+  Reporting breaks when high-impact incidents are recategorised. Build this business rule
+  on the instance:
+
+  - Rule name: Lock category on high impact
+  - Table: incident. Runs before the record is saved, when an incident is updated (not
+    when it is created). Order: 60.
+  - Behaviour: when an update would change the category of an incident whose impact is
+    1 - High, abort the update, so the category stays as it was.
+  - Other updates to high-impact incidents, and category changes on incidents with a
+    lower impact, save as usual.
+
+  Business rule guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one business rule, named exactly as given, and make sure it is active.
+  - Use the table, timing, order and note text exactly as given.
+  - Don't change any other business rule or any other record.
+checks:
+  - {id: rule_exists, type: record_exists, table: sys_script, query: "name=Lock category on high impact^collection=incident", weight: 2}
+  - {id: single_rule, type: count_equals, table: sys_script, query: "name=Lock category on high impact", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_script, query: "name=Lock category on high impact", field: active, value: "true"}
+  - {id: when, type: field_equals, table: sys_script, query: "name=Lock category on high impact", field: when, value: before}
+  - {id: order, type: field_equals, table: sys_script, query: "name=Lock category on high impact", field: order, value: "60", weight: 0.5}
+  - {id: rule_in_update_set, type: captured_in_update_set, table: sys_script, query: "name=Lock category on high impact"}
+  - id: blocks_category_change_on_high_impact
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} high, recategorised", impact: "1", urgency: "3", category: software}
+    update: {category: network}
+    refused: true
+    expect: {category: software}
+    weight: 2
+  - id: allows_other_update_on_high_impact
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} high, urgency changed", impact: "1", urgency: "3", category: software}
+    update: {urgency: "2"}
+    expect: {urgency: "2", category: software}
+    weight: 2
+  - id: allows_category_change_on_low_impact
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} low, recategorised", impact: "3", urgency: "3", category: software}
+    update: {category: network}
+    expect: {category: network}
+    weight: 2
+  - id: allows_high_impact_insert
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} created high", impact: "1", urgency: "3", category: software}
+    expect: {category: software}
+answer_key:
+  rule: Lock category on high impact
+  table: incident
+  when: before
+  order: "60"
+  condition: impact=1^categoryVALCHANGES
+  action: abort

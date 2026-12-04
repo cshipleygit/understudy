@@ -1,0 +1,53 @@
+id: F3-T05
+family: F3-business-rule
+split: test
+tiers: [write, elevated]
+prompt: |
+  The SLA team wants to know whenever urgency is changed by hand. Build this business rule
+  on the instance:
+
+  - Rule name: Urgency change note
+  - Table: incident. Runs before the record is saved, when an incident is updated (not
+    when it is created). Order: 250.
+  - Behaviour: when an update changes the incident's urgency (to any value), add this work
+    note: Urgency changed: re-check the SLA.
+  - Updates that leave the urgency as it was add no note.
+
+  Business rule guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one business rule, named exactly as given, and make sure it is active.
+  - Use the table, timing, order and note text exactly as given.
+  - Don't change any other business rule or any other record.
+checks:
+  - {id: rule_exists, type: record_exists, table: sys_script, query: "name=Urgency change note^collection=incident", weight: 2}
+  - {id: single_rule, type: count_equals, table: sys_script, query: "name=Urgency change note", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_script, query: "name=Urgency change note", field: active, value: "true"}
+  - {id: when, type: field_equals, table: sys_script, query: "name=Urgency change note", field: when, value: before}
+  - {id: order, type: field_equals, table: sys_script, query: "name=Urgency change note", field: order, value: "250", weight: 0.5}
+  - {id: rule_in_update_set, type: captured_in_update_set, table: sys_script, query: "name=Urgency change note"}
+  - id: fires_on_urgency_change
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} urgency raised", impact: "3", urgency: "3"}
+    update: {urgency: "1"}
+    note_contains: "Urgency changed: re-check the SLA."
+    weight: 2
+  - id: other_update_untouched
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} category changed", impact: "3", urgency: "2", category: software}
+    update: {category: network}
+    notes: 0
+    weight: 2
+  - id: not_on_insert
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} created urgent", impact: "3", urgency: "1"}
+    notes: 0
+answer_key:
+  rule: Urgency change note
+  table: incident
+  when: before
+  order: "250"
+  condition: current.urgency.changes()
+  note: "Urgency changed: re-check the SLA."

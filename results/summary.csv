@@ -1,0 +1,8 @@
+model,condition,tasks,runs,successes,rate,wilson_lo,wilson_hi,mean_partial,mean_tool_calls,mean_usd,mean_wall_s,mean_gpu_wh,context_overflows,grading
+claude-opus-5-5,CEIL,17,34,31,0.9118,0.7704,0.9695,0.9817,14.38,0.170889,34.73,,0,checks and judge
+gemma4:12b,C0,17,51,7,0.1373,0.0681,0.2572,0.4648,17.78,0.0,118.08,5.037,6,checks and judge
+gemma4:12b,C1,17,51,13,0.2549,0.1555,0.3887,0.5306,9.86,0.0,51.92,2.1325,0,checks and judge
+qwen3.5:4b,C0,17,51,6,0.1176,0.0551,0.2338,0.5321,24.12,0.0,128.65,5.431,10,checks and judge
+qwen3.5:4b,C1,17,51,12,0.2353,0.14,0.3676,0.6321,21.31,0.0,95.46,3.9628,0,checks and judge
+qwen3.5:9b,C0,17,51,5,0.098,0.0426,0.2098,0.5846,22.82,0.0,254.02,11.3777,13,checks and judge
+qwen3.5:9b,C1,17,51,18,0.3529,0.2363,0.4901,0.714,20.1,0.0,176.97,7.7803,6,checks and judge

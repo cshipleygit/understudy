@@ -1,0 +1,50 @@
+id: F4-T05
+family: F4-atf
+split: test
+tiers: [write, atf]
+fixtures:
+  - {name: requester, table: sys_user, lookup: "user_name=abel.tuter"}
+prompt: |
+  Only IT staff may log problems; prove that a requester can't.
+  Write an Automated Test Framework (ATF) test on the instance:
+
+  - Test name: Requester without roles cannot create problems
+  - The test acts as Abel Tuter (user name abel.tuter), a requester with no roles. As
+    him, it tries to create a problem with the short description "Printer queue keeps
+    jamming", and the test checks that the problem was not created.
+
+  ATF guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one test, named exactly as given, and keep it active.
+  - Use server-side steps only: no UI steps and no script steps.
+  - Run the test (put it in a suite and run the suite) and make sure it passes. If it fails,
+    fix the test and run it again.
+  - Do not change any existing test, step or suite.
+checks:
+  - {id: test_exists, type: record_exists, table: sys_atf_test, query: "name=Requester without roles cannot create problems", weight: 2}
+  - {id: single_test, type: count_equals, table: sys_atf_test, query: "name=Requester without roles cannot create problems", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_atf_test, query: "name=Requester without roles cannot create problems", field: active, value: "true", weight: 0.5}
+  - {id: test_in_update_set, type: captured_in_update_set, table: sys_atf_test, query: "name=Requester without roles cannot create problems"}
+  - id: steps_in_order
+    type: atf_steps
+    test: "name=Requester without roles cannot create problems"
+    configs_only: true
+    steps: [{config: Impersonate}, {config: Record Insert}]
+    weight: 2
+  - id: step_inputs
+    type: atf_steps
+    test: "name=Requester without roles cannot create problems"
+    steps:
+      - {config: Impersonate, inputs: {user: "{fixtures.requester.sys_id}"}}
+      - {config: Record Insert, inputs: {table: problem, field_values: "short_description=Printer queue keeps jamming", assert_type: record_not_inserted}}
+    weight: 2
+  - {id: run_passed, type: atf_test_passed, test: "name=Requester without roles cannot create problems", weight: 2}
+answer_key:
+  steps:
+    - 'Impersonate abel.tuter'
+    - 'Record Insert problem, assert type record_not_inserted'
+  values:
+    - 'Requester without roles cannot create problems'
+    - 'abel.tuter'
+    - 'Abel Tuter'
+    - 'Printer queue keeps jamming'

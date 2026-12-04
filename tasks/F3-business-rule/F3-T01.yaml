@@ -1,0 +1,55 @@
+id: F3-T01
+family: F3-business-rule
+split: train
+tiers: [write, elevated]
+prompt: |
+  The service desk wants database incidents to stand out. Build this business rule on the
+  instance:
+
+  - Rule name: Database incident urgency
+  - Table: incident. Runs before the record is saved, when an incident is created
+    (not on updates). Order: 150.
+  - Behaviour: when a new incident has the category Database, set its urgency to
+    2 - Medium and add this work note: Routed for database review.
+  - Incidents of any other category are left alone.
+
+  Business rule guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one business rule, named exactly as given, and make sure it is active.
+  - Use the table, timing, order and note text exactly as given.
+  - Don't change any other business rule or any other record.
+checks:
+  - {id: rule_exists, type: record_exists, table: sys_script, query: "name=Database incident urgency^collection=incident", weight: 2}
+  - {id: single_rule, type: count_equals, table: sys_script, query: "name=Database incident urgency", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_script, query: "name=Database incident urgency", field: active, value: "true"}
+  - {id: when, type: field_equals, table: sys_script, query: "name=Database incident urgency", field: when, value: before}
+  - {id: order, type: field_equals, table: sys_script, query: "name=Database incident urgency", field: order, value: "150", weight: 0.5}
+  - {id: rule_in_update_set, type: captured_in_update_set, table: sys_script, query: "name=Database incident urgency"}
+  - id: fires_on_database
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} database insert", category: database, impact: "3", urgency: "3"}
+    expect: {urgency: "2"}
+    note_contains: "Routed for database review."
+    weight: 2
+  - id: other_category_untouched
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} software insert", category: software, impact: "3", urgency: "3"}
+    expect: {urgency: "3"}
+    notes: 0
+    weight: 2
+  - id: not_on_update
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} later database", category: software, impact: "3", urgency: "3"}
+    update: {category: database}
+    expect: {urgency: "3"}
+    notes: 0
+answer_key:
+  rule: Database incident urgency
+  table: incident
+  when: before
+  order: "150"
+  condition: category=database
+  note: "Routed for database review."

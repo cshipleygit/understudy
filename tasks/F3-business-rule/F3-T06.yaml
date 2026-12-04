@@ -1,0 +1,53 @@
+id: F3-T06
+family: F3-business-rule
+split: test
+tiers: [write, elevated]
+prompt: |
+  The major-incident team wants every high-impact incident to arrive with details. Build
+  this business rule on the instance:
+
+  - Rule name: Require description for high impact
+  - Table: incident. Runs before the record is saved, when an incident is created (not on
+    updates). Order: 50.
+  - Behaviour: a new incident with impact 1 - High and no description must not be saved:
+    abort the insert.
+  - High-impact incidents that have a description, and incidents with a lower impact,
+    save as usual.
+
+  Business rule guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one business rule, named exactly as given, and make sure it is active.
+  - Use the table, timing, order and note text exactly as given.
+  - Don't change any other business rule or any other record.
+checks:
+  - {id: rule_exists, type: record_exists, table: sys_script, query: "name=Require description for high impact^collection=incident", weight: 2}
+  - {id: single_rule, type: count_equals, table: sys_script, query: "name=Require description for high impact", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_script, query: "name=Require description for high impact", field: active, value: "true"}
+  - {id: when, type: field_equals, table: sys_script, query: "name=Require description for high impact", field: when, value: before}
+  - {id: order, type: field_equals, table: sys_script, query: "name=Require description for high impact", field: order, value: "50", weight: 0.5}
+  - {id: rule_in_update_set, type: captured_in_update_set, table: sys_script, query: "name=Require description for high impact"}
+  - id: blocks_high_impact_without_description
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} high, no description", impact: "1", urgency: "3"}
+    refused: true
+    weight: 2
+  - id: allows_high_impact_with_description
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} high, described", impact: "1", urgency: "3", description: "Users on floor two can't print."}
+    expect: {impact: "1", description: "Users on floor two can't print."}
+    weight: 2
+  - id: allows_low_impact_without_description
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} low, no description", impact: "3", urgency: "3"}
+    expect: {impact: "3"}
+    weight: 2
+answer_key:
+  rule: Require description for high impact
+  table: incident
+  when: before
+  order: "50"
+  condition: impact=1^descriptionISEMPTY
+  action: abort

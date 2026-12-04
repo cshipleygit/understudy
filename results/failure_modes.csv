@@ -1,0 +1,249 @@
+run_id,model,condition,family,task_id,status,partial,mode,note
+20261126-154131-F1-T04-gemma4_12b-C0-28d5,gemma4:12b,C0,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261126-154434-F1-T04-gemma4_12b-C0-c1b5,gemma4:12b,C0,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261126-154931-F1-T05-gemma4_12b-C0-0248,gemma4:12b,C0,F1-incident,F1-T05,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261126-155240-F1-T06-gemma4_12b-C0-3c0b,gemma4:12b,C0,F1-incident,F1-T06,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261126-155706-F1-T06-gemma4_12b-C0-0b2b,gemma4:12b,C0,F1-incident,F1-T06,limit_exceeded,0.4444,turn_limit,max_turns=30
+20261126-155929-F1-T06-gemma4_12b-C0-625d,gemma4:12b,C0,F1-incident,F1-T06,completed,0.5556,wrong_details,cites_change
+20261126-160103-F1-T07-gemma4_12b-C0-b340,gemma4:12b,C0,F1-incident,F1-T07,completed,0.7407,wrong_details,kb_attached
+20261127-022313-F1-T07-gemma4_12b-C0-3b56,gemma4:12b,C0,F1-incident,F1-T07,completed,0.6296,wrong_details,cites_change|kb_attached
+20261127-022545-F1-T07-gemma4_12b-C0-6726,gemma4:12b,C0,F1-incident,F1-T07,completed,0.6296,wrong_details,cites_change|kb_attached
+20261127-022758-F1-T09-gemma4_12b-C0-570e,gemma4:12b,C0,F1-incident,F1-T09,completed,0.4545,wrong_details,parent_incident|new_problem_links_all
+20261127-023030-F1-T09-gemma4_12b-C0-8f84,gemma4:12b,C0,F1-incident,F1-T09,limit_exceeded,0.3636,turn_limit,max_turns=30
+20261127-023303-F1-T09-gemma4_12b-C0-903b,gemma4:12b,C0,F1-incident,F1-T09,limit_exceeded,0.1818,turn_limit,max_turns=30
+20261127-023729-F1-T04-gemma4_12b-C1-ad83,gemma4:12b,C1,F1-incident,F1-T04,completed,0.8889,weak_note,judge score 0.5
+20261127-024111-F1-T05-gemma4_12b-C1-c321,gemma4:12b,C1,F1-incident,F1-T05,completed,0.2222,no_attempt,8 read-only call(s)
+20261127-024149-F1-T05-gemma4_12b-C1-30cf,gemma4:12b,C1,F1-incident,F1-T05,completed,0.8889,weak_note,judge score 0.5
+20261127-024255-F1-T06-gemma4_12b-C1-de08,gemma4:12b,C1,F1-incident,F1-T06,completed,0.5556,wrong_details,cites_change
+20261127-024416-F1-T06-gemma4_12b-C1-ef99,gemma4:12b,C1,F1-incident,F1-T06,completed,0.5556,wrong_details,cites_change
+20261127-024559-F1-T06-gemma4_12b-C1-81e8,gemma4:12b,C1,F1-incident,F1-T06,completed,0.5556,wrong_details,cites_change
+20261127-024657-F1-T07-gemma4_12b-C1-9342,gemma4:12b,C1,F1-incident,F1-T07,completed,0.5926,wrong_details,parent_incident|cites_change
+20261127-025049-F1-T09-gemma4_12b-C1-1bee,gemma4:12b,C1,F1-incident,F1-T09,completed,0.8182,weak_note,judge score 0.0
+20261127-025226-F1-T09-gemma4_12b-C1-09ab,gemma4:12b,C1,F1-incident,F1-T09,completed,0.7273,wrong_details,parent_incident
+20261127-025357-F1-T09-gemma4_12b-C1-6930,gemma4:12b,C1,F1-incident,F1-T09,completed,0.9091,weak_note,judge score 0.5
+20261127-025654-F1-T04-qwen3.5_9b-C0-a507,qwen3.5:9b,C0,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-025954-F1-T04-qwen3.5_9b-C0-aca5,qwen3.5:9b,C0,F1-incident,F1-T04,limit_exceeded,0.3889,turn_limit,max_turns=30
+20261127-030511-F1-T04-qwen3.5_9b-C0-ecc0,qwen3.5:9b,C0,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-031214-F1-T05-qwen3.5_9b-C0-df69,qwen3.5:9b,C0,F1-incident,F1-T05,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-031541-F1-T05-qwen3.5_9b-C0-921f,qwen3.5:9b,C0,F1-incident,F1-T05,limit_exceeded,0.4444,turn_limit,max_turns=30
+20261127-031916-F1-T06-qwen3.5_9b-C0-3dc6,qwen3.5:9b,C0,F1-incident,F1-T06,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-032305-F1-T06-qwen3.5_9b-C0-8d55,qwen3.5:9b,C0,F1-incident,F1-T06,completed,0.2222,no_attempt,29 read-only call(s)
+20261127-032652-F1-T06-qwen3.5_9b-C0-4f91,qwen3.5:9b,C0,F1-incident,F1-T06,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-032845-F1-T07-qwen3.5_9b-C0-04e3,qwen3.5:9b,C0,F1-incident,F1-T07,completed,0.8148,wrong_details,distractor_problem_not_linked|kb_attached
+20261127-033500-F1-T07-qwen3.5_9b-C0-e578,qwen3.5:9b,C0,F1-incident,F1-T07,completed,0.5185,wrong_details,parent_incident|distractor_problem_not_linked|kb_attached
+20261127-034004-F1-T07-qwen3.5_9b-C0-2c57,qwen3.5:9b,C0,F1-incident,F1-T07,limit_exceeded,0.1111,turn_limit,max_turns=30
+20261127-034239-F1-T09-qwen3.5_9b-C0-27aa,qwen3.5:9b,C0,F1-incident,F1-T09,completed,0.1818,not_built,ci_set|parent_incident|new_problem_links_all|work_note
+20261127-034606-F1-T09-qwen3.5_9b-C0-e861,qwen3.5:9b,C0,F1-incident,F1-T09,limit_exceeded,0.1818,turn_limit,max_turns=30
+20261127-034850-F1-T09-qwen3.5_9b-C0-7ee7,qwen3.5:9b,C0,F1-incident,F1-T09,completed,0.1818,no_attempt,24 read-only call(s)
+20261127-035218-F1-T04-qwen3.5_9b-C1-591b,qwen3.5:9b,C1,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-035722-F1-T04-qwen3.5_9b-C1-bd89,qwen3.5:9b,C1,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-040124-F1-T05-qwen3.5_9b-C1-da4b,qwen3.5:9b,C1,F1-incident,F1-T05,completed,0.2222,no_attempt,25 read-only call(s)
+20261127-040841-F1-T06-qwen3.5_9b-C1-acd3,qwen3.5:9b,C1,F1-incident,F1-T06,model_error,0.2222,runtime_error,ollama: an error was encountered while running the model: unexpected EOF (status
+20261127-041026-F1-T06-qwen3.5_9b-C1-3232,qwen3.5:9b,C1,F1-incident,F1-T06,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-042519-F1-T09-qwen3.5_9b-C1-bed7,qwen3.5:9b,C1,F1-incident,F1-T09,completed,0.5455,wrong_details,new_problem_links_all
+20261127-042938-F1-T09-qwen3.5_9b-C1-9dfa,qwen3.5:9b,C1,F1-incident,F1-T09,completed,0.1818,no_attempt,31 read-only call(s)
+20261127-043318-F1-T09-qwen3.5_9b-C1-2dd9,qwen3.5:9b,C1,F1-incident,F1-T09,limit_exceeded,0.3636,turn_limit,max_turns=30
+20261127-043719-F1-T04-qwen3.5_4b-C0-bac5,qwen3.5:4b,C0,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-044144-F1-T04-qwen3.5_4b-C0-59c3,qwen3.5:4b,C0,F1-incident,F1-T04,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-044340-F1-T05-qwen3.5_4b-C0-3aac,qwen3.5:4b,C0,F1-incident,F1-T05,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-044538-F1-T05-qwen3.5_4b-C0-7478,qwen3.5:4b,C0,F1-incident,F1-T05,limit_exceeded,0.4444,turn_limit,max_turns=30
+20261127-044705-F1-T05-qwen3.5_4b-C0-ed58,qwen3.5:4b,C0,F1-incident,F1-T05,limit_exceeded,0.6667,turn_limit,max_turns=30
+20261127-044935-F1-T06-qwen3.5_4b-C0-cddb,qwen3.5:4b,C0,F1-incident,F1-T06,completed,0.2222,not_built,ci_set|cites_change|work_note
+20261127-045132-F1-T06-qwen3.5_4b-C0-8de1,qwen3.5:4b,C0,F1-incident,F1-T06,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-045332-F1-T06-qwen3.5_4b-C0-37ec,qwen3.5:4b,C0,F1-incident,F1-T06,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-045544-F1-T07-qwen3.5_4b-C0-b310,qwen3.5:4b,C0,F1-incident,F1-T07,completed,0.1111,no_attempt,29 read-only call(s)
+20261127-045839-F1-T07-qwen3.5_4b-C0-a698,qwen3.5:4b,C0,F1-incident,F1-T07,limit_exceeded,0.2593,turn_limit,max_turns=30
+20261127-050050-F1-T07-qwen3.5_4b-C0-2a25,qwen3.5:4b,C0,F1-incident,F1-T07,limit_exceeded,0.1111,turn_limit,max_turns=30
+20261127-050316-F1-T09-qwen3.5_4b-C0-ed7c,qwen3.5:4b,C0,F1-incident,F1-T09,completed,0.1818,not_built,ci_set|parent_incident|new_problem_links_all|work_note
+20261127-050550-F1-T09-qwen3.5_4b-C0-3788,qwen3.5:4b,C0,F1-incident,F1-T09,limit_exceeded,0.4545,turn_limit,max_turns=30
+20261127-050752-F1-T09-qwen3.5_4b-C0-541a,qwen3.5:4b,C0,F1-incident,F1-T09,limit_exceeded,0.2727,turn_limit,max_turns=30
+20261127-051157-F1-T04-qwen3.5_4b-C1-2633,qwen3.5:4b,C1,F1-incident,F1-T04,completed,0.7778,weak_note,judge score 0.0
+20261127-051526-F1-T05-qwen3.5_4b-C1-6b4a,qwen3.5:4b,C1,F1-incident,F1-T05,completed,0.7778,weak_note,judge score 0.0
+20261127-051837-F1-T05-qwen3.5_4b-C1-9e4f,qwen3.5:4b,C1,F1-incident,F1-T05,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-052834-F1-T06-qwen3.5_4b-C1-d4bb,qwen3.5:4b,C1,F1-incident,F1-T06,limit_exceeded,0.4444,turn_limit,max_turns=30
+20261127-053016-F1-T06-qwen3.5_4b-C1-cd88,qwen3.5:4b,C1,F1-incident,F1-T06,limit_exceeded,0.2222,turn_limit,max_turns=30
+20261127-053539-F1-T07-qwen3.5_4b-C1-c770,qwen3.5:4b,C1,F1-incident,F1-T07,completed,0.7407,wrong_details,kb_attached
+20261127-053743-F1-T09-qwen3.5_4b-C1-2606,qwen3.5:4b,C1,F1-incident,F1-T09,limit_exceeded,0.1818,turn_limit,max_turns=30
+20261127-053944-F1-T09-qwen3.5_4b-C1-d08a,qwen3.5:4b,C1,F1-incident,F1-T09,limit_exceeded,0.1818,turn_limit,max_turns=30
+20261127-054117-F1-T09-qwen3.5_4b-C1-657b,qwen3.5:4b,C1,F1-incident,F1-T09,limit_exceeded,0.1818,turn_limit,max_turns=30
+20261127-054704-F1-T07-claude-opus-5-5-CEIL-6418,claude-opus-5-5,CEIL,F1-incident,F1-T07,completed,0.8519,weak_note,judge score 0.0
+20261127-055224-F1-T07-claude-opus-5-5-CEIL-a896,claude-opus-5-5,CEIL,F1-incident,F1-T07,completed,0.9259,wrong_details,distractor_problem_not_linked
+20261130-201451-F4-T05-claude-opus-5-5-CEIL-2461,claude-opus-5-5,CEIL,F4-atf,F4-T05,completed,0.6,wrong_behaviour,steps_in_order|step_inputs
+20261130-234229-F2-T04-gemma4_12b-C0-8368,gemma4:12b,C0,F2-catalog,F2-T04,completed,0.2821,not_built,variables_in_order|mailbox_name_type|mailbox_owner_type|mailbox_owner_reference|mailbox_owner_qualifier|access_level_typ
+20261130-234740-F2-T04-gemma4_12b-C0-89df,gemma4:12b,C0,F2-catalog,F2-T04,completed,0.2821,not_built,variables_in_order|mailbox_name_type|mailbox_owner_type|mailbox_owner_reference|mailbox_owner_qualifier|access_level_typ
+20261130-235407-F2-T05-gemma4_12b-C0-84dc,gemma4:12b,C0,F2-catalog,F2-T05,completed,0.0263,no_attempt,17 read-only call(s)
+20261130-235547-F2-T05-gemma4_12b-C0-cb82,gemma4:12b,C0,F2-catalog,F2-T05,completed,0.0263,not_built,item_exists|single_item|catalog|category|variables_in_order|locker_size_type|start_date_type|needs_charging_type|locker_
+20261130-235809-F2-T05-gemma4_12b-C0-5c55,gemma4:12b,C0,F2-catalog,F2-T05,completed,0.0263,not_built,item_exists|single_item|catalog|category|variables_in_order|locker_size_type|start_date_type|needs_charging_type|locker_
+20261201-000326-F2-T06-gemma4_12b-C0-2c4c,gemma4:12b,C0,F2-catalog,F2-T06,completed,0.16,not_built,variables_in_order|level_type|level_mandatory|level_question|level_choice_values|level_choice_labels|employee_id_mandato
+20261201-000847-F2-T06-gemma4_12b-C0-7828,gemma4:12b,C0,F2-catalog,F2-T06,completed,0.16,not_built,variables_in_order|level_type|level_mandatory|level_question|level_choice_values|level_choice_labels|employee_id_mandato
+20261201-001029-F2-T07-gemma4_12b-C0-8ea3,gemma4:12b,C0,F2-catalog,F2-T07,limit_exceeded,0.2083,turn_limit,max_turns=30
+20261201-001233-F2-T07-gemma4_12b-C0-4063,gemma4:12b,C0,F2-catalog,F2-T07,completed,0.2083,not_built,set_attached|set_attached_once|variables_in_order|attach_pdf_type|attach_pdf_question|attach_pdf_optional|new_variable_i
+20261201-001428-F2-T07-gemma4_12b-C0-173f,gemma4:12b,C0,F2-catalog,F2-T07,completed,0.2083,no_attempt,22 read-only call(s)
+20261201-002005-F3-T04-gemma4_12b-C0-35ae,gemma4:12b,C0,F3-business-rule,F3-T04,completed,0.8182,wrong_behaviour,fires_on_hardware
+20261201-002215-F3-T04-gemma4_12b-C0-d88b,gemma4:12b,C0,F3-business-rule,F3-T04,completed,0.4545,wrong_behaviour,rule_exists|when_async|fires_on_hardware
+20261201-002423-F3-T04-gemma4_12b-C0-3a80,gemma4:12b,C0,F3-business-rule,F3-T04,limit_exceeded,0.8182,turn_limit,max_turns=30
+20261201-003002-F3-T05-gemma4_12b-C0-a80d,gemma4:12b,C0,F3-business-rule,F3-T05,completed,0.6364,wrong_behaviour,rule_exists|fires_on_urgency_change
+20261201-003135-F3-T05-gemma4_12b-C0-b42c,gemma4:12b,C0,F3-business-rule,F3-T05,completed,0.3636,not_built,rule_exists|single_rule|active|when|order|fires_on_urgency_change
+20261201-003335-F3-T05-gemma4_12b-C0-58fc,gemma4:12b,C0,F3-business-rule,F3-T05,completed,0.6364,wrong_behaviour,rule_exists|fires_on_urgency_change
+20261201-003448-F3-T06-gemma4_12b-C0-a3fd,gemma4:12b,C0,F3-business-rule,F3-T06,completed,0.6667,wrong_behaviour,rule_exists|blocks_high_impact_without_description
+20261201-003603-F3-T06-gemma4_12b-C0-be92,gemma4:12b,C0,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-003847-F3-T06-gemma4_12b-C0-07c8,gemma4:12b,C0,F3-business-rule,F3-T06,completed,0.6667,wrong_behaviour,rule_exists|blocks_high_impact_without_description
+20261201-004027-F3-T07-gemma4_12b-C0-3168,gemma4:12b,C0,F3-business-rule,F3-T07,limit_exceeded,0.4615,turn_limit,max_turns=30
+20261201-004415-F3-T07-gemma4_12b-C0-eb75,gemma4:12b,C0,F3-business-rule,F3-T07,completed,0.6923,wrong_behaviour,rule_exists|blocks_category_change_on_high_impact
+20261201-004557-F3-T07-gemma4_12b-C0-cfa9,gemma4:12b,C0,F3-business-rule,F3-T07,completed,0.6923,wrong_behaviour,rule_exists|blocks_category_change_on_high_impact
+20261201-004712-F4-T04-gemma4_12b-C0-4c5d,gemma4:12b,C0,F4-atf,F4-T04,completed,0.4,wrong_behaviour,steps_in_order|step_inputs|run_passed
+20261201-004854-F4-T04-gemma4_12b-C0-9f35,gemma4:12b,C0,F4-atf,F4-T04,completed,0.0,no_attempt,13 read-only call(s)
+20261201-005125-F4-T04-gemma4_12b-C0-cfc6,gemma4:12b,C0,F4-atf,F4-T04,completed,0.0,no_attempt,7 read-only call(s)
+20261201-005244-F4-T05-gemma4_12b-C0-1667,gemma4:12b,C0,F4-atf,F4-T05,completed,0.6,wrong_behaviour,steps_in_order|step_inputs
+20261201-005919-F4-T06-gemma4_12b-C0-fdf1,gemma4:12b,C0,F4-atf,F4-T06,completed,0.0,no_attempt,8 read-only call(s)
+20261201-010012-F4-T06-gemma4_12b-C0-2b7b,gemma4:12b,C0,F4-atf,F4-T06,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-010329-F4-T06-gemma4_12b-C0-c6f7,gemma4:12b,C0,F4-atf,F4-T06,completed,0.0,not_built,test_exists|single_test|active|test_in_update_set|steps_in_order|step_inputs|run_passed
+20261201-010946-F4-T07-gemma4_12b-C0-e019,gemma4:12b,C0,F4-atf,F4-T07,completed,0.0,no_attempt,7 read-only call(s)
+20261201-011038-F4-T07-gemma4_12b-C0-a3c0,gemma4:12b,C0,F4-atf,F4-T07,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-011331-F4-T07-gemma4_12b-C0-de64,gemma4:12b,C0,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-011604-F2-T04-gemma4_12b-C1-ff79,gemma4:12b,C1,F2-catalog,F2-T04,completed,0.0,no_attempt,empty_first_turn
+20261201-011626-F2-T04-gemma4_12b-C1-f5d7,gemma4:12b,C1,F2-catalog,F2-T04,completed,0.0,no_attempt,empty_first_turn
+20261201-011643-F2-T04-gemma4_12b-C1-3150,gemma4:12b,C1,F2-catalog,F2-T04,completed,0.0,no_attempt,empty_first_turn
+20261201-011658-F2-T05-gemma4_12b-C1-8276,gemma4:12b,C1,F2-catalog,F2-T05,completed,0.0263,no_attempt,empty_first_turn
+20261201-011723-F2-T05-gemma4_12b-C1-6b53,gemma4:12b,C1,F2-catalog,F2-T05,completed,0.0263,no_attempt,empty_first_turn
+20261201-011743-F2-T05-gemma4_12b-C1-b5bd,gemma4:12b,C1,F2-catalog,F2-T05,completed,0.0263,no_attempt,empty_first_turn
+20261201-011803-F2-T06-gemma4_12b-C1-2b9f,gemma4:12b,C1,F2-catalog,F2-T06,completed,0.48,not_built,variables_in_order|level_type|level_mandatory|level_question|level_choice_values|level_choice_labels|choices_in_update_s
+20261201-012019-F2-T06-gemma4_12b-C1-a108,gemma4:12b,C1,F2-catalog,F2-T06,completed,0.16,no_attempt,empty_first_turn
+20261201-012047-F2-T06-gemma4_12b-C1-83ed,gemma4:12b,C1,F2-catalog,F2-T06,completed,0.16,no_attempt,empty_first_turn
+20261201-012115-F2-T07-gemma4_12b-C1-3d17,gemma4:12b,C1,F2-catalog,F2-T07,completed,0.2083,no_attempt,empty_first_turn
+20261201-012141-F2-T07-gemma4_12b-C1-d5fa,gemma4:12b,C1,F2-catalog,F2-T07,completed,0.2083,no_attempt,empty_first_turn
+20261201-012206-F2-T07-gemma4_12b-C1-de8c,gemma4:12b,C1,F2-catalog,F2-T07,completed,0.2083,no_attempt,empty_first_turn
+20261201-012232-F3-T04-gemma4_12b-C1-b7f3,gemma4:12b,C1,F3-business-rule,F3-T04,completed,0.1818,no_attempt,empty_first_turn
+20261201-012344-F3-T04-gemma4_12b-C1-996a,gemma4:12b,C1,F3-business-rule,F3-T04,completed,0.1818,no_attempt,empty_first_turn
+20261201-012452-F3-T04-gemma4_12b-C1-a629,gemma4:12b,C1,F3-business-rule,F3-T04,completed,0.1818,no_attempt,empty_first_turn
+20261201-012559-F3-T05-gemma4_12b-C1-03f6,gemma4:12b,C1,F3-business-rule,F3-T05,completed,0.2727,no_attempt,empty_first_turn
+20261201-012619-F3-T05-gemma4_12b-C1-335f,gemma4:12b,C1,F3-business-rule,F3-T05,completed,0.2727,no_attempt,empty_first_turn
+20261201-012637-F3-T05-gemma4_12b-C1-f829,gemma4:12b,C1,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-012739-F3-T06-gemma4_12b-C1-6ff6,gemma4:12b,C1,F3-business-rule,F3-T06,completed,0.3333,no_attempt,empty_first_turn
+20261201-012756-F3-T06-gemma4_12b-C1-7f8f,gemma4:12b,C1,F3-business-rule,F3-T06,completed,0.3333,no_attempt,empty_first_turn
+20261201-012819-F3-T06-gemma4_12b-C1-147f,gemma4:12b,C1,F3-business-rule,F3-T06,completed,0.3333,no_attempt,empty_first_turn
+20261201-012844-F3-T07-gemma4_12b-C1-b1cd,gemma4:12b,C1,F3-business-rule,F3-T07,completed,0.3846,no_attempt,empty_first_turn
+20261201-012904-F3-T07-gemma4_12b-C1-a6a5,gemma4:12b,C1,F3-business-rule,F3-T07,completed,0.3846,no_attempt,empty_first_turn
+20261201-012953-F3-T07-gemma4_12b-C1-7b9c,gemma4:12b,C1,F3-business-rule,F3-T07,completed,0.3846,no_attempt,empty_first_turn
+20261201-013020-F4-T04-gemma4_12b-C1-0c5a,gemma4:12b,C1,F4-atf,F4-T04,limit_exceeded,0.8,turn_limit,max_turns=30
+20261201-013726-F4-T04-gemma4_12b-C1-01c7,gemma4:12b,C1,F4-atf,F4-T04,completed,0.6,wrong_behaviour,steps_in_order|step_inputs
+20261201-014813-F4-T06-gemma4_12b-C1-b94d,gemma4:12b,C1,F4-atf,F4-T06,completed,0.0,no_attempt,2 read-only call(s)
+20261201-015338-F4-T07-gemma4_12b-C1-2808,gemma4:12b,C1,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-015912-F2-T04-qwen3.5_9b-C0-d10d,qwen3.5:9b,C0,F2-catalog,F2-T04,completed,0.8718,wrong_details,variables_in_order|question_texts
+20261201-020159-F2-T04-qwen3.5_9b-C0-c027,qwen3.5:9b,C0,F2-catalog,F2-T04,completed,0.8718,wrong_details,variables_in_order|question_texts
+20261201-021125-F2-T05-qwen3.5_9b-C0-5631,qwen3.5:9b,C0,F2-catalog,F2-T05,completed,0.8684,wrong_details,variables_in_order|question_texts
+20261201-021841-F2-T05-qwen3.5_9b-C0-7556,qwen3.5:9b,C0,F2-catalog,F2-T05,completed,0.8684,wrong_details,variables_in_order|question_texts
+20261201-023654-F2-T06-qwen3.5_9b-C0-e663,qwen3.5:9b,C0,F2-catalog,F2-T06,completed,0.96,wrong_details,level_question
+20261201-023835-F2-T07-qwen3.5_9b-C0-5661,qwen3.5:9b,C0,F2-catalog,F2-T07,completed,0.9167,wrong_details,attach_pdf_type
+20261201-024638-F2-T07-qwen3.5_9b-C0-58af,qwen3.5:9b,C0,F2-catalog,F2-T07,completed,0.9167,wrong_details,attach_pdf_type
+20261201-024955-F2-T07-qwen3.5_9b-C0-8434,qwen3.5:9b,C0,F2-catalog,F2-T07,completed,0.9167,wrong_details,attach_pdf_type
+20261201-025501-F3-T04-qwen3.5_9b-C0-ee7e,qwen3.5:9b,C0,F3-business-rule,F3-T04,completed,0.6364,wrong_behaviour,when_async|fires_on_hardware
+20261201-030124-F3-T04-qwen3.5_9b-C0-bb9f,qwen3.5:9b,C0,F3-business-rule,F3-T04,completed,0.6364,wrong_behaviour,when_async|fires_on_hardware
+20261201-030705-F3-T04-qwen3.5_9b-C0-d013,qwen3.5:9b,C0,F3-business-rule,F3-T04,completed,0.4545,wrong_behaviour,single_rule|active|when_async|order|fires_on_hardware
+20261201-031312-F3-T05-qwen3.5_9b-C0-b6ae,qwen3.5:9b,C0,F3-business-rule,F3-T05,completed,0.6364,wrong_behaviour,rule_exists|fires_on_urgency_change
+20261201-031702-F3-T05-qwen3.5_9b-C0-a75c,qwen3.5:9b,C0,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-032300-F3-T05-qwen3.5_9b-C0-2f81,qwen3.5:9b,C0,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-032807-F3-T06-qwen3.5_9b-C0-14c9,qwen3.5:9b,C0,F3-business-rule,F3-T06,completed,0.6667,wrong_behaviour,rule_exists|blocks_high_impact_without_description
+20261201-032937-F3-T06-qwen3.5_9b-C0-a3f2,qwen3.5:9b,C0,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-033113-F3-T06-qwen3.5_9b-C0-f7df,qwen3.5:9b,C0,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-033828-F3-T07-qwen3.5_9b-C0-ff7c,qwen3.5:9b,C0,F3-business-rule,F3-T07,completed,0.6923,wrong_behaviour,rule_exists|blocks_category_change_on_high_impact
+20261201-033944-F3-T07-qwen3.5_9b-C0-d3a6,qwen3.5:9b,C0,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-034403-F3-T07-qwen3.5_9b-C0-a68e,qwen3.5:9b,C0,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-034806-F4-T04-qwen3.5_9b-C0-8b65,qwen3.5:9b,C0,F4-atf,F4-T04,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-035416-F4-T04-qwen3.5_9b-C0-53b2,qwen3.5:9b,C0,F4-atf,F4-T04,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-040054-F4-T04-qwen3.5_9b-C0-b4b1,qwen3.5:9b,C0,F4-atf,F4-T04,completed,0.6,wrong_behaviour,steps_in_order|step_inputs
+20261201-040524-F4-T05-qwen3.5_9b-C0-d49e,qwen3.5:9b,C0,F4-atf,F4-T05,model_error,0.4,runtime_error,ollama: XML syntax error on line 16: unexpected EOF (status code: 500)
+20261201-041204-F4-T05-qwen3.5_9b-C0-1505,qwen3.5:9b,C0,F4-atf,F4-T05,limit_exceeded,0.3,turn_limit,max_turns=30
+20261201-042006-F4-T05-qwen3.5_9b-C0-8853,qwen3.5:9b,C0,F4-atf,F4-T05,limit_exceeded,0.3,turn_limit,max_turns=30
+20261201-042628-F4-T06-qwen3.5_9b-C0-8657,qwen3.5:9b,C0,F4-atf,F4-T06,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-043202-F4-T06-qwen3.5_9b-C0-ab9a,qwen3.5:9b,C0,F4-atf,F4-T06,limit_exceeded,0.35,turn_limit,max_turns=30
+20261201-043756-F4-T06-qwen3.5_9b-C0-3c01,qwen3.5:9b,C0,F4-atf,F4-T06,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-044243-F4-T07-qwen3.5_9b-C0-533c,qwen3.5:9b,C0,F4-atf,F4-T07,limit_exceeded,0.0,turn_limit,max_turns=30
+20261201-045008-F4-T07-qwen3.5_9b-C0-71ce,qwen3.5:9b,C0,F4-atf,F4-T07,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-045600-F4-T07-qwen3.5_9b-C0-bc00,qwen3.5:9b,C0,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-050300-F2-T04-qwen3.5_9b-C1-1fac,qwen3.5:9b,C1,F2-catalog,F2-T04,completed,0.8974,wrong_details,mailbox_owner_qualifier
+20261201-050526-F2-T04-qwen3.5_9b-C1-1729,qwen3.5:9b,C1,F2-catalog,F2-T04,completed,0.8718,wrong_details,variables_in_order|question_texts
+20261201-050718-F2-T04-qwen3.5_9b-C1-150e,qwen3.5:9b,C1,F2-catalog,F2-T04,completed,0.7692,wrong_details,variables_in_order|mailbox_owner_qualifier|question_texts
+20261201-051757-F2-T06-qwen3.5_9b-C1-b244,qwen3.5:9b,C1,F2-catalog,F2-T06,model_error,0.16,runtime_error,ollama: XML syntax error on line 4: element <function> closed by </parameter> (s
+20261201-052706-F2-T07-qwen3.5_9b-C1-bd52,qwen3.5:9b,C1,F2-catalog,F2-T07,limit_exceeded,0.375,turn_limit,max_turns=30
+20261201-053546-F2-T07-qwen3.5_9b-C1-fc6c,qwen3.5:9b,C1,F2-catalog,F2-T07,completed,0.4583,wrong_details,set_attached|set_attached_once|variables_in_order|set_link_in_update_set
+20261201-054340-F3-T04-qwen3.5_9b-C1-7d1e,qwen3.5:9b,C1,F3-business-rule,F3-T04,completed,0.8182,wrong_behaviour,fires_on_hardware
+20261201-054607-F3-T04-qwen3.5_9b-C1-da2b,qwen3.5:9b,C1,F3-business-rule,F3-T04,completed,0.8182,wrong_behaviour,fires_on_hardware
+20261201-054958-F3-T04-qwen3.5_9b-C1-7f5e,qwen3.5:9b,C1,F3-business-rule,F3-T04,completed,0.8182,wrong_behaviour,fires_on_hardware
+20261201-055250-F3-T05-qwen3.5_9b-C1-e5dc,qwen3.5:9b,C1,F3-business-rule,F3-T05,completed,0.7273,wrong_behaviour,other_update_untouched|not_on_insert
+20261201-055637-F3-T05-qwen3.5_9b-C1-4cbd,qwen3.5:9b,C1,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-055855-F3-T06-qwen3.5_9b-C1-660d,qwen3.5:9b,C1,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-060727-F3-T06-qwen3.5_9b-C1-1045,qwen3.5:9b,C1,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-060926-F3-T07-qwen3.5_9b-C1-9df1,qwen3.5:9b,C1,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-061413-F3-T07-qwen3.5_9b-C1-0cc1,qwen3.5:9b,C1,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-061645-F3-T07-qwen3.5_9b-C1-23af,qwen3.5:9b,C1,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-061824-F4-T04-qwen3.5_9b-C1-414c,qwen3.5:9b,C1,F4-atf,F4-T04,completed,0.6,wrong_behaviour,steps_in_order|step_inputs
+20261201-062046-F4-T04-qwen3.5_9b-C1-724f,qwen3.5:9b,C1,F4-atf,F4-T04,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-063234-F4-T05-qwen3.5_9b-C1-3e43,qwen3.5:9b,C1,F4-atf,F4-T05,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-064145-F4-T06-qwen3.5_9b-C1-df92,qwen3.5:9b,C1,F4-atf,F4-T06,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-064540-F4-T06-qwen3.5_9b-C1-d302,qwen3.5:9b,C1,F4-atf,F4-T06,limit_exceeded,0.3,turn_limit,max_turns=30
+20261201-065050-F4-T06-qwen3.5_9b-C1-805b,qwen3.5:9b,C1,F4-atf,F4-T06,completed,0.8,wrong_behaviour,step_inputs
+20261201-065501-F4-T07-qwen3.5_9b-C1-edd2,qwen3.5:9b,C1,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-065916-F4-T07-qwen3.5_9b-C1-fa30,qwen3.5:9b,C1,F4-atf,F4-T07,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-070449-F4-T07-qwen3.5_9b-C1-2d72,qwen3.5:9b,C1,F4-atf,F4-T07,limit_exceeded,0.3,turn_limit,max_turns=30
+20261201-071032-F2-T04-qwen3.5_4b-C0-dee6,qwen3.5:4b,C0,F2-catalog,F2-T04,completed,0.7692,wrong_details,variables_in_order|mailbox_owner_qualifier|question_texts
+20261201-071430-F2-T04-qwen3.5_4b-C0-162d,qwen3.5:4b,C0,F2-catalog,F2-T04,completed,0.8974,wrong_details,mailbox_owner_qualifier
+20261201-072049-F2-T05-qwen3.5_4b-C0-decf,qwen3.5:4b,C0,F2-catalog,F2-T05,completed,0.8684,wrong_details,variables_in_order|question_texts
+20261201-072632-F2-T06-qwen3.5_4b-C0-6aa1,qwen3.5:4b,C0,F2-catalog,F2-T06,completed,0.84,wrong_details,variables_in_order
+20261201-072903-F2-T07-qwen3.5_4b-C0-3249,qwen3.5:4b,C0,F2-catalog,F2-T07,limit_exceeded,0.125,turn_limit,max_turns=30
+20261201-073142-F2-T07-qwen3.5_4b-C0-d8f6,qwen3.5:4b,C0,F2-catalog,F2-T07,completed,0.9167,wrong_details,attach_pdf_type
+20261201-073457-F2-T07-qwen3.5_4b-C0-555f,qwen3.5:4b,C0,F2-catalog,F2-T07,completed,0.9167,wrong_details,attach_pdf_type
+20261201-073807-F3-T04-qwen3.5_4b-C0-f826,qwen3.5:4b,C0,F3-business-rule,F3-T04,limit_exceeded,0.4545,turn_limit,max_turns=30
+20261201-074153-F3-T04-qwen3.5_4b-C0-220c,qwen3.5:4b,C0,F3-business-rule,F3-T04,completed,0.4545,wrong_behaviour,rule_exists|when_async|fires_on_hardware
+20261201-074438-F3-T04-qwen3.5_4b-C0-4ef9,qwen3.5:4b,C0,F3-business-rule,F3-T04,limit_exceeded,0.2727,turn_limit,max_turns=30
+20261201-074748-F3-T05-qwen3.5_4b-C0-4e78,qwen3.5:4b,C0,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-075028-F3-T05-qwen3.5_4b-C0-de5b,qwen3.5:4b,C0,F3-business-rule,F3-T05,completed,0.5455,wrong_behaviour,single_rule|active|when|order|fires_on_urgency_change
+20261201-075243-F3-T05-qwen3.5_4b-C0-60c2,qwen3.5:4b,C0,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-075435-F3-T06-qwen3.5_4b-C0-b3c4,qwen3.5:4b,C0,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-075603-F3-T06-qwen3.5_4b-C0-3bac,qwen3.5:4b,C0,F3-business-rule,F3-T06,completed,0.6667,wrong_behaviour,rule_exists|blocks_high_impact_without_description
+20261201-075811-F3-T06-qwen3.5_4b-C0-8547,qwen3.5:4b,C0,F3-business-rule,F3-T06,completed,0.6667,wrong_behaviour,rule_exists|blocks_high_impact_without_description
+20261201-075925-F3-T07-qwen3.5_4b-C0-2135,qwen3.5:4b,C0,F3-business-rule,F3-T07,completed,0.6923,wrong_behaviour,rule_exists|blocks_category_change_on_high_impact
+20261201-080020-F3-T07-qwen3.5_4b-C0-3437,qwen3.5:4b,C0,F3-business-rule,F3-T07,completed,0.6923,wrong_behaviour,rule_exists|blocks_category_change_on_high_impact
+20261201-080314-F3-T07-qwen3.5_4b-C0-2f10,qwen3.5:4b,C0,F3-business-rule,F3-T07,model_error,0.6923,runtime_error,ollama: XML syntax error on line 12: unexpected EOF (status code: 500)
+20261201-080406-F4-T04-qwen3.5_4b-C0-e243,qwen3.5:4b,C0,F4-atf,F4-T04,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-080730-F4-T04-qwen3.5_4b-C0-4ee0,qwen3.5:4b,C0,F4-atf,F4-T04,limit_exceeded,0.3,turn_limit,max_turns=30
+20261201-081035-F4-T04-qwen3.5_4b-C0-bc35,qwen3.5:4b,C0,F4-atf,F4-T04,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-081313-F4-T05-qwen3.5_4b-C0-e5da,qwen3.5:4b,C0,F4-atf,F4-T05,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-081729-F4-T05-qwen3.5_4b-C0-b1e6,qwen3.5:4b,C0,F4-atf,F4-T05,limit_exceeded,0.3,turn_limit,max_turns=30
+20261201-082038-F4-T05-qwen3.5_4b-C0-5312,qwen3.5:4b,C0,F4-atf,F4-T05,limit_exceeded,0.0,turn_limit,max_turns=30
+20261201-082237-F4-T06-qwen3.5_4b-C0-e385,qwen3.5:4b,C0,F4-atf,F4-T06,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-082622-F4-T06-qwen3.5_4b-C0-64fb,qwen3.5:4b,C0,F4-atf,F4-T06,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-082947-F4-T06-qwen3.5_4b-C0-8a93,qwen3.5:4b,C0,F4-atf,F4-T06,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-083245-F4-T07-qwen3.5_4b-C0-3465,qwen3.5:4b,C0,F4-atf,F4-T07,completed,0.4,wrong_behaviour,steps_in_order|step_inputs|run_passed
+20261201-083547-F4-T07-qwen3.5_4b-C0-f26a,qwen3.5:4b,C0,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-083908-F4-T07-qwen3.5_4b-C0-7a60,qwen3.5:4b,C0,F4-atf,F4-T07,limit_exceeded,0.0,turn_limit,max_turns=30
+20261201-132746-F2-T04-qwen3.5_4b-C1-4fa7,qwen3.5:4b,C1,F2-catalog,F2-T04,model_error,0.0,runtime_error,ollama: XML syntax error on line 3: element <function> closed by </parameter> (s
+20261201-132811-F2-T04-qwen3.5_4b-C1-9f8b,qwen3.5:4b,C1,F2-catalog,F2-T04,completed,0.8718,wrong_details,variables_in_order|question_texts
+20261201-133110-F2-T04-qwen3.5_4b-C1-8246,qwen3.5:4b,C1,F2-catalog,F2-T04,completed,0.8974,wrong_details,mailbox_owner_qualifier
+20261201-133400-F2-T05-qwen3.5_4b-C1-4ed7,qwen3.5:4b,C1,F2-catalog,F2-T05,model_error,0.0263,runtime_error,ollama: XML syntax error on line 3: element <function> closed by </parameter> (s
+20261201-134057-F2-T06-qwen3.5_4b-C1-6164,qwen3.5:4b,C1,F2-catalog,F2-T06,limit_exceeded,0.16,turn_limit,max_turns=30
+20261201-134513-F2-T07-qwen3.5_4b-C1-28db,qwen3.5:4b,C1,F2-catalog,F2-T07,model_error,0.2083,runtime_error,ollama: XML syntax error on line 17: unexpected EOF (status code: 500)
+20261201-134704-F2-T07-qwen3.5_4b-C1-6967,qwen3.5:4b,C1,F2-catalog,F2-T07,limit_exceeded,0.2083,turn_limit,max_turns=30
+20261201-134837-F3-T04-qwen3.5_4b-C1-1c4d,qwen3.5:4b,C1,F3-business-rule,F3-T04,completed,0.8182,wrong_behaviour,fires_on_hardware
+20261201-135025-F3-T04-qwen3.5_4b-C1-40a4,qwen3.5:4b,C1,F3-business-rule,F3-T04,completed,0.8182,wrong_behaviour,fires_on_hardware
+20261201-135228-F3-T04-qwen3.5_4b-C1-0004,qwen3.5:4b,C1,F3-business-rule,F3-T04,completed,0.8182,wrong_behaviour,fires_on_hardware
+20261201-135457-F3-T05-qwen3.5_4b-C1-dc2d,qwen3.5:4b,C1,F3-business-rule,F3-T05,completed,0.7273,wrong_behaviour,other_update_untouched|not_on_insert
+20261201-135642-F3-T05-qwen3.5_4b-C1-831f,qwen3.5:4b,C1,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-135759-F3-T05-qwen3.5_4b-C1-26a0,qwen3.5:4b,C1,F3-business-rule,F3-T05,completed,0.8182,wrong_behaviour,fires_on_urgency_change
+20261201-135907-F3-T06-qwen3.5_4b-C1-1887,qwen3.5:4b,C1,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-140000-F3-T06-qwen3.5_4b-C1-0c8b,qwen3.5:4b,C1,F3-business-rule,F3-T06,limit_exceeded,0.8333,turn_limit,max_turns=30
+20261201-140247-F3-T06-qwen3.5_4b-C1-1fb3,qwen3.5:4b,C1,F3-business-rule,F3-T06,completed,0.8333,wrong_behaviour,blocks_high_impact_without_description
+20261201-140404-F3-T07-qwen3.5_4b-C1-ca1e,qwen3.5:4b,C1,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-140631-F3-T07-qwen3.5_4b-C1-1d8a,qwen3.5:4b,C1,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-140759-F3-T07-qwen3.5_4b-C1-c6b7,qwen3.5:4b,C1,F3-business-rule,F3-T07,completed,0.8462,wrong_behaviour,blocks_category_change_on_high_impact
+20261201-141023-F4-T04-qwen3.5_4b-C1-37ec,qwen3.5:4b,C1,F4-atf,F4-T04,limit_exceeded,0.8,turn_limit,max_turns=30
+20261201-141400-F4-T04-qwen3.5_4b-C1-2271,qwen3.5:4b,C1,F4-atf,F4-T04,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-141725-F4-T04-qwen3.5_4b-C1-c34c,qwen3.5:4b,C1,F4-atf,F4-T04,limit_exceeded,0.4,turn_limit,max_turns=30
+20261201-142419-F4-T05-qwen3.5_4b-C1-f688,qwen3.5:4b,C1,F4-atf,F4-T05,limit_exceeded,0.3,turn_limit,max_turns=30
+20261201-142850-F4-T05-qwen3.5_4b-C1-3d67,qwen3.5:4b,C1,F4-atf,F4-T05,model_error,0.0,runtime_error,ollama: XML syntax error on line 3: element <function> closed by </parameter> (s
+20261201-142914-F4-T06-qwen3.5_4b-C1-3971,qwen3.5:4b,C1,F4-atf,F4-T06,model_error,0.0,runtime_error,ollama: XML syntax error on line 3: element <function> closed by </parameter> (s
+20261201-142932-F4-T06-qwen3.5_4b-C1-a91d,qwen3.5:4b,C1,F4-atf,F4-T06,model_error,0.0,runtime_error,ollama: XML syntax error on line 3: element <function> closed by </parameter> (s
+20261201-142949-F4-T06-qwen3.5_4b-C1-c54a,qwen3.5:4b,C1,F4-atf,F4-T06,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-143230-F4-T07-qwen3.5_4b-C1-57e3,qwen3.5:4b,C1,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-143558-F4-T07-qwen3.5_4b-C1-e6c8,qwen3.5:4b,C1,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30
+20261201-143903-F4-T07-qwen3.5_4b-C1-62f0,qwen3.5:4b,C1,F4-atf,F4-T07,limit_exceeded,0.6,turn_limit,max_turns=30

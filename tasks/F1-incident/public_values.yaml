@@ -1,0 +1,42 @@
+# Platform vocabulary a skill may name without counting as a leak (SPEC §7.4 item 2).
+# Table, field and class names, and choice labels as they exist on the PDI (read
+# 2026-11-26). Reviewed with the F1 tasks; nothing task-specific belongs here (no record
+# numbers, CI names or symptoms).
+- incident
+- problem
+- change_request
+- kb_knowledge
+- cmdb_ci
+- cmdb_ci_appl
+- cmdb_ci_netgear
+- cmdb_ci_ip_router
+- cmdb_ci_server
+- cmdb_rel_ci
+- task_ci
+- sys_journal_field
+- parent_incident
+- parent
+- work_notes
+- comments
+- configuration item
+- affected ci
+- known error
+- published
+- New
+- Open
+- Work in Progress
+- Resolved
+- Closed
+- Review
+- Implement
+- Scheduled
+- 1 - Critical
+- 2 - High
+- 3 - Moderate
+- 4 - Low
+- 5 - Planning
+- Service Desk
+- Network
+- Software
+- Hardware
+- Database

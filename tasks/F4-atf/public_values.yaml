@@ -1,0 +1,33 @@
+# Platform vocabulary a skill may name without counting as a leak (SPEC §7.4 item 2).
+# ATF tables, the server-side step configs and their input names, assert-type choice values
+# and step outputs, as `atf_step_config_list` / `atf_step_config_get` return them to any run
+# (read 2026-11-30), plus encoded-query operators. Reviewed with the F4 tasks; nothing
+# task-specific belongs here (no test names, users, field values or note texts).
+- sys_atf_test
+- sys_atf_step
+- sys_atf_test_suite
+- sys_atf_test_suite_test
+- sys_atf_test_result
+- Record Insert
+- Record Update
+- Record Query
+- Record Validation
+- Record Delete
+- Impersonate
+- Create a User
+- Run Server Side Script
+- Server - Independent
+- field_values
+- record_id
+- assert_type
+- enforce_security
+- record_successfully_inserted
+- record_not_inserted
+- record_successfully_updated
+- record_not_updated
+- record_validated
+- record_not_found
+- records_match_query
+- no_records_match_query
+- ISNOTEMPTY
+- ISEMPTY

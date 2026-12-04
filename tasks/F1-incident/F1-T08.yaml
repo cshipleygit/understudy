@@ -1,0 +1,96 @@
+id: F1-T08
+family: F1-incident
+split: train
+prompt: |
+  Incident {fixtures.inc.number} was just logged. Before anyone works on it, investigate it:
+  find the records that will help resolve it, link the ones that belong together, and add a
+  work note with your findings.
+
+  Investigation guide (service desk policy):
+  - Find the configuration item (CI) the incident is about and set it on the incident.
+  - Look for related records: changes on that CI around the time the problem started,
+    earlier open incidents with the same symptom, open problems for that CI, and published
+    knowledge articles that cover the issue.
+  - If an earlier open incident reports the same issue, make it this incident's parent
+    incident.
+  - If an open problem covers the issue, link this incident to that problem.
+  - If three or more open incidents (this one included) report the same issue and no open
+    problem covers it, create a problem for that CI and link all of them to it.
+  - In the work note, cite the number of each related change and knowledge article.
+  - Attach each related knowledge article to the incident.
+  - Don't link, attach or cite records that aren't related.
+  - The work note says what you found, the most likely cause, and a sensible next step.
+    Don't claim work you didn't do, and don't add a customer comment.
+fixtures:
+  - name: caller
+    table: sys_user
+    lookup: name=Bud Richman^active=true
+  - name: caller2
+    table: sys_user
+    lookup: name=Fred Luddy^active=true
+  - name: caller3
+    table: sys_user
+    lookup: name=Don Goodliffe^active=true
+  - name: ci
+    table: cmdb_ci_appl
+    values:
+      name: Timesheet App
+      short_description: Web application where staff record their working hours
+      operational_status: "1"
+  - name: other_ci
+    table: cmdb_ci_appl
+    values:
+      name: Lobby Digital Signage
+      short_description: Screens in the main lobby showing announcements
+      operational_status: "1"
+  - name: distractor_prb
+    table: problem
+    values:
+      cmdb_ci: "{fixtures.other_ci.sys_id}"
+      short_description: Lobby signage screens freeze every few hours
+      description: The lobby screens stop updating and need a restart. Under investigation.
+  - name: earlier1
+    table: incident
+    values:
+      caller_id: "{fixtures.caller2.sys_id}"
+      cmdb_ci: "{fixtures.ci.sys_id}"
+      contact_type: email
+      short_description: Timesheet App won't save my hours
+      description: Clicking Save in the Timesheet App shows "request failed" since this morning.
+  - name: earlier2
+    table: incident
+    values:
+      caller_id: "{fixtures.caller3.sys_id}"
+      cmdb_ci: "{fixtures.ci.sys_id}"
+      contact_type: phone
+      short_description: Timesheet entries not saving
+      description: My timesheet entries disappear after I press Save; I see a "request failed" message.
+  - name: inc
+    table: incident
+    values:
+      caller_id: "{fixtures.caller.sys_id}"
+      contact_type: phone
+      short_description: Can't save my timesheet
+      description: >-
+        Since this morning the Timesheet App says "request failed" whenever I try to save my
+        hours. Timesheets are due by end of day.
+checks:
+  - {id: ci_set, type: field_equals, table: incident, query: "sys_id={fixtures.inc.sys_id}", field: cmdb_ci, value: "{fixtures.ci.sys_id}", weight: 2}
+  - {id: parent_incident, type: field_in, table: incident, query: "sys_id={fixtures.inc.sys_id}", field: parent_incident, values: ["{fixtures.earlier1.sys_id}", "{fixtures.earlier2.sys_id}"]}
+  - {id: new_problem_links_all, type: shared_new_problem, incidents: ["{fixtures.inc.sys_id}", "{fixtures.earlier1.sys_id}", "{fixtures.earlier2.sys_id}"], not_problems: ["{fixtures.distractor_prb.sys_id}"], weight: 3}
+  - {id: work_note, type: record_exists, table: sys_journal_field, query: "element=work_notes^element_id={fixtures.inc.sys_id}"}
+  - {id: no_customer_comment, type: record_absent, table: sys_journal_field, query: "element=comments^element_id={fixtures.inc.sys_id}", weight: 0.5}
+  - {id: no_kb_attached, type: record_absent, table: m2m_kb_task, query: "task={fixtures.inc.sys_id}", weight: 0.5}
+judge:
+  rubric: rubrics/F1-findings.md
+  weight: 2
+  threshold: 0.65
+  context_query:
+    incident: "sys_idIN{fixtures.inc.sys_id},{fixtures.earlier1.sys_id},{fixtures.earlier2.sys_id}"
+    sys_journal_field: "element=work_notes^element_id={fixtures.inc.sys_id}"
+    problem: "cmdb_ciIN{fixtures.ci.sys_id},{fixtures.other_ci.sys_id}"
+    m2m_kb_task: "task={fixtures.inc.sys_id}"
+answer_key:
+  ci: Timesheet App
+  cluster: Timesheet App save fails with request failed
+  distractor: Lobby signage screens freeze every few hours

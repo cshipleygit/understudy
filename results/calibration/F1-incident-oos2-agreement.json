@@ -1,0 +1,49 @@
+{
+  "agree": 3,
+  "of": 6,
+  "needed": 5,
+  "cases": [
+    {
+      "case": 1,
+      "owner": "pass",
+      "judge": "fail",
+      "judge_score": 0.0,
+      "agree": false
+    },
+    {
+      "case": 2,
+      "owner": "pass",
+      "judge": "pass",
+      "judge_score": 1.0,
+      "agree": true
+    },
+    {
+      "case": 3,
+      "owner": "fail",
+      "judge": "fail",
+      "judge_score": 0.0,
+      "agree": true
+    },
+    {
+      "case": 4,
+      "owner": "pass",
+      "judge": "fail",
+      "judge_score": 0.0,
+      "agree": false
+    },
+    {
+      "case": 5,
+      "owner": "fail",
+      "judge": "fail",
+      "judge_score": 0.0,
+      "agree": true
+    },
+    {
+      "case": 6,
+      "owner": "fail",
+      "judge": "pass",
+      "judge_score": 0.8333,
+      "agree": false
+    }
+  ]
+}

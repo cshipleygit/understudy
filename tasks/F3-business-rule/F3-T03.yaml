@@ -1,0 +1,53 @@
+id: F3-T03
+family: F3-business-rule
+split: train
+tiers: [write, elevated]
+prompt: |
+  Service owners want to hear about high-impact incidents. Build this business rule on the
+  instance:
+
+  - Rule name: High impact service owner note
+  - Table: incident. Runs before the record is saved, when an incident is updated (not
+    when it is created). Order: 300.
+  - Behaviour: when an incident is updated and its impact is 1 - High, add this work note:
+    High impact: notify the service owner.
+  - Updates to incidents with a lower impact add no note.
+
+  Business rule guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one business rule, named exactly as given, and make sure it is active.
+  - Use the table, timing, order and note text exactly as given.
+  - Don't change any other business rule or any other record.
+checks:
+  - {id: rule_exists, type: record_exists, table: sys_script, query: "name=High impact service owner note^collection=incident", weight: 2}
+  - {id: single_rule, type: count_equals, table: sys_script, query: "name=High impact service owner note", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_script, query: "name=High impact service owner note", field: active, value: "true"}
+  - {id: when, type: field_equals, table: sys_script, query: "name=High impact service owner note", field: when, value: before}
+  - {id: order, type: field_equals, table: sys_script, query: "name=High impact service owner note", field: order, value: "300", weight: 0.5}
+  - {id: rule_in_update_set, type: captured_in_update_set, table: sys_script, query: "name=High impact service owner note"}
+  - id: fires_on_high_impact_update
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} raised to high", impact: "3", urgency: "3"}
+    update: {impact: "1"}
+    note_contains: "High impact: notify the service owner."
+    weight: 2
+  - id: low_impact_update_untouched
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} low impact", impact: "3", urgency: "3"}
+    update: {urgency: "2"}
+    notes: 0
+    weight: 2
+  - id: not_on_insert
+    type: script_effect
+    table: incident
+    insert: {short_description: "[understudy-grade] {run.tag} created high", impact: "1", urgency: "3"}
+    notes: 0
+answer_key:
+  rule: High impact service owner note
+  table: incident
+  when: before
+  order: "300"
+  condition: impact=1
+  note: "High impact: notify the service owner."

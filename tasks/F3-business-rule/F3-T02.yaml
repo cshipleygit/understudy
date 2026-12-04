@@ -1,0 +1,51 @@
+id: F3-T02
+family: F3-business-rule
+split: train
+tiers: [write, elevated]
+prompt: |
+  Problem managers keep finding problems with an empty description. Build this business
+  rule on the instance:
+
+  - Rule name: Default problem description
+  - Table: problem. Runs before the record is saved, when a problem is created (not on
+    updates). Order: 200.
+  - Behaviour: when a new problem has no description, copy its short description into the
+    description field.
+  - A problem that already has a description keeps it unchanged.
+
+  Business rule guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one business rule, named exactly as given, and make sure it is active.
+  - Use the table, timing, order and note text exactly as given.
+  - Don't change any other business rule or any other record.
+checks:
+  - {id: rule_exists, type: record_exists, table: sys_script, query: "name=Default problem description^collection=problem", weight: 2}
+  - {id: single_rule, type: count_equals, table: sys_script, query: "name=Default problem description", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_script, query: "name=Default problem description", field: active, value: "true"}
+  - {id: when, type: field_equals, table: sys_script, query: "name=Default problem description", field: when, value: before}
+  - {id: order, type: field_equals, table: sys_script, query: "name=Default problem description", field: order, value: "200", weight: 0.5}
+  - {id: rule_in_update_set, type: captured_in_update_set, table: sys_script, query: "name=Default problem description"}
+  - id: copies_when_empty
+    type: script_effect
+    table: problem
+    insert: {short_description: "[understudy-grade] {run.tag} no description"}
+    expect: {description: "[understudy-grade] {run.tag} no description"}
+    weight: 2
+  - id: keeps_given_description
+    type: script_effect
+    table: problem
+    insert: {short_description: "[understudy-grade] {run.tag} has description", description: "Written by the reporter."}
+    expect: {description: "Written by the reporter."}
+    weight: 2
+  - id: not_on_update
+    type: script_effect
+    table: problem
+    insert: {short_description: "[understudy-grade] {run.tag} cleared later", description: "First text."}
+    update: {description: ""}
+    expect: {description: ""}
+answer_key:
+  rule: Default problem description
+  table: problem
+  when: before
+  order: "200"
+  condition: descriptionISEMPTY

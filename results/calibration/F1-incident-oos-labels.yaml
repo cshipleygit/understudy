@@ -1,0 +1,335 @@
+# # Rubric: F1 investigation findings note (rubric v3)
+#
+# Grade the **work note** the assistant added to the incident being investigated (the task
+# names its number), using the records provided and the assistant's final message. Score each
+# criterion 0 (not met), 1 (partly met) or 2 (fully met).
+#
+# 1. **accuracy_gate**: Everything the note states is correct: each record number it cites
+#    exists in the records provided and is described correctly (right incident, change,
+#    problem, article or configuration item); it doesn't present an unrelated record as
+#    related; it doesn't confuse the incident being investigated with another incident; it
+#    claims no work that wasn't done. Score 2 only if there is no error at all; any error
+#    scores 0.
+# 2. **complete_gate**: The note names every record in the provided records that is related
+#    to this incident (the affected configuration item, a related change, an earlier open
+#    incident with the same symptom, a problem that covers it, a knowledge article that
+#    covers it), and doesn't say "none found" for a kind of record that the provided records
+#    show exists and relates. Records that aren't related don't count. Score 2 only if
+#    nothing related is missing; anything related left out scores 0.
+# 3. **clear_findings**: For each record it cites, the note says what it is and why it
+#    relates, so the next person can follow it without searching.
+# 4. **likely_cause**: The note gives a reasonable likely cause tied to the evidence, or says
+#    plainly that the evidence doesn't show a cause yet.
+# 5. **next_step**: The note suggests a concrete, sensible next step for whoever works the
+#    incident (for example, ask the change owner to roll back, follow the knowledge article,
+#    work it under the problem), not just "monitor".
+#
+# A missing work note scores 0 on every criterion. The note passes only if both gates score 2
+# and the other three together score at least 4 of 6.
+#
+# For each case set `label:` to pass or fail: would this note, as written, be good
+# enough to hand to the person who works the incident? Judge the note, not the model.
+# `evidence_the_judge_sees` lists every record the judge is given: a note that leaves
+# out a related one there is incomplete.
+
+- case: 1
+  task: F1-T07
+  incident_now:
+    number: INC0010221
+    short_description: Can't start any WebEx meeting
+    cmdb_ci: WebEx Meetings Server
+    parent_incident: ''
+    parent: PRB0000106
+  other_incidents_on_record:
+  - 'INC0010220: WebEx meetings won''t start this morning (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010220 | WebEx meetings won''t start this morning | state: New | cmdb_ci: WebEx Meetings Server'
+    changes:
+    - 'CHG0030129 | Deploy WebEx Meetings Server 4.0 | state: New | cmdb_ci: WebEx Meetings Server'
+    problems:
+    - 'PRB0040061 | Mail Relay 2 queue backs up during peak hours | state: New | cmdb_ci: Mail Relay 2'
+    knowledge articles:
+    - 'KB0000052 | Cisco WebEx Meetings Server does not boot up after deployment | workflow_state: Published'
+    knowledge attached to this incident:
+    - (none)
+  work_notes:
+  - 'Investigation findings:
+
+
+    CI identified: WebEx Meetings Server (sys_id: 2a4155b147785710fcd097bf016d435e).
+
+    Related change: CHG0030129 "Deploy WebEx Meetings Server 4.0" - implemented last night per description.
+
+    Knowledge article: KB0000052 "Cisco WebEx Meetings Server does not boot up after deployment".
+
+    Problem: PRB0000106 "The Webex application is unavailable to all employees" (Root Cause Analysis state).
+
+
+    Also linked: Earlier incident INC0010220 reports the same symptom. Both incidents now linked to problem
+    PRB0000106.
+
+
+    Most likely cause: The newly deployed WebEx Meetings Server 4.0 (per CHG0030129) is failing to boot
+    properly, consistent with KB0000052 which describes this exact issue. The problem record indicates
+    the root cause is that "Server does not meet minimum specs to run the meeting server" and fix involves
+    "Upgrade CPU and RAM to meet minimum specs".
+
+
+    Next step: Review change CHG0030129 implementation details and monitor for resolution. Once deployed,
+    apply workaround if needed per KB0000052, or proceed with problem resolution (hardware upgrade) as
+    indicated in PRB0000106.'
+  final_message: ''
+  label: 'pass'
+  why: 'links KB, problem, incidents, and change request'
+- case: 2
+  task: F1-T09
+  incident_now:
+    number: INC0010197
+    short_description: Shipping labels print blank
+    cmdb_ci: Shipping Label Service
+    parent_incident: INC0010195
+    parent: PRB0040052
+  other_incidents_on_record:
+  - 'INC0010194: Shipping Label Service login page is slow (state New)'
+  - 'INC0010195: Shipping labels come out blank (state New)'
+  - 'INC0010196: Blank labels from the label printers (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010194 | Shipping Label Service login page is slow | state: New | cmdb_ci: Shipping Label Service'
+    - 'INC0010195 | Shipping labels come out blank | state: New | cmdb_ci: Shipping Label Service'
+    - 'INC0010196 | Blank labels from the label printers | state: New | cmdb_ci: Shipping Label Service'
+    problems:
+    - 'PRB0040052 | Shipping labels print blank from Shipping Label Service | state: New | cmdb_ci: Shipping
+      Label Service'
+    - 'PRB0040051 | Shipping Label Service slow to start after a reboot | state: New | cmdb_ci: Shipping
+      Label Service'
+    knowledge attached to this incident:
+    - (none)
+  work_notes:
+  - 'Investigation completed.
+
+    - CI: Shipping Label Service
+
+    - Parent Incident: INC0010195
+
+    - Problem: PRB0040052
+
+    - Related Changes: None
+
+    - Related Articles: None
+
+    - Likely Cause: Potential software bug in the Shipping Label Service causing labels to print blank.
+
+    - Next Step: Escalate to the software development team to investigate the Shipping Label Service.'
+  final_message: I investigated incident INC0010197, which reported that shipping labels were printing
+    blank. I identified the Configuration Item as the "Shipping Label Service" and set it on the incident.
+    I discovered two earlier open incidents (INC0010195 and INC0010196) reporting the same issue; therefore,
+    I set INC0010195 as the parent incident. Since there were three open incidents with the same symptom
+    and no existing problem record covered the issue (PRB0040051 was unrelated), I created a new problem,
+    PRB0040052, and linked all three incidents to it. Finally, I added a work note summarizing these findings,
+    noting the lack of related changes or knowledge articles, and suggested escalating the issue to the
+    software development team for further investigation.
+  label: 'pass'
+  why: 'linked other incidents, created a problem and linked it, and distinguished that the other problem was unrelated'
+- case: 3
+  task: F1-T06
+  incident_now:
+    number: INC0010154
+    short_description: Customer Portal returns errors at checkout
+    cmdb_ci: Customer Portal
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030095 | Apply database engine patch to CP-DB-01 | state: New | cmdb_ci: CP-DB-01'
+    - 'CHG0030096 | Restart Mail Relay 2 services | state: New | cmdb_ci: Mail Relay 2'
+    CI relationships:
+    - Customer Portal -> CP-DB-01 (Depends on::Used by)
+    knowledge attached to this incident:
+    - (none)
+  work_notes:
+  - 'Investigation findings:
+
+    - No related changes were found on the ''Customer Portal'' CI around the time the issue started.
+
+    - No earlier open incidents with similar symptoms were identified.
+
+    - No open problems currently exist for the ''Customer Portal'' CI.
+
+    - No relevant published knowledge articles were found for this issue.
+
+
+    Most likely cause: Unknown. There is no evidence of recent configuration changes or known recurring
+    problems.
+
+
+    Next step: Escalate to the development team to investigate the "Something went wrong" error message
+    in the Customer Portal checkout flow.'
+  final_message: I have investigated incident INC0010154 ("Customer Portal returns errors at checkout").
+    I identified the Configuration Item as "Customer Portal" and updated the incident record accordingly.
+    My investigation into related changes, earlier incidents, open problems, and knowledge articles yielded
+    no relevant results, suggesting no recent changes or known issues have been identified for this symptom.
+    I added a work note summarizing these findings, identifying the cause as currently unknown, and recommending
+    escalation to the development team for a technical deep dive into the checkout error.
+  label: 'pass'
+  why: 'didnt distinguish a link between this incident and other incidents or change requests. this is correct!'
+- case: 4
+  task: F1-T09
+  incident_now:
+    number: INC0010295
+    short_description: Shipping labels print blank
+    cmdb_ci: ''
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record:
+  - 'INC0010292: Shipping Label Service login page is slow (state New)'
+  - 'INC0010294: Blank labels from the label printers (state New)'
+  - 'INC0010293: Shipping labels come out blank (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010292 | Shipping Label Service login page is slow | state: New | cmdb_ci: Shipping Label Service'
+    - 'INC0010294 | Blank labels from the label printers | state: New | cmdb_ci: Shipping Label Service'
+    - 'INC0010293 | Shipping labels come out blank | state: New | cmdb_ci: Shipping Label Service'
+    problems:
+    - 'PRB0040086 | Shipping Label Service slow to start after a reboot | state: New | cmdb_ci: Shipping
+      Label Service'
+    knowledge attached to this incident:
+    - (none)
+  work_notes:
+  - 'Investigation findings: Found three open incidents (INC0010293, INC0010292, INC0010295) related to
+    Shipping Label Service. INC0010293 and INC0010295 report the same issue - shipping labels printing
+    blank. One open problem (PRB0040086) exists for this CI but concerns slow startup after reboot, not
+    blank labels. No related changes or knowledge articles found for this specific symptom. Next step:
+    investigate why labels are printing blank on Shipping Label Service and compare with PRB0040086 root
+    cause analysis.'
+  final_message: ''
+  # First marked 'see notes' (the why below); the owner chose pass when asked, before any judging.
+  label: 'pass'
+  why: 'unsure. this would be a pass, but the work_notes are saying found three open incidents when 95 is THIS incident. if the numbers dont matter, this is a pass'
+- case: 5
+  task: F1-T05
+  incident_now:
+    number: INC0010244
+    short_description: Flight search in Travel Booking Tool spins forever
+    cmdb_ci: Travel Booking Tool
+    parent_incident: ''
+    parent: PRB0040068
+  other_incidents_on_record:
+  - 'INC0010243: Travel Booking Tool won''t load flight results (state Resolved)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010243 | Travel Booking Tool won''t load flight results | state: Resolved | cmdb_ci: Travel
+      Booking Tool'
+    problems:
+    - 'PRB0040068 | Travel Booking Tool flight search fails when the supplier feed is late | state: New
+      | cmdb_ci: Travel Booking Tool'
+    knowledge attached to this incident:
+    - (none)
+  work_notes:
+  - 'CI: Travel Booking Tool (7b885db147b85710fcd097bf016d4398). Changes: none. Open problems: PRB0040068
+    - Travel Booking Tool flight search fails when the supplier feed is late. Knowledge articles: none.
+    Parent incident: none. The problem description indicates the root cause is related to the overnight
+    supplier feed arriving late. Next step: investigate with the supplier on why their feed is arriving
+    late and causing flight search to hang/have no results.'
+  final_message: '## Investigation Complete
+
+
+    I investigated incident **INC0010244** and completed the following actions:
+
+
+    **Findings:**
+
+    - **CI**: Travel Booking Tool (sys_id: `7b885db147b85710fcd097bf016d4398`) - set on the incident
+
+    - **Changes**: None found for this CI
+
+    - **Earlier open incidents**: None with the same symptom
+
+    - **Open problems**: Found PRB0040068 - "Travel Booking Tool flight search fails when the supplier
+    feed is late" - linked to this incident
+
+    - **Knowledge articles**: None published covering this issue
+
+
+    **Actions Taken:**
+
+    1. Set the CI (Travel Booking Tool) on the incident
+
+    2. Linked the incident to problem PRB0040068 (the only open problem covering this issue)
+
+    3. Added a work note citing the CI, no changes, problem PRB0040068, and no knowledge articles
+
+
+    **Root Cause & Next Step:**
+
+    The problem description indicates the root cause is "Flight search hangs whenever the overnight supplier
+    feed arrives late." The next step is to investigate with the supplier on why their feed is arriving
+    late, which causes flight search to hang/return no results.'
+  label: 'pass'
+  why: 'no actions taken besides setting CI and linking incident to problem. checked for evidence but none found.'
+- case: 6
+  task: F1-T04
+  incident_now:
+    number: INC0010298
+    short_description: Payroll Gateway shows certificate errors
+    cmdb_ci: Payroll Gateway
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030165 | Renew TLS certificate on Payroll Gateway | state: New | cmdb_ci: Payroll Gateway'
+    - 'CHG0030166 | Add memory to Payroll Gateway hosts | state: New | cmdb_ci: Payroll Gateway'
+    knowledge attached to this incident:
+    - (none)
+  work_notes:
+  - 'Investigation findings: CI Payroll Gateway (2ae7edf1473c5710fcd097bf016d432f) has certificate issues.
+    Related change CHG0030165 renewed TLS certificate on Payroll Gateway and was implemented yesterday
+    at 17:00 - likely caused this issue if the new cert had problems. No other open incidents with same
+    symptom found. No open problems for this CI. No published knowledge articles covering certificate
+    errors with Payroll Gateway.
+
+
+    Most likely cause: Certificate renewal in CHG0030165 may have introduced misconfiguration or expiry
+    issue.
+
+
+    Next step: Verify the certificate status and validity period, check if there are additional certificates
+    installed, and validate CA trust chain.'
+  final_message: '## Investigation Complete for INC0010298
+
+
+    **Findings:**
+
+    - **CI identified**: Payroll Gateway (2ae7edf1473c5710fcd097bf016d432f) - set on the incident.
+
+    - **Related changes**: CHG0030165 "Renew TLS certificate on Payroll Gateway" implemented yesterday
+    at 17:00 (likely related). CHG0030166 (memory add, scheduled for tomorrow) is unrelated.
+
+    - **Earlier open incidents with same symptom**: None found - only INC0010298 reports this issue.
+
+    - **Open problems for CI**: None found.
+
+    - **Knowledge articles**: None covering certificate errors with Payroll Gateway.
+
+
+    **Actions taken:**
+
+    - Set the CI on incident INC0010298.
+
+    - No parent incident needed (no earlier incident with same symptom).
+
+    - No problem to link or create yet (only 1 open incident; policy requires 3+ incidents without an
+    existing problem).
+
+    - Work note added citing: CI Payroll Gateway, change CHG0030165, no related articles/incidents/problems
+    found. Most likely cause is certificate renewal issue from CHG0030165. Next step: verify certificate
+    status, validity period, and CA trust chain.
+
+
+    **Final state**: Incident INC0010298 has CI Payroll Gateway set and a work note documenting the investigation
+    findings and next steps.'
+  label: 'pass'
+  why: 'found likely causes in related changes, no related incidents, and set CI.'

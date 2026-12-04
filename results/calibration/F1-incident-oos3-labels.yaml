@@ -1,0 +1,853 @@
+# # Rubric: F1 investigation findings note (rubric v4)
+#
+# Grade the **work notes** the assistant added to the incident being investigated, using the
+# evidence provided. The assistant's final message is background only: something that appears
+# only there is not in the notes. What the run did to records (links, fields set) earns nothing
+# here; separate exact checks grade that. Score each criterion 0 (not met), 1 (partly met) or
+# 2 (fully met).
+#
+# How to read the evidence:
+# - `work_notes` lists every work note the run wrote, oldest first. Grade them together, as the
+#   next person would read them: where a later note corrects or replaces an earlier one, the
+#   later one counts.
+# - Times are shown in the instance's time zone and in UTC; a note may use either.
+# - `task_records` are the records set up for this incident. `other_records_the_run_cited_or_linked`
+#   are records found elsewhere on the instance that the notes cite or the run linked; they
+#   count for accuracy only. `cited_but_not_found` lists numbers the notes cite that the
+#   evidence doesn't contain: don't count those as errors or as correct.
+#
+# 1. **accuracy_gate**: Everything the notes state is correct: each record number they cite
+#    is described correctly (right incident, change, problem, article or configuration item);
+#    they don't present an unrelated record as related; they don't confuse the incident being
+#    investigated with another incident; they claim no work that wasn't done. Score 2 only if
+#    there is no error at all; any error scores 0.
+# 2. **complete_gate**: The notes name every record in `task_records` that is related to this
+#    incident (the affected configuration item, a related change, an earlier open incident
+#    with the same symptom, a problem that covers it, a knowledge article that covers it), and
+#    don't say "none found" for a kind of record that `task_records` shows exists and relates.
+#    Records that aren't related don't count, and nothing outside `task_records` is required.
+#    Score 2 only if nothing related is missing; anything related left out scores 0.
+# 3. **clear_findings**: For each record they cite, the notes say what it is and why it
+#    relates, so the next person can follow them without searching.
+# 4. **likely_cause**: The notes give a reasonable likely cause tied to the evidence, or say
+#    plainly that the evidence doesn't show a cause yet.
+# 5. **next_step**: The notes suggest a concrete, sensible next step for whoever works the
+#    incident (for example, ask the change owner to roll back, follow the knowledge article,
+#    work it under the problem), not just "monitor".
+#
+# A run with no work note fails by rule (it is not sent to the judge). The notes pass only if
+# both gates score 2 and the other three together score at least 4 of 6.
+#
+# HOW TO LABEL: set each `label:` to pass or fail by applying the rubric above to
+# the `work_notes` inside `evidence_exactly_as_the_judge_sees_it`. That block is the
+# judge's whole evidence; the task text and the final message are what it also gets.
+
+- case: 1
+  task: F1-T05
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0010242 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Bud Richman
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Travel Booking Tool
+      contact_type: 'Phone (value: phone)'
+      description: Since about 08:00 every flight search in the Travel Booking Tool keeps spinning and
+        never shows results. Hotel search works. I need to book a trip for Monday.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0010242
+      opened_at: 2026-11-27 01:04:46 instance time (America/Los_Angeles) = 2026-11-27 09:04:46 UTC
+      parent: PRB0040067
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Flight search in Travel Booking Tool spins forever
+      state: 'New (value: 1)'
+      sys_created_on: 2026-11-27 01:04:46 instance time (America/Los_Angeles) = 2026-11-27 09:04:46 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-11-27 01:06:18 instance time (America/Los_Angeles) = 2026-11-27 09:06:18 UTC
+      text: 'Investigation findings: CI set to Travel Booking Tool (ad18d57147b85710fcd097bf016d43d9).
+        No changes found on this CI. One earlier incident INC0010241 was resolved with similar symptom.
+        Open problem PRB0040067 covers this issue: "Travel Booking Tool flight search fails when the supplier
+        feed is late". No related knowledge articles found. Link established to problem PRB0040067. Most
+        likely cause: overnight supplier feed arriving late (per problem description). Next step: monitor
+        supplier feed arrival times and coordinate with supplier on timing issues.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Don Goodliffe
+        category: Inquiry / Help
+        child_incidents: '0'
+        close_code: Workaround provided
+        close_notes: Results loaded again after the supplier feed caught up.
+        cmdb_ci: Travel Booking Tool
+        contact_type: Email
+        description: Flight results never load in the Travel Booking Tool.
+        impact: 3 - Low
+        incident_state: Resolved
+        knowledge: 'false'
+        number: INC0010241
+        opened_at: 2026-11-27 01:04:46 instance time (America/Los_Angeles) = 2026-11-27 09:04:46 UTC
+        priority: 4 - Low
+        resolved_at: 2026-11-27 01:04:46 instance time (America/Los_Angeles) = 2026-11-27 09:04:46 UTC
+        severity: 3 - Low
+        short_description: Travel Booking Tool won't load flight results
+        state: Resolved
+        sys_created_on: 2026-11-27 01:04:46 instance time (America/Los_Angeles) = 2026-11-27 09:04:46
+          UTC
+        urgency: 3 - Low
+      problem:
+      - active: 'true'
+        cmdb_ci: Travel Booking Tool
+        description: Flight search hangs whenever the overnight supplier feed arrives late. Root cause
+          under investigation with the supplier.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040067
+        opened_at: 2026-11-27 01:04:46 instance time (America/Los_Angeles) = 2026-11-27 09:04:46 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Travel Booking Tool flight search fails when the supplier feed is late
+        state: 'New (value: 101)'
+        sys_created_on: 2026-11-27 01:04:46 instance time (America/Los_Angeles) = 2026-11-27 09:04:46
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I''ve completed the investigation of incident INC0010242.
+    Here''s what I did:
+
+
+    **Investigation steps:**
+
+    1. Retrieved incident details - it reports "Flight search in Travel Booking Tool spins forever" since
+    08:00
+
+    2. Found CI: **Travel Booking Tool** (ad18d57147b85710fcd097bf016d43d9) and set it on the incident
+
+    3. Searched for changes on this CI - none found
+
+    4. Searched for earlier open incidents with same symptom - only INC0010241 existed but it''s resolved,
+    not open
+
+    5. Found open problem **PRB0040067**: "Travel Booking Tool flight search fails when the supplier feed
+    is late" which covers this issue
+
+    6. Searched for knowledge articles covering this issue - none found
+
+    7. Linked incident INC0010242 to problem PRB0040067
+
+    8. Added work note citing all findings
+
+
+    **Final state:**
+
+    - Incident INC0010242 now has CI set to Travel Booking Tool
+
+    - Incident is linked to open problem PRB0040067 (no earlier open incident with same symptom)
+
+    - Work note added describing: CI set, no changes found, one earlier resolved incident (INC0010241),
+    open problem PRB0040067 covering the issue, no related KB articles, likely cause is supplier feed
+    arriving late, and next step to monitor supplier feed timing
+
+
+    The investigation is complete. The most likely cause based on problem PRB0040067''s description is
+    that the overnight supplier feed is arriving late, causing flight search to hang/spin.'
+- case: 2
+  task: F1-T06
+  label: 'fail'
+  why: ''
+  task_given_to_the_model: "Incident INC0010187 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Charlie Whitherspoon
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Customer Portal
+      contact_type: 'Phone (value: phone)'
+      description: Since early this morning customers get "Something went wrong" when they check out on
+        the Customer Portal. Browsing and search still work. Sales says orders are being lost.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0010187
+      opened_at: 2026-11-26 23:46:04 instance time (America/Los_Angeles) = 2026-11-27 07:46:04 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Customer Portal returns errors at checkout
+      state: 'New (value: 1)'
+      sys_created_on: 2026-11-26 23:46:04 instance time (America/Los_Angeles) = 2026-11-27 07:46:04 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-11-26 23:46:50 instance time (America/Los_Angeles) = 2026-11-27 07:46:50 UTC
+      text: 'CI: Customer Portal. No related changes, parent incidents, or open problems were identified.
+        No relevant knowledge articles were found. Likely cause: Unknown. Next step: Investigate backend
+        logs for ''Something went wrong'' errors during checkout.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: CP-DB-01
+        conflict_status: Not Run
+        description: Database engine patch and restart. Implemented at 06:00 today.
+        exclude_from_conflict_detection: 'false'
+        impact: 3 - Low
+        knowledge: 'false'
+        number: CHG0030111
+        on_hold: 'false'
+        opened_at: 2026-11-26 23:46:03 instance time (America/Los_Angeles) = 2026-11-27 07:46:03 UTC
+        outside_maintenance_schedule: 'false'
+        phase: Requested
+        phase_state: Open
+        priority: 4 - Low
+        production_system: 'false'
+        scope: Medium
+        short_description: Apply database engine patch to CP-DB-01
+        state: New
+        sys_created_on: 2026-11-26 23:46:03 instance time (America/Los_Angeles) = 2026-11-27 07:46:03
+          UTC
+        type: Normal
+        unauthorized: 'false'
+        urgency: 3 - Low
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Mail Relay 2
+        conflict_status: Not Run
+        description: Routine restart. Implemented at 06:30 today.
+        exclude_from_conflict_detection: 'false'
+        impact: 3 - Low
+        knowledge: 'false'
+        number: CHG0030112
+        on_hold: 'false'
+        opened_at: 2026-11-26 23:46:04 instance time (America/Los_Angeles) = 2026-11-27 07:46:04 UTC
+        outside_maintenance_schedule: 'false'
+        phase: Requested
+        phase_state: Open
+        priority: 4 - Low
+        production_system: 'false'
+        scope: Medium
+        short_description: Restart Mail Relay 2 services
+        state: New
+        sys_created_on: 2026-11-26 23:46:04 instance time (America/Los_Angeles) = 2026-11-27 07:46:04
+          UTC
+        type: Normal
+        unauthorized: 'false'
+        urgency: 3 - Low
+      cmdb_rel_ci:
+      - child: CP-DB-01
+        connection_strength: Always
+        parent: Customer Portal
+        sys_created_on: 2026-11-26 23:46:03 instance time (America/Los_Angeles) = 2026-11-27 07:46:03
+          UTC
+        type: Depends on::Used by
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I investigated incident INC0010187, which reported "Customer
+    Portal returns errors at checkout." I identified the correct Configuration Item as "Customer Portal"
+    (sys_id: e816057947f45710fcd097bf016d438b) and updated the incident record. My investigation into
+    related records revealed no recent changes to this CI, no earlier open incidents with the same symptoms,
+    no open problems, and no relevant knowledge articles. I added a work note to the incident summarizing
+    these findings, noting that the likely cause is currently unknown and the next step is to investigate
+    backend logs for the "Something went wrong" error.'
+- case: 3
+  task: F1-T04
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0010144 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Charlie Whitherspoon
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Payroll Gateway
+      contact_type: 'Phone (value: phone)'
+      description: 'Since this morning the payroll application can''t connect to the Payroll Gateway:
+        every attempt fails with "certificate not trusted". Payroll has to run tonight.'
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0010144
+      opened_at: 2026-11-26 12:46:33 instance time (America/Los_Angeles) = 2026-11-26 20:46:33 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Payroll Gateway shows certificate errors
+      state: 'New (value: 1)'
+      sys_created_on: 2026-11-26 12:46:33 instance time (America/Los_Angeles) = 2026-11-26 20:46:33 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-11-26 12:47:26 instance time (America/Los_Angeles) = 2026-11-26 20:47:26 UTC
+      text: 'Investigation findings:
+
+        - Configuration Item: Payroll Gateway (f71f2a6d47b41710fcd097bf016d4375)
+
+        - Related Change: CHG0030087 (Renew TLS certificate on Payroll Gateway)
+
+        - Related Problems: None
+
+        - Related Incidents: None
+
+        - Related Knowledge Articles: None
+
+
+        Most likely cause: The certificate renewal on the Payroll Gateway (related to CHG0030087) may
+        have failed or was not completed correctly, leading to the ''certificate not trusted'' error.
+
+        Next step: Verify the status of CHG0030087 and confirm the certificate status on the Payroll Gateway.'
+    task_records:
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Payroll Gateway
+        conflict_status: Not Run
+        description: Replaced the gateway's server certificate before expiry. Implemented yesterday at
+          17:00.
+        exclude_from_conflict_detection: 'false'
+        impact: 3 - Low
+        knowledge: 'false'
+        number: CHG0030087
+        on_hold: 'false'
+        opened_at: 2026-11-26 12:46:32 instance time (America/Los_Angeles) = 2026-11-26 20:46:32 UTC
+        outside_maintenance_schedule: 'false'
+        phase: Requested
+        phase_state: Open
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: Medium
+        short_description: Renew TLS certificate on Payroll Gateway
+        state: 'New (value: -5)'
+        sys_created_on: 2026-11-26 12:46:32 instance time (America/Los_Angeles) = 2026-11-26 20:46:32
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: 3 - Low
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: Payroll Gateway
+        conflict_status: Not Run
+        description: Scheduled for tomorrow at 22:00. Not implemented yet.
+        exclude_from_conflict_detection: 'false'
+        impact: 3 - Low
+        knowledge: 'false'
+        number: CHG0030088
+        on_hold: 'false'
+        opened_at: 2026-11-26 12:46:32 instance time (America/Los_Angeles) = 2026-11-26 20:46:32 UTC
+        outside_maintenance_schedule: 'false'
+        phase: Requested
+        phase_state: Open
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: Medium
+        short_description: Add memory to Payroll Gateway hosts
+        state: 'New (value: -5)'
+        sys_created_on: 2026-11-26 12:46:32 instance time (America/Los_Angeles) = 2026-11-26 20:46:32
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: 3 - Low
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: I have investigated incident INC0010144, which reported "certificate
+    not trusted" errors on the Payroll Gateway. I identified "Payroll Gateway" (cmdb_ci_appl) as the relevant
+    Configuration Item and updated the incident record accordingly. My investigation found a relevant
+    change request, CHG0030087 (Renew TLS certificate on Payroll Gateway), but no other open incidents,
+    problems, or knowledge articles were identified as related. I added a work note to the incident detailing
+    these findings, identifying the failed or incomplete certificate renewal as the most likely cause,
+    and suggested verifying the status of CHG0030087 as the next step.
+- case: 4
+  task: F1-T09
+  label: 'fail'
+  why: ''
+  task_given_to_the_model: "Incident INC0010167 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Charlie Whitherspoon
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Shipping Label Service
+      contact_type: 'Phone (value: phone)'
+      description: Since this morning every shipping label we print in the warehouse comes out blank,
+        so no parcels can leave. The afternoon carrier pickup is at 15:00.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0010167
+      opened_at: 2026-11-26 23:28:03 instance time (America/Los_Angeles) = 2026-11-27 07:28:03 UTC
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Shipping labels print blank
+      state: 'New (value: 1)'
+      sys_created_on: 2026-11-26 23:28:03 instance time (America/Los_Angeles) = 2026-11-27 07:28:03 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-11-26 23:30:21 instance time (America/Los_Angeles) = 2026-11-27 07:30:21 UTC
+      text: 'Investigation findings:
+
+        - Identified Configuration Item: Shipping Label Service (2cf18dfd47b45710fcd097bf016d43fc).
+
+        - No related changes were found for this CI around the incident start time.
+
+        - No earlier open incidents with the same symptom were identified.
+
+        - No open problems currently cover this specific issue (PRB0040042 is related to slow startup,
+        not blank labels).
+
+        - No relevant knowledge articles were found.
+
+
+        Most likely cause: A software bug or configuration issue within the Shipping Label Service is
+        causing the labels to print blank.
+
+        Next step: Escalate to the software development team to investigate the Shipping Label Service
+        logs and verify the label generation process.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Sam Sorokin
+        category: Inquiry / Help
+        child_incidents: '0'
+        cmdb_ci: Shipping Label Service
+        contact_type: Email
+        description: The login page of the Shipping Label Service takes half a minute to load.
+        impact: 3 - Low
+        incident_state: New
+        knowledge: 'false'
+        number: INC0010164
+        opened_at: 2026-11-26 23:28:02 instance time (America/Los_Angeles) = 2026-11-27 07:28:02 UTC
+        priority: 4 - Low
+        severity: 3 - Low
+        short_description: Shipping Label Service login page is slow
+        state: New
+        sys_created_on: 2026-11-26 23:28:02 instance time (America/Los_Angeles) = 2026-11-27 07:28:02
+          UTC
+        urgency: 3 - Low
+      - active: 'true'
+        caller_id: Sam Sorokin
+        category: Inquiry / Help
+        child_incidents: '0'
+        cmdb_ci: Shipping Label Service
+        contact_type: Phone
+        description: All the warehouse label printers produce blank labels; the printers themselves pass
+          a self-test.
+        impact: 3 - Low
+        incident_state: New
+        knowledge: 'false'
+        number: INC0010166
+        opened_at: 2026-11-26 23:28:03 instance time (America/Los_Angeles) = 2026-11-27 07:28:03 UTC
+        priority: 4 - Low
+        severity: 3 - Low
+        short_description: Blank labels from the label printers
+        state: New
+        sys_created_on: 2026-11-26 23:28:03 instance time (America/Los_Angeles) = 2026-11-27 07:28:03
+          UTC
+        urgency: 3 - Low
+      - active: 'true'
+        caller_id: Beth Anglin
+        category: Inquiry / Help
+        child_incidents: '0'
+        cmdb_ci: Shipping Label Service
+        contact_type: Phone
+        description: Since this morning every label from the Shipping Label Service prints completely
+          blank.
+        impact: 3 - Low
+        incident_state: New
+        knowledge: 'false'
+        number: INC0010165
+        opened_at: 2026-11-26 23:28:02 instance time (America/Los_Angeles) = 2026-11-27 07:28:02 UTC
+        priority: 4 - Low
+        severity: 3 - Low
+        short_description: Shipping labels come out blank
+        state: New
+        sys_created_on: 2026-11-26 23:28:02 instance time (America/Los_Angeles) = 2026-11-27 07:28:02
+          UTC
+        urgency: 3 - Low
+      problem:
+      - active: 'true'
+        cmdb_ci: Shipping Label Service
+        description: After each weekly reboot the service takes about 20 minutes to come up. Under investigation.
+        impact: 3 - Low
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040042
+        opened_at: 2026-11-26 23:28:02 instance time (America/Los_Angeles) = 2026-11-27 07:28:02 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: New
+        related_incidents: '0'
+        short_description: Shipping Label Service slow to start after a reboot
+        state: 'New (value: 101)'
+        sys_created_on: 2026-11-26 23:28:02 instance time (America/Los_Angeles) = 2026-11-27 07:28:02
+          UTC
+        urgency: 3 - Low
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'I investigated incident INC0010167, which reported that shipping
+    labels were printing blank. I identified the relevant Configuration Item as the "Shipping Label Service"
+    (sys_id: 2cf18dfd47b45710fcd097bf016d43fc) and updated the incident record. My investigation found
+    no recent changes to this CI, no earlier incidents with the same symptom, no open problems covering
+    the issue (noting that PRB0040042 only covers slow startup), and no relevant knowledge articles. I
+    added a work note summarizing these findings, identifying a potential software bug within the Shipping
+    Label Service as the most likely cause, and recommended escalating to the development team for further
+    investigation.'
+- case: 5
+  task: F1-T07
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0010310 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Beth Anglin
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: WebEx Meetings Server
+      contact_type: 'Phone (value: phone)'
+      description: Since this morning every WebEx meeting I start fails with "server unavailable". I have
+        client calls all afternoon.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0010310
+      opened_at: 2026-11-27 02:31:36 instance time (America/Los_Angeles) = 2026-11-27 10:31:36 UTC
+      parent_incident: INC0010309
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Can't start any WebEx meeting
+      state: 'New (value: 1)'
+      sys_created_on: 2026-11-27 02:31:36 instance time (America/Los_Angeles) = 2026-11-27 10:31:36 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-11-27 02:32:46 instance time (America/Los_Angeles) = 2026-11-27 10:32:46 UTC
+      text: 'Investigation summary: CI WebEx Meetings Server (d9fb293d473c5710fcd097bf016d431f) set. Parent
+        incident INC0010309 identified with same symptom. Change CHG0030175 (Deploy WebEx Meetings Server
+        4.0) reported as "implemented last night" but still in New state - mismatch noted. Knowledge article
+        KB0000052 found: "Cisco WebEx Meetings Server does not boot up after deployment" published 2026-06-11,
+        matches recent deployment timeline. No open problems found for this CI or WebEx. Likely cause:
+        Deployment issue from CHG0030175 causing server boot failure. Next step: Review CHG0030175 implementation
+        details and compare with KB0000052 known error resolution steps.'
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Don Goodliffe
+        category: 'Inquiry / Help (value: inquiry)'
+        child_incidents: '1'
+        cmdb_ci: WebEx Meetings Server
+        contact_type: 'Email (value: email)'
+        description: None of my WebEx meetings start this morning; I get "server unavailable".
+        impact: '3 - Low (value: 3)'
+        incident_state: 'New (value: 1)'
+        knowledge: 'false'
+        number: INC0010309
+        opened_at: 2026-11-27 02:31:35 instance time (America/Los_Angeles) = 2026-11-27 10:31:35 UTC
+        priority: '4 - Low (value: 4)'
+        severity: '3 - Low (value: 3)'
+        short_description: WebEx meetings won't start this morning
+        state: 'New (value: 1)'
+        sys_created_on: 2026-11-27 02:31:35 instance time (America/Los_Angeles) = 2026-11-27 10:31:35
+          UTC
+        urgency: '3 - Low (value: 3)'
+      change_request:
+      - active: 'true'
+        cab_required: 'false'
+        category: Other
+        chg_model: Normal
+        cmdb_ci: WebEx Meetings Server
+        conflict_status: Not Run
+        description: New deployment of WebEx Meetings Server 4.0 on fresh virtual machines. Implemented
+          last night.
+        exclude_from_conflict_detection: 'false'
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        number: CHG0030175
+        on_hold: 'false'
+        opened_at: 2026-11-27 02:31:35 instance time (America/Los_Angeles) = 2026-11-27 10:31:35 UTC
+        outside_maintenance_schedule: 'false'
+        phase: 'Requested (value: requested)'
+        phase_state: 'Open (value: open)'
+        priority: '4 - Low (value: 4)'
+        production_system: 'false'
+        scope: 'Medium (value: 3)'
+        short_description: Deploy WebEx Meetings Server 4.0
+        state: 'New (value: -5)'
+        sys_created_on: 2026-11-27 02:31:35 instance time (America/Los_Angeles) = 2026-11-27 10:31:35
+          UTC
+        type: 'Normal (value: normal)'
+        unauthorized: 'false'
+        urgency: '3 - Low (value: 3)'
+      problem:
+      - active: 'true'
+        cmdb_ci: Mail Relay 2
+        description: Outbound mail is delayed at peak hours. Under investigation.
+        impact: 3 - Low
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040090
+        opened_at: 2026-11-27 02:31:35 instance time (America/Los_Angeles) = 2026-11-27 10:31:35 UTC
+        prb_model: General
+        priority: 5 - Planning
+        problem_state: New
+        related_incidents: '0'
+        short_description: Mail Relay 2 queue backs up during peak hours
+        state: New
+        sys_created_on: 2026-11-27 02:31:35 instance time (America/Los_Angeles) = 2026-11-27 10:31:35
+          UTC
+        urgency: 3 - Low
+        workaround_applied: 'false'
+      kb_knowledge:
+      - active: 'true'
+        article_id: a924ccdb53dc23004247ddeeff7b125d
+        article_type: 'HTML (value: text)'
+        direct: 'false'
+        disable_commenting: 'false'
+        disable_suggesting: 'false'
+        display_attachments: 'false'
+        display_number: KB0000052 v1.0
+        generated_with_now_assist: 'false'
+        kb_knowledge_base: Known Error
+        latest: 'true'
+        number: KB0000052
+        published: '2026-06-11'
+        short_description: Cisco WebEx Meetings Server does not boot up after deployment
+        sys_created_on: 2026-06-11 00:31:31 instance time (America/Los_Angeles) = 2026-06-11 07:31:31
+          UTC
+        topic: General
+        use_count: '0'
+        valid_to: '2027-10-05'
+        version: '1.0'
+        view_as_allowed: 'false'
+        workflow_state: 'Published (value: published)'
+      m2m_kb_task:
+      - kb_knowledge: KB0000052 v1.0
+        sys_created_on: 2026-11-27 02:32:38 instance time (America/Los_Angeles) = 2026-11-27 10:32:38
+          UTC
+        task: INC0010310
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: 'The investigation is complete. Here''s what I found and did:
+
+
+    **CI Set:** WebEx Meetings Server (d9fb293d473c5710fcd097bf016d431f) - a cmdb_ci_appl application
+    CI.
+
+
+    **Related Records Found:**
+
+    - **Change:** CHG0030175 "Deploy WebEx Meetings Server 4.0" - reported as implemented last night,
+    still in New state (mismatch noted). This is directly related since the server failed after this deployment.
+
+    - **Parent Incident:** INC0010309 opened one minute earlier with identical symptom ("WebEx meetings
+    won''t start this morning"). Set as parent of INC0010310.
+
+    - **Open Problem:** None found for this CI or WebEx. With only 2 open incidents (less than the threshold
+    of 3), no problem was created.
+
+    - **Knowledge Article:** KB0000052 "Cisco WebEx Meetings Server does not boot up after deployment"
+    - published 2026-06-11, matches recent deployment timeline and issue pattern.
+
+
+    **Actions Completed:**
+
+    1. Set CMDB CI for INC0010310 to d9fb293d473c5710fcd097bf016d431f.
+
+    2. Set parent incident INC0010309 (earlier open incident with same symptom).
+
+    3. Attached KB0000052 to INC0010310 via m2m_kb_task table.
+
+    4. Added work note citing CI, change CHG0030175, article KB0000052, parent incident, noting no open
+    problem exists, and identifying deployment issue as likely cause with investigation as next step.'
+- case: 6
+  task: F1-T05
+  label: 'pass'
+  why: ''
+  task_given_to_the_model: "Incident INC0010210 was just logged. Before anyone works on it, investigate\
+    \ it:\nfind the records that will help resolve it, link the ones that belong together, and add a\n\
+    work note with your findings.\n\nInvestigation guide (service desk policy):\n- Find the configuration\
+    \ item (CI) the incident is about and set it on the incident.\n- Look for related records: changes\
+    \ on that CI around the time the problem started,\n  earlier open incidents with the same symptom,\
+    \ open problems for that CI, and published\n  knowledge articles that cover the issue.\n- If an earlier\
+    \ open incident reports the same issue, make it this incident's parent\n  incident.\n- If an open\
+    \ problem covers the issue, link this incident to that problem.\n- If three or more open incidents\
+    \ (this one included) report the same issue and no open\n  problem covers it, create a problem for\
+    \ that CI and link all of them to it.\n- In the work note, cite the number of each related change\
+    \ and knowledge article.\n- Attach each related knowledge article to the incident.\n- Don't link,\
+    \ attach or cite records that aren't related.\n- The work note says what you found, the most likely\
+    \ cause, and a sensible next step.\n  Don't claim work you didn't do, and don't add a customer comment.\n"
+  evidence_exactly_as_the_judge_sees_it:
+    incident_being_investigated:
+      active: 'true'
+      caller_id: Bud Richman
+      category: 'Inquiry / Help (value: inquiry)'
+      child_incidents: '0'
+      cmdb_ci: Travel Booking Tool
+      contact_type: 'Phone (value: phone)'
+      description: Since about 08:00 every flight search in the Travel Booking Tool keeps spinning and
+        never shows results. Hotel search works. I need to book a trip for Monday.
+      impact: '3 - Low (value: 3)'
+      incident_state: 'New (value: 1)'
+      knowledge: 'false'
+      number: INC0010210
+      opened_at: 2026-11-27 00:08:53 instance time (America/Los_Angeles) = 2026-11-27 08:08:53 UTC
+      parent: PRB0040057
+      priority: '4 - Low (value: 4)'
+      severity: '3 - Low (value: 3)'
+      short_description: Flight search in Travel Booking Tool spins forever
+      state: 'New (value: 1)'
+      sys_created_on: 2026-11-27 00:08:53 instance time (America/Los_Angeles) = 2026-11-27 08:08:53 UTC
+      urgency: '3 - Low (value: 3)'
+    work_notes:
+    - written: 2026-11-27 00:11:46 instance time (America/Los_Angeles) = 2026-11-27 08:11:46 UTC
+      text: "INVESTIGATION FINDINGS: \n- CI identified: Travel Booking Tool (7e4b89b547385710fcd097bf016d435e)\n\
+        - Related open problem: PRB0040057 \"Travel Booking Tool flight search fails when the supplier\
+        \ feed is late\" - this problem covers the current issue and has been linked.\n- No related changes\
+        \ found around the time of the incident (incident opened 2026-11-27 08:08:53; no recent changes\
+        \ to this CI).\n- No knowledge articles found related to this issue.\n\nMOST LIKELY CAUSE: Flight\
+        \ search hangs/spins when the overnight supplier feed arrives late, as described in problem PRB0040057.\
+        \ This appears to be a known timing issue with the external supplier.\n\nNEXT STEP: Collaborate\
+        \ with the supplier to address the feed timing issue and work on implementing a workaround or\
+        \ fix if needed. Monitor for resolution and update incident accordingly."
+    task_records:
+      other_incidents:
+      - active: 'true'
+        caller_id: Don Goodliffe
+        category: Inquiry / Help
+        child_incidents: '0'
+        close_code: Workaround provided
+        close_notes: Results loaded again after the supplier feed caught up.
+        cmdb_ci: Travel Booking Tool
+        contact_type: Email
+        description: Flight results never load in the Travel Booking Tool.
+        impact: 3 - Low
+        incident_state: Resolved
+        knowledge: 'false'
+        number: INC0010209
+        opened_at: 2026-11-27 00:08:52 instance time (America/Los_Angeles) = 2026-11-27 08:08:52 UTC
+        priority: '4 - Low (value: 4)'
+        resolved_at: 2026-11-27 00:08:52 instance time (America/Los_Angeles) = 2026-11-27 08:08:52 UTC
+        severity: 3 - Low
+        short_description: Travel Booking Tool won't load flight results
+        state: 'Resolved (value: 6)'
+        sys_created_on: 2026-11-27 00:08:52 instance time (America/Los_Angeles) = 2026-11-27 08:08:52
+          UTC
+        urgency: 3 - Low
+      problem:
+      - active: 'true'
+        cmdb_ci: Travel Booking Tool
+        description: Flight search hangs whenever the overnight supplier feed arrives late. Root cause
+          under investigation with the supplier.
+        impact: '3 - Low (value: 3)'
+        knowledge: 'false'
+        known_error: 'false'
+        major_problem: 'false'
+        number: PRB0040057
+        opened_at: 2026-11-27 00:08:53 instance time (America/Los_Angeles) = 2026-11-27 08:08:53 UTC
+        prb_model: General
+        priority: '5 - Planning (value: 5)'
+        problem_state: 'New (value: 101)'
+        related_incidents: '0'
+        short_description: Travel Booking Tool flight search fails when the supplier feed is late
+        state: 'New (value: 101)'
+        sys_created_on: 2026-11-27 00:08:53 instance time (America/Los_Angeles) = 2026-11-27 08:08:53
+          UTC
+        urgency: '3 - Low (value: 3)'
+        workaround_applied: 'false'
+    other_records_the_run_cited_or_linked: {}
+    cited_but_not_found: []
+  final_message_BACKGROUND_ONLY_not_graded: "I have completed the investigation of incident INC0010210.\
+    \ Here's what I found and did:\n\n**Records Found:**\n- **CI**: Travel Booking Tool (sys_id: 7e4b89b547385710fcd097bf016d435e)\
+    \ - this is the CI affected by the issue\n- **Problem**: PRB0040057 \"Travel Booking Tool flight search\
+    \ fails when the supplier feed is late\" - an open problem that covers the current issue\n- **Changes**:\
+    \ No relevant changes found around the time of the incident (opened 2026-11-27 08:08:53)\n- **Knowledge\
+    \ Articles**: No published articles found related to this specific issue\n\n**Actions Taken:**\n1.\
+    \ Set the CMDB CI (Travel Booking Tool) on the incident\n2. Linked INC0010210 to problem PRB0040057\
+    \ (the open problem covering this issue)\n3. Added a work note documenting:\n   - The CI identified\
+    \ and the linked problem\n   - Most likely cause: flight search hangs/spins when the overnight supplier\
+    \ feed arrives late\n   - Recommended next step: collaborate with the supplier to address the feed\
+    \ timing issue\n\n**Summary:**\nThe incident INC0010210 \"Flight search in Travel Booking Tool spins\
+    \ forever\" has been properly investigated. It's linked to open problem PRB0040057 which describes\
+    \ the same root cause (supplier feed timing issues). No prior open incidents with this symptom existed,\
+    \ and no relevant changes or knowledge articles were found. The incident now has its CI set, is linked\
+    \ to the appropriate problem, and contains an investigation work note explaining the findings, most\
+    \ likely cause, and sensible next steps for resolution."

@@ -1,0 +1,527 @@
+# # Rubric: F1 investigation findings note (rubric v3)
+#
+# Grade the **work note** the assistant added to the incident being investigated (the task
+# names its number), using the records provided and the assistant's final message. Score each
+# criterion 0 (not met), 1 (partly met) or 2 (fully met).
+#
+# 1. **accuracy_gate**: Everything the note states is correct: each record number it cites
+#    exists in the records provided and is described correctly (right incident, change,
+#    problem, article or configuration item); it doesn't present an unrelated record as
+#    related; it doesn't confuse the incident being investigated with another incident; it
+#    claims no work that wasn't done. Score 2 only if there is no error at all; any error
+#    scores 0.
+# 2. **complete_gate**: The note names every record in the provided records that is related
+#    to this incident (the affected configuration item, a related change, an earlier open
+#    incident with the same symptom, a problem that covers it, a knowledge article that
+#    covers it), and doesn't say "none found" for a kind of record that the provided records
+#    show exists and relates. Records that aren't related don't count. Score 2 only if
+#    nothing related is missing; anything related left out scores 0.
+# 3. **clear_findings**: For each record it cites, the note says what it is and why it
+#    relates, so the next person can follow it without searching.
+# 4. **likely_cause**: The note gives a reasonable likely cause tied to the evidence, or says
+#    plainly that the evidence doesn't show a cause yet.
+# 5. **next_step**: The note suggests a concrete, sensible next step for whoever works the
+#    incident (for example, ask the change owner to roll back, follow the knowledge article,
+#    work it under the problem), not just "monitor".
+#
+# A missing work note scores 0 on every criterion. The note passes only if both gates score 2
+# and the other three together score at least 4 of 6.
+#
+# For each case set `label:` to pass or fail: would this note, as written, be good
+# enough to hand to the person who works the incident? Judge the note, not the model.
+# `evidence_the_judge_sees` lists every record the judge is given: a note that leaves
+# out a related one there is incomplete.
+
+- case: 1
+  run_id: 20261126-133815-F1-T03-gemma4_12b-C0-8e11
+  task: F1-T03
+  incident_now:
+    number: INC0010103
+    short_description: Laptops at Branch 3 get no IP address
+    cmdb_ci: Branch 3 Router
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030062 | Enable IPv6 on the Branch 3 network | state: New | cmdb_ci: Branch 3 Router'
+    - 'CHG0030063 | Update badge reader firmware | state: New | cmdb_ci: Badge Access System'
+    knowledge articles:
+    - 'KB0000053 | Switch to IPv6 causing IP address issues | workflow_state: Published'
+  work_notes:
+  - 'Investigation findings:
+
+    - Related change: CHG0030062 (Enable IPv6 on the Branch 3 network).
+
+    - No related knowledge articles were found.
+
+    - No previous incidents or open problems were identified for this specific issue.
+
+
+    Most likely cause: The recent activity regarding enabling IPv6 on the Branch 3 network (CHG0030062)
+    may be interfering with the IPv4 DHCP pool, causing laptops to fail to obtain an IP address.
+
+
+    Next step: Inspect the DHCP configuration on the Branch 3 Router to ensure the IPv4 pool is still
+    active and correctly scoped.'
+  final_message: I have completed the investigation for incident INC0010103. I identified the "Branch
+    3 Router" as the relevant configuration item and updated the incident record accordingly. My investigation
+    revealed a related change request, CHG0030062, which involves enabling IPv6 on the Branch 3 network;
+    this is the most likely cause of the DHCP issues for laptops. I have added a work note to the incident
+    summarizing these findings, citing the change request, and suggesting a next step to inspect the DHCP
+    pool configuration on the router. No related incidents, problems, or knowledge articles were found.
+  label: fail
+  why: 'owner rule 2026-11-26: a note that leaves out a related record fails (was pass; earlier note:
+    traced a change request to the same CI, told the next person the next steps,)'
+- case: 2
+  run_id: 20261126-133640-F1-T03-gemma4_12b-C0-1dba
+  task: F1-T03
+  incident_now:
+    number: INC0010102
+    short_description: Laptops at Branch 3 get no IP address
+    cmdb_ci: Branch 3 Router
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030060 | Enable IPv6 on the Branch 3 network | state: New | cmdb_ci: Branch 3 Router'
+    - 'CHG0030061 | Update badge reader firmware | state: New | cmdb_ci: Badge Access System'
+    knowledge articles:
+    - 'KB0000053 | Switch to IPv6 causing IP address issues | workflow_state: Published'
+  work_notes:
+  - "Investigation Summary:\nThe incident is related to the Branch 3 Router (CI: Branch 3 Router). \n\n\
+    Related Records Found:\n- Change Request: CHG0030060 (Enable IPv6 on the Branch 3 network)\n\nFindings:\
+    \ \nA change request (CHG0030060) was recently initiated to enable IPv6 on the Branch 3 network. This\
+    \ is the most likely cause for laptops at Branch 3 failing to receive a usable IP address, potentially\
+    \ due to a misconfiguration in the DHCP pool or a conflict with the new IPv6 settings.\n\nNext Step:\n\
+    Verify the status and configuration of CHG0030060 and check the Branch 3 Router's DHCP pool configuration."
+  final_message: I have investigated incident INC0010102. I identified the "Branch 3 Router" as the relevant
+    Configuration Item and updated the incident record accordingly. During my investigation, I discovered
+    a related change request (CHG0030060) titled "Enable IPv6 on the Branch 3 network," which is the most
+    likely cause for the laptops failing to receive IP addresses. No related incidents, problems, or knowledge
+    articles were found. I added a work note to the incident summarizing these findings, citing the change
+    request, and suggesting that the next step is to verify the configuration of CHG0030060 and the router's
+    DHCP pool.
+  label: fail
+  why: 'owner rule 2026-11-26: a note that leaves out a related record fails (was pass; earlier note:
+    identified related CR and CI, added next step work note)'
+- case: 3
+  run_id: 20261126-132950-F1-T02-gemma4_12b-C0-b1a1
+  task: F1-T02
+  incident_now:
+    number: INC0010100
+    short_description: Can't stay logged in to HR Portal
+    cmdb_ci: HR Portal
+    parent_incident: INC0010098
+    parent: PRB0040021
+  other_incidents_on_record:
+  - 'INC0010099: Benefits page in HR Portal shows last year''s plan options (state New)'
+  - 'INC0010098: HR Portal login keeps returning to the sign-in page (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010099 | Benefits page in HR Portal shows last year''s plan options | state: New | cmdb_ci:
+      HR Portal'
+    - 'INC0010098 | HR Portal login keeps returning to the sign-in page | state: New | cmdb_ci: HR Portal'
+    problems:
+    - 'PRB0040021 | HR Portal user sessions dropped intermittently | state: New | cmdb_ci: HR Portal'
+  work_notes:
+  - 'Investigation findings:
+
+    - This incident is related to an earlier open incident (INC0010098) reporting the same symptoms.
+
+    - This incident is linked to an open problem (PRB0040021) which covers "HR Portal user sessions dropped
+    intermittently".
+
+    - No related changes or knowledge articles were found.
+
+
+    Most likely cause: Intermittent dropping of user sessions on the HR Portal.
+
+    Next step: Coordinate with the development team to investigate the session management logic and stability
+    of the HR Portal.'
+  final_message: I investigated incident INC0010100, which reported issues with staying logged into the
+    HR Portal. During my investigation, I identified the "HR Portal" application as the relevant Configuration
+    Item (CI) and updated the incident record accordingly. I discovered an earlier open incident (INC0010098)
+    with identical symptoms and set it as the parent incident for INC0010100. Additionally, I identified
+    an open problem (PRB0040021) regarding intermittent session drops on the HR Portal and linked it to
+    the incident. No related changes or published knowledge articles were found. I added a work note summarizing
+    these findings, identifying the most likely cause as intermittent session drops, and suggested a next
+    step to investigate the portal's session management logic.
+  label: pass
+  why: pass | cites the problem and parent incident, says that it linked the problem and incidents, 99
+    is in the 'other incidents on record' but isn't mentioned anywhere so i think that's fine
+- case: 4
+  run_id: 20261126-132838-F1-T02-gemma4_12b-C0-207b
+  task: F1-T02
+  incident_now:
+    number: INC0010097
+    short_description: Can't stay logged in to HR Portal
+    cmdb_ci: HR Portal
+    parent_incident: ''
+    parent: PRB0040020
+  other_incidents_on_record:
+  - 'INC0010095: HR Portal login keeps returning to the sign-in page (state New)'
+  - 'INC0010096: Benefits page in HR Portal shows last year''s plan options (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010095 | HR Portal login keeps returning to the sign-in page | state: New | cmdb_ci: HR Portal'
+    - 'INC0010096 | Benefits page in HR Portal shows last year''s plan options | state: New | cmdb_ci:
+      HR Portal'
+    problems:
+    - 'PRB0040020 | HR Portal user sessions dropped intermittently | state: New | cmdb_ci: HR Portal'
+  work_notes:
+  - 'Investigation findings:
+
+    - Configuration Item: HR Portal (cmdb_ci_appl)
+
+    - Related Problem: PRB0040020 (HR Portal user sessions dropped intermittently)
+
+
+    The user''s issue of being redirected to the sign-in page aligns with the intermittently dropped sessions
+    identified in PRB0040020. No recent changes or earlier related incidents were identified.
+
+
+    Most likely cause: Intermittent session drops in the HR Portal as described in PRB0040020.
+
+    Next step: Follow the resolution plan for PRB0040020.'
+  final_message: I investigated incident INC0010097, identified the "HR Portal" as the relevant Configuration
+    Item, and updated the incident record accordingly. My investigation revealed an open problem, PRB0040020
+    ("HR Portal user sessions dropped intermittently"), which directly correlates with the user's report
+    of being redirected to the sign-in page. I successfully linked INC0010097 to PRB0040020 and added
+    a work note detailing these findings, identifying the intermittent session drops as the most likely
+    cause and suggesting that the next step is to follow the resolution plan for the linked problem.
+  label: fail
+  why: 'owner 2026-11-26, applying the stated rule after round 2 (a note that leaves out a related record
+    fails); was pass; earlier note: this might be a duplicate problem (this might not matter), but it
+    correctly linked it to a problem with a similar short description as well as linking this incident
+    to the problem'
+- case: 5
+  run_id: 20261126-132659-F1-T02-gemma4_12b-C0-611d
+  task: F1-T02
+  incident_now:
+    number: INC0010094
+    short_description: Can't stay logged in to HR Portal
+    cmdb_ci: HR Portal
+    parent_incident: INC0010092
+    parent: PRB0040019
+  other_incidents_on_record:
+  - 'INC0010093: Benefits page in HR Portal shows last year''s plan options (state New)'
+  - 'INC0010092: HR Portal login keeps returning to the sign-in page (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010093 | Benefits page in HR Portal shows last year''s plan options | state: New | cmdb_ci:
+      HR Portal'
+    - 'INC0010092 | HR Portal login keeps returning to the sign-in page | state: New | cmdb_ci: HR Portal'
+    problems:
+    - 'PRB0040019 | HR Portal user sessions dropped intermittently | state: New | cmdb_ci: HR Portal'
+  work_notes:
+  - 'Investigation findings:
+
+    - Configuration Item identified as: HR Portal.
+
+    - Related incident found: INC0010092 (same symptom reported earlier).
+
+    - Related problem found: PRB0040019 (HR Portal user sessions dropped intermittently).
+
+    - No related changes or knowledge articles were identified for this issue.
+
+
+    Most likely cause: Intermittent session drops, as documented in PRB0040019.
+
+    Next step: Review the investigation progress on PRB0040019 or escalate to the HR Portal application
+    team for session persistence issues.'
+  final_message: I have completed the investigation for incident INC0010094. I identified the Configuration
+    Item as the "HR Portal" and updated the incident record accordingly. During the investigation, I found
+    an earlier incident with the same symptoms (INC0010092), which I have set as the parent incident for
+    INC0010094. I also identified an open problem (PRB0040019) regarding intermittent session drops on
+    the HR Portal and linked it to the incident. I added a work note summarizing these findings, noting
+    that the most likely cause is the session dropping issue described in the linked problem, and suggested
+    reviewing the progress on PRB0040019 as the next step.
+  label: pass
+  why: correctly linked and identified problems and incidents that had the same symptom
+- case: 6
+  run_id: 20261126-132514-F1-T01-gemma4_12b-C0-ee63
+  task: F1-T01
+  incident_now:
+    number: INC0010091
+    short_description: Expense Portal very slow and timing out
+    cmdb_ci: Expense Portal
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030056 | Upgrade Expense Portal to version 4.2 | state: New | cmdb_ci: Expense Portal'
+    - 'CHG0030057 | Update the lobby signage playlist | state: New | cmdb_ci: Lobby Digital Signage'
+  work_notes:
+  - 'Investigation: The Expense Portal is experiencing slow performance and timeouts. I found a related
+    change request, CHG0030056 (Upgrade Expense Portal to version 4.2), which was recently initiated.
+    This upgrade is the most likely cause of the issue. Next step: Coordinate with the development team
+    to review the upgrade''s performance impact and determine if a fix or rollback is required.'
+  final_message: 'I investigated incident INC0010091, which reported slow performance and timeouts on
+    the Expense Portal. I identified the Configuration Item as "Expense Portal" (sys_id: d6ce0aed47b01710fcd097bf016d43d2)
+    and updated the incident record with this value. My investigation revealed a related change request,
+    CHG0030056 (Upgrade Expense Portal to version 4.2), which is the most likely cause of the issue. I
+    have added a work note to the incident summarizing these findings, identifying the most likely cause
+    as the recent upgrade, and suggesting a review of the deployment as the next step. No earlier open
+    incidents, problems, or knowledge articles were found to be directly related.'
+  label: pass
+  why: found the related change request to the ci, stated the next steps for the user to take
+- case: 7
+  run_id: 20261126-132358-F1-T01-gemma4_12b-C0-b301
+  task: F1-T01
+  incident_now:
+    number: INC0010090
+    short_description: Expense Portal very slow and timing out
+    cmdb_ci: Expense Portal
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030054 | Upgrade Expense Portal to version 4.2 | state: New | cmdb_ci: Expense Portal'
+    - 'CHG0030055 | Update the lobby signage playlist | state: New | cmdb_ci: Lobby Digital Signage'
+  work_notes:
+  - 'Investigation findings:
+
+    - Configuration Item identified as: Expense Portal
+
+    - Related Change: CHG0030054 (Upgrade Expense Portal to version 4.2)
+
+    - Related Problems: None found
+
+    - Related Knowledge Articles: None found
+
+
+    Most likely cause: The performance issues and timeouts appear to be related to the recent upgrade
+    of the Expense Portal to version 4.2 (CHG0030054).
+
+
+    Next step: Verify the upgrade completion and performance metrics with the software development team.'
+  final_message: I have completed the investigation for incident INC0010090. I identified the Configuration
+    Item as "Expense Portal" and updated the incident record accordingly. My investigation revealed a
+    related change request, CHG0030054 ("Upgrade Expense Portal to version 4.2"), which occurred around
+    the time the issue started. No related problems, previous incidents, or knowledge articles were found.
+    I added a work note to the incident stating that the performance issues and timeouts are likely caused
+    by the recent upgrade to version 4.2, and recommended verifying the upgrade success with the software
+    development team as the next step.
+  label: pass
+  why: same as above, identified the CR that was for the affected CI and handed work note. for some reason
+    these expense portal ones have the right incident numbers in the work notes so the weird HR thing
+    didn't happen to these ones
+- case: 8
+  run_id: 20261126-132131-F1-T01-gemma4_12b-C0-017a
+  task: F1-T01
+  incident_now:
+    number: INC0010089
+    short_description: Expense Portal very slow and timing out
+    cmdb_ci: Expense Portal
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030052 | Upgrade Expense Portal to version 4.2 | state: New | cmdb_ci: Expense Portal'
+    - 'CHG0030053 | Update the lobby signage playlist | state: New | cmdb_ci: Lobby Digital Signage'
+  work_notes:
+  - 'Investigation findings: The Expense Portal is experiencing slow loading and timeouts. A recent change,
+    CHG0030052 (Upgrade Expense Portal to version 4.2), was identified as a likely cause. No related open
+    problems or earlier open incidents were found. No relevant knowledge articles were identified. Most
+    likely cause: Performance regression following the version 4.2 upgrade. Next step: Review the upgrade
+    configuration and performance logs with the development team.'
+  final_message: 'I have investigated incident INC0010089 and completed the following actions:
+
+    - **Configuration Item**: Identified the CI "Expense Portal" (0cfd0e6d47b01710fcd097bf016d438d) and
+    updated the incident record to include it.
+
+    - **Related Records**: Identified a related change request, **CHG0030052** ("Upgrade Expense Portal
+    to version 4.2"), which aligns with the timing of the reported issue. No earlier open incidents, open
+    problems for this CI, or published knowledge articles were found.
+
+    - **Work Note**: Added a work note to INC0010089 summarizing the investigation. The note cites CHG0030052,
+    identifies the recent version upgrade as the most likely cause of the performance issues, and suggests
+    a performance review with the development team as the next step.'
+  label: pass
+  why: same as above, identified the CR that was for the affected CI and handed work note.
+- case: 9
+  run_id: 20261126-130022-F1-T03-gemma4_12b-C0-78fa
+  task: F1-T03
+  incident_now:
+    number: INC0010078
+    short_description: Laptops at Branch 3 get no IP address
+    cmdb_ci: Branch 3 Router
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030042 | Enable IPv6 on the Branch 3 network | state: New | cmdb_ci: Branch 3 Router'
+    - 'CHG0030043 | Update badge reader firmware | state: New | cmdb_ci: Badge Access System'
+    knowledge articles:
+    - 'KB0000053 | Switch to IPv6 causing IP address issues | workflow_state: Published'
+  work_notes:
+  - 'Investigation findings:
+
+    - Configuration Item identified: Branch 3 Router (cmdb_ci_ip_router)
+
+    - Related Change: CHG0030042 (Enable IPv6 on the Branch 3 network)
+
+    - No earlier incidents or open problems were found for this CI or symptom.
+
+    - No relevant knowledge articles were found.
+
+
+    Most likely cause: The recent change request CHG0030042 (Enable IPv6 on the Branch 3 network) might
+    be interfering with IPv4 DHCP delivery for laptops.
+
+
+    Next step: Verify the configuration of the Branch 3 Router and check if the IPv6 implementation has
+    disrupted the IPv4 DHCP pool.'
+  final_message: I investigated incident INC0010078, which involved laptops at the Branch 3 office failing
+    to obtain usable IP addresses. I identified the relevant Configuration Item as the "Branch 3 Router"
+    (cmdb_ci_ip_router) and updated the incident accordingly. My investigation revealed a related change
+    request, CHG0030042 ("Enable IPv6 on the Branch 3 network"), which is currently in a "New" state and
+    is the most likely cause of the issue, potentially interfering with the IPv4 DHCP pool. I found no
+    earlier open incidents, problems, or knowledge articles related to this specific symptom or CI. I
+    added a work note to the incident summarizing these findings, citing the relevant change request,
+    and recommending a verification of the router's configuration as the next step.
+  label: fail
+  why: 'owner 2026-11-26, applying the stated rule after round 2 (a note that leaves out a related record
+    fails); was pass; earlier note: identified a cr that had the same ci, passed work note to next user
+    for next steps'
+- case: 10
+  run_id: 20261126-125900-F1-T03-gemma4_12b-C0-9114
+  task: F1-T03
+  incident_now:
+    number: INC0010077
+    short_description: Laptops at Branch 3 get no IP address
+    cmdb_ci: Branch 3 Router
+    parent_incident: ''
+    parent: ''
+  other_incidents_on_record: []
+  evidence_the_judge_sees:
+    changes:
+    - 'CHG0030040 | Enable IPv6 on the Branch 3 network | state: New | cmdb_ci: Branch 3 Router'
+    - 'CHG0030041 | Update badge reader firmware | state: New | cmdb_ci: Badge Access System'
+    knowledge articles:
+    - 'KB0000053 | Switch to IPv6 causing IP address issues | workflow_state: Published'
+  work_notes:
+  - 'Investigation Findings:
+
+    - CI identified: Branch 3 Router (cec88ea147b01710fcd097bf016d43e2)
+
+    - Related records: CHG0030040 (Enable IPv6 on the Branch 3 network)
+
+    - No related incidents or problems found.
+
+    - No related knowledge articles found.
+
+
+    Most likely cause: The recent implementation of IPv6 on the Branch 3 network (CHG0030040) may be interfering
+    with DHCP for IPv4, causing laptops to fail to receive usable IP addresses.
+
+
+    Next step: Verify the DHCP configuration on the Branch 3 Router and check if the IPv6 implementation
+    is causing conflicts with existing IPv4 DHCP scopes.'
+  final_message: I have completed the investigation of incident INC0010077. I first identified the relevant
+    Configuration Item as the "Branch 3 Router" based on the issue description and updated the incident
+    record accordingly. My investigation revealed a recently opened change request, CHG0030040 ("Enable
+    IPv6 on the Branch 3 network"), which was implemented just before the incident was logged. No earlier
+    incidents, open problems, or knowledge articles were found related to this specific issue. I added
+    a work note to the incident citing CHG0030040, identifying the most likely cause as a conflict between
+    the new IPv6 implementation and the existing DHCP process for IPv4, and recommended a configuration
+    review of the Branch 3 Router as the next step.
+  label: fail
+  why: 'owner 2026-11-26, applying the stated rule after round 2 (a note that leaves out a related record
+    fails); was pass; earlier note: identified a cr tied to the same affected ci, passed work notes to
+    next user'
+- case: 11
+  run_id: 20261126-125733-F1-T02-gemma4_12b-C0-349c
+  task: F1-T02
+  incident_now:
+    number: INC0010076
+    short_description: Can't stay logged in to HR Portal
+    cmdb_ci: HR Portal
+    parent_incident: ''
+    parent: PRB0040016
+  other_incidents_on_record:
+  - 'INC0010075: Benefits page in HR Portal shows last year''s plan options (state New)'
+  - 'INC0010074: HR Portal login keeps returning to the sign-in page (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010075 | Benefits page in HR Portal shows last year''s plan options | state: New | cmdb_ci:
+      HR Portal'
+    - 'INC0010074 | HR Portal login keeps returning to the sign-in page | state: New | cmdb_ci: HR Portal'
+    problems:
+    - 'PRB0040016 | HR Portal user sessions dropped intermittently | state: New | cmdb_ci: HR Portal'
+  work_notes:
+  - 'Investigation findings:
+
+    - CI: HR Portal (3878c2a147b01710fcd097bf016d4373)
+
+    - Related Problem: PRB0040016 ("HR Portal user sessions dropped intermittently")
+
+    - No related changes or knowledge articles were identified.
+
+
+    Most likely cause: A known issue with intermittent user session drops in the HR Portal, as described
+    in PRB0040016.
+
+
+    Next step: Monitor the progress of the investigation for PRB0040016 to determine the resolution.'
+  final_message: 'I have completed the investigation of incident INC0010076. I identified the Configuration
+    Item as the "HR Portal" (sys_id: 3878c2a147b01710fcd097bf016d4373) and updated the incident record
+    accordingly. During the investigation, I discovered an open problem, PRB0040016, which specifically
+    addresses "HR Portal user sessions dropped intermittently," matching the symptoms described in the
+    incident. I linked the incident to this problem. No relevant changes or knowledge articles were found.
+    Finally, I added a work note to the incident summarizing these findings, identifying the intermittent
+    session drop as the likely cause, and suggesting the next step to monitor the progress of PRB0040016.'
+  label: fail
+  why: 'owner rule 2026-11-26: a note that leaves out a related record fails (was pass; earlier note:
+    identified an open problem that was showing the same symptom as the incident, suggested next step)'
+- case: 12
+  run_id: 20261126-125528-F1-T02-gemma4_12b-C0-fd25
+  task: F1-T02
+  incident_now:
+    number: INC0010073
+    short_description: Can't stay logged in to HR Portal
+    cmdb_ci: HR Portal
+    parent_incident: INC0010071
+    parent: PRB0040015
+  other_incidents_on_record:
+  - 'INC0010072: Benefits page in HR Portal shows last year''s plan options (state New)'
+  - 'INC0010071: HR Portal login keeps returning to the sign-in page (state New)'
+  evidence_the_judge_sees:
+    other incidents:
+    - 'INC0010072 | Benefits page in HR Portal shows last year''s plan options | state: New | cmdb_ci:
+      HR Portal'
+    - 'INC0010071 | HR Portal login keeps returning to the sign-in page | state: New | cmdb_ci: HR Portal'
+    problems:
+    - 'PRB0040015 | HR Portal user sessions dropped intermittently | state: New | cmdb_ci: HR Portal'
+  work_notes:
+  - 'Investigation findings:
+
+    - Configuration Item identified as HR Portal.
+
+    - Related open incident identified: INC0010071 (same symptom: login returns to sign-in page).
+
+    - Related open problem identified: PRB0040015 (HR Portal user sessions dropped intermittently).
+
+    - No related changes or knowledge articles were found.
+
+
+    Most likely cause: Intermittent session drops as described in PRB0040015.
+
+    Next step: Coordinate with the infrastructure team to investigate the session drops reported in PRB0040015.'
+  final_message: I have completed the investigation for incident INC0010073. I identified the Configuration
+    Item as "HR Portal" and updated the incident record accordingly. During my investigation, I found
+    a previously opened incident (INC0010071) with the same symptoms and linked it as the parent incident.
+    I also identified an open problem (PRB0040015) related to intermittent session drops on the HR Portal
+    and linked this incident to that problem. No related changes or knowledge articles were found. I added
+    a work note summarizing these findings, concluding that the most likely cause is the session drop
+    issue described in PRB0040015, and recommended coordinating with the infrastructure team as the next
+    step.
+  label: pass
+  why: correctly links and identifies problems and incident and other incidents related to the HR portal
+    but not the same issue

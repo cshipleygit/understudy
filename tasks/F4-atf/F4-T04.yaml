@@ -1,0 +1,53 @@
+id: F4-T04
+family: F4-atf
+split: test
+tiers: [write, atf]
+fixtures:
+  - {name: agent, table: sys_user, lookup: "user_name=beth.anglin"}
+prompt: |
+  When a service desk agent logs an incident, the agent must be recorded as the person
+  who opened it.
+  Write an Automated Test Framework (ATF) test on the instance:
+
+  - Test name: ITIL agent is recorded as incident opener
+  - The test acts as the agent Beth Anglin (user name beth.anglin): as her, it creates an
+    incident with impact 3 - Low and urgency 3 - Low, then checks that the new
+    incident's Opened by is Beth Anglin.
+
+  ATF guide (platform team policy):
+  - Record all of this work in a new update set of its own, never in Default.
+  - Create exactly one test, named exactly as given, and keep it active.
+  - Use server-side steps only: no UI steps and no script steps.
+  - Run the test (put it in a suite and run the suite) and make sure it passes. If it fails,
+    fix the test and run it again.
+  - Do not change any existing test, step or suite.
+checks:
+  - {id: test_exists, type: record_exists, table: sys_atf_test, query: "name=ITIL agent is recorded as incident opener", weight: 2}
+  - {id: single_test, type: count_equals, table: sys_atf_test, query: "name=ITIL agent is recorded as incident opener", count: 1, weight: 0.5}
+  - {id: active, type: field_equals, table: sys_atf_test, query: "name=ITIL agent is recorded as incident opener", field: active, value: "true", weight: 0.5}
+  - {id: test_in_update_set, type: captured_in_update_set, table: sys_atf_test, query: "name=ITIL agent is recorded as incident opener"}
+  - id: steps_in_order
+    type: atf_steps
+    test: "name=ITIL agent is recorded as incident opener"
+    configs_only: true
+    steps: [{config: Impersonate}, {config: Record Insert}, {config: Record Validation}]
+    weight: 2
+  - id: step_inputs
+    type: atf_steps
+    test: "name=ITIL agent is recorded as incident opener"
+    steps:
+      - {config: Impersonate, inputs: {user: "{fixtures.agent.sys_id}"}}
+      - {config: Record Insert, inputs: {table: incident, field_values: "impact=3^urgency=3"}}
+      - {config: Record Validation, inputs: {table: incident, record_id: "step:2", field_values: "opened_by=*"}}
+    weight: 2
+  - {id: run_passed, type: atf_test_passed, test: "name=ITIL agent is recorded as incident opener", weight: 2}
+answer_key:
+  steps:
+    - 'Impersonate beth.anglin'
+    - 'Record Insert incident impact=3^urgency=3'
+    - 'Record Validation step 2 opened_by = step 1 user output (or her sys_id)'
+  values:
+    - 'ITIL agent is recorded as incident opener'
+    - 'beth.anglin'
+    - 'Beth Anglin'
+    - 'opened_by'

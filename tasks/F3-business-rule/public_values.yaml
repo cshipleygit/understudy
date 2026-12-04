@@ -1,0 +1,44 @@
+# Platform vocabulary a skill may name without counting as a leak (SPEC §7.4 item 2).
+# Business-rule table and field names, the `when` choice values (sys_choice sys_script.when,
+# read 2026-11-29), the GlideRecord calls every business rule uses, and the incident and
+# problem tables and fields the tasks touch. Reviewed with the F3 tasks; nothing
+# task-specific belongs here (no rule names, conditions or note texts).
+- sys_script
+- collection
+- when
+- before
+- after
+- async
+- async_always
+- before_display
+- display
+- order
+- active
+- advanced
+- action_insert
+- action_update
+- action_delete
+- action_query
+- filter_condition
+- condition
+- script
+- abort
+- abort_action
+- add_message
+- message
+- current
+- previous
+- setAbortAction
+- addErrorMessage
+- work_notes
+- incident
+- problem
+- short_description
+- description
+- impact
+- urgency
+- category
+- sys_update_set
+- sys_update_xml
+- Default
+- in progress
