@@ -21,6 +21,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 
 from understudy.report.charts import DARK, LIGHT, STUDENT_LABEL, STUDENT_ORDER, Theme
@@ -39,7 +41,7 @@ FAMILY_LABEL = {
 THEMES = (("light", LIGHT), ("dark", DARK))
 
 
-def _style(ax: plt.Axes, theme: Theme) -> None:
+def _style(ax: Axes, theme: Theme) -> None:
     ax.set_facecolor(theme.surface)
     ax.tick_params(colors=theme.muted, labelcolor=theme.ink2, length=0, labelsize=8.5)
     for side in ("top", "right", "left"):
@@ -48,7 +50,7 @@ def _style(ax: plt.Axes, theme: Theme) -> None:
     ax.set_axisbelow(True)
 
 
-def _titles(fig: plt.Figure, theme: Theme, title: str, subtitle: str, x: float = 0.02) -> None:
+def _titles(fig: Figure, theme: Theme, title: str, subtitle: str, x: float = 0.02) -> None:
     fig.text(x, 0.965, title, fontsize=12, color=theme.ink, ha="left", va="top", weight="bold")
     fig.text(x, 0.905, subtitle, fontsize=8.5, color=theme.ink2, ha="left", va="top")
 
