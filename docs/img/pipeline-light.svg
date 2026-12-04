@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="understudy pipeline: Opus solves train tasks, distils its traces into a SKILL.md per family, which passes a leak check; small local models attempt held-out tasks with and without it; a grader checks the instance."><defs><marker id="a-898781" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#898781"/></marker><marker id="a-eb6834" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eb6834"/></marker><style>text{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;fill:#52514e}.t{font-size:20px;font-weight:700;fill:#0b0b0b}.h{font-size:15px;font-weight:600;fill:#0b0b0b}.b{font-size:13px}.s{font-size:12.5px;fill:#0b0b0b}.lane{font-size:11.5px;font-weight:600;letter-spacing:1.2px;fill:#898781}</style></defs><rect width="1200" height="520" rx="12" fill="#fcfcfb"/><text x="30" y="40" class="t">How understudy works</text>
+<text x="30" y="74" class="lane">TEACH  ·  train tasks only</text>
+<text x="30" y="304" class="lane">TEST  ·  held-out tasks only</text>
+<rect x="30" y="92" width="200" height="104" rx="8" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1.5"/>
+<text x="44" y="116" class="h">13 train tasks</text>
+<text x="44" y="138" class="b">4 families, YAML,</text>
+<text x="44" y="155" class="b">fixtures + exact checks</text>
+<rect x="290" y="92" width="200" height="104" rx="8" fill="#fcfcfb" stroke="#52514e" stroke-width="1.5"/>
+<text x="304" y="116" class="h">Opus 5.5 teacher</text>
+<text x="304" y="138" class="b">solves each task</text>
+<text x="304" y="155" class="b">through the MCP tools</text>
+<rect x="550" y="92" width="200" height="104" rx="8" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1.5"/>
+<text x="564" y="116" class="h">Full traces</text>
+<text x="564" y="138" class="b">tool calls, arguments,</text>
+<text x="564" y="155" class="b">errors and retries</text>
+<rect x="810" y="92" width="200" height="104" rx="8" fill="#fcfcfb" stroke="#52514e" stroke-width="1.5"/>
+<text x="824" y="116" class="h">Opus distils</text>
+<text x="824" y="138" class="b">reads its own traces,</text>
+<text x="824" y="155" class="b">writes the how-to guide</text>
+<rect x="1040" y="92" width="130" height="104" rx="8" fill="#eb6834" fill-opacity="0.12" stroke="#eb6834" stroke-width="2"/><text x="1105.0" y="122" class="h" text-anchor="middle">SKILL.md</text><text x="1105.0" y="144" class="b" text-anchor="middle">one per family</text><text x="1105.0" y="161" class="b" text-anchor="middle">~1.4K tokens</text>
+<line x1="234" y1="144.0" x2="284" y2="144.0" stroke="#898781" stroke-width="1.6" marker-end="url(#a-898781)"/>
+<line x1="494" y1="144.0" x2="544" y2="144.0" stroke="#898781" stroke-width="1.6" marker-end="url(#a-898781)"/>
+<line x1="754" y1="144.0" x2="804" y2="144.0" stroke="#898781" stroke-width="1.6" marker-end="url(#a-898781)"/>
+<line x1="1014" y1="144.0" x2="1034" y2="144.0" stroke="#898781" stroke-width="1.6" marker-end="url(#a-898781)"/>
+<line x1="1105.0" y1="200" x2="1105.0" y2="220" stroke="#eb6834" stroke-width="1.6" marker-end="url(#a-eb6834)"/>
+<rect x="1043.0" y="222" width="124" height="28" rx="14" fill="#fcfcfb" stroke="#eb6834" stroke-width="1.5"/><text x="1105.0" y="241" class="s" text-anchor="middle">leakcheck</text>
+<rect x="30" y="322" width="200" height="104" rx="8" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1.5"/>
+<text x="44" y="346" class="h">17 held-out tasks</text>
+<text x="44" y="368" class="b">never seen by the</text>
+<text x="44" y="385" class="b">teacher or the distiller</text>
+<rect x="290" y="322" width="460" height="104" rx="8" fill="#fcfcfb" stroke="#52514e" stroke-width="1.5"/><text x="304" y="346" class="h">Students on a 12 GB GPU (Ollama)</text><text x="304" y="368" class="b">qwen3.5 4B · qwen3.5 9B · gemma4 12B, 3 runs per task</text>
+<rect x="304" y="386" width="76.8" height="26" rx="13" fill="#2a78d6" fill-opacity="0.12" stroke="#2a78d6" stroke-width="1.5"/><text x="342.4" y="403.5" class="s" text-anchor="middle">no skill</text>
+<rect x="390.8" y="386" width="130.0" height="26" rx="13" fill="#eb6834" fill-opacity="0.12" stroke="#eb6834" stroke-width="1.5"/><text x="455.8" y="403.5" class="s" text-anchor="middle">distilled skill</text>
+<rect x="530.8" y="386" width="107.19999999999999" height="26" rx="13" fill="#898781" fill-opacity="0.12" stroke="#898781" stroke-width="1.5"/><text x="584.4" y="403.5" class="s" text-anchor="middle">Opus ceiling</text>
+<path d="M 1105.0 252 V 290 H 690 V 316" fill="none" stroke="#eb6834" stroke-width="1.6" marker-end="url(#a-eb6834)"/>
+<line x1="234" y1="374.0" x2="284" y2="374.0" stroke="#898781" stroke-width="1.6" marker-end="url(#a-898781)"/>
+<line x1="754" y1="374.0" x2="804" y2="374.0" stroke="#898781" stroke-width="1.6" marker-end="url(#a-898781)"/>
+<rect x="810" y="322" width="360" height="104" rx="8" fill="#fcfcfb" stroke="#52514e" stroke-width="1.5"/>
+<text x="824" y="346" class="h">Grader</text>
+<text x="824" y="368" class="b">re-queries the instance;</text>
+<text x="824" y="385" class="b">LLM judge for work notes</text>
+<text x="824" y="402" class="b">then clean-up + rescan</text>
+<rect x="30" y="466" width="1140" height="34" rx="8" fill="#e1e0d9" stroke="none"/><text x="600.0" y="488" class="s" text-anchor="middle">Every model: same loop and prompt template · switchboard MCP server · 10-20 tools per family · 30 turns · 60 tool calls · personal developer instance</text></svg>
